@@ -1,0 +1,172 @@
+
+> rhasan-studio@0.1.0 dev
+> next dev
+
+▲ Next.js 16.5.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://21.0.9.17:3000
+✓ Ready in 236ms
+✓ Running next.config.ts took 35ms
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+- Cache Components enabled
+- Partial Prefetching enabled
+
+○ Compiling / ...
+Route / is rendering with server caches disabled. Next.js skips Instant Navigation validation for this request, so you won't see its errors or insights. Component Metadata in React DevTools cannot reliably show which parts of the route Next.js can prerender or prefetch at runtime. Learn more: https://nextjs.org/docs/messages/cache-bypass-in-dev
+ GET / 200 in 416ms (next.js: 131ms, application-code: 286ms)
+ GET / 200 in 54ms (next.js: 1.2ms, application-code: 53ms)
+ GET / 200 in 143ms (next.js: 2.0ms, application-code: 141ms)
+ GET / 200 in 169ms (next.js: 28ms, application-code: 141ms)
+ GET / 200 in 178ms (next.js: 0.9ms, application-code: 177ms)
+ GET / 200 in 90ms (next.js: 1.0ms, application-code: 89ms)
+ GET / 200 in 47ms (next.js: 0.8ms, application-code: 46ms)
+⚠ Blocked cross-origin request to Next.js dev resource /__nextjs_font/geist-latin.woff2 from "preview-chat-4dc51370-9b4f-4d55-925f-5d0c9ac88580.space-z.ai".
+Cross-origin access to Next.js dev resources is blocked by default for safety.
+
+To allow this host in development, add it to "allowedDevOrigins" in next.config.js and restart the dev server:
+
+// next.config.js
+module.exports = {
+  allowedDevOrigins: ['preview-chat-4dc51370-9b4f-4d55-925f-5d0c9ac88580.space-z.ai'],
+}
+
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+ GET / 200 in 73ms (next.js: 1.3ms, application-code: 72ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /services 200 in 314ms (next.js: 66ms, application-code: 248ms)
+ GET /studio 200 in 185ms (next.js: 30ms, application-code: 155ms)
+ GET /growth 200 in 101ms (next.js: 6ms, application-code: 95ms)
+ GET /free-tools 200 in 74ms (next.js: 6ms, application-code: 68ms)
+ GET /about 200 in 177ms (next.js: 6ms, application-code: 171ms)
+ GET / 200 in 53ms (next.js: 0.8ms, application-code: 52ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /services 200 in 93ms (next.js: 1.0ms, application-code: 92ms)
+ GET /studio 200 in 50ms (next.js: 0.8ms, application-code: 49ms)
+ GET /growth 200 in 53ms (next.js: 1.1ms, application-code: 52ms)
+ GET /free-tools 200 in 58ms (next.js: 0.8ms, application-code: 57ms)
+ GET /about 200 in 68ms (next.js: 1.0ms, application-code: 67ms)
+ GET / 200 in 73ms (next.js: 0.8ms, application-code: 72ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET / 200 in 98ms (next.js: 0.9ms, application-code: 97ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ POST /api/generate-image 200 in 38.1s (next.js: 110ms, application-code: 38.0s)
+ GET /services 200 in 171ms (next.js: 3ms, application-code: 168ms)
+ POST /services 200 in 54ms (next.js: 1.4ms, application-code: 53ms)
+  └─ ƒ submitProjectQuote({"clientName":"Test Client","email":"test@example.com","estimatedBudget":1800,"...":"5 items not stringified"}) in 6ms src/lib/actions.ts
+ GET /studio 200 in 60ms (next.js: 1.1ms, application-code: 58ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+      <LoadingBoundary name="studio/" loading={null}>
+        <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+          <RedirectBoundary>
+            <RedirectErrorBoundary router={{...}}>
+              <InnerLayoutRouter url="/studio" tree={[...]} params={{}} renderTree={{...}} segmentPath={[...]} ...>
+                <SegmentViewNode type="page" pagePath="studio/pag...">
+                  <SegmentTrieNode>
+                  <StudioPage>
+                    <div className="bg-dot-grid">
+                      <section>
+                      <section>
+                      <section className="mx-auto ma...">
+                        <div className="grid gap-8...">
+                          <div>
+                          <FreeTrialForm>
+                            <form onSubmit={function onSubmit} className="bento-card...">
+                              <h3>
+                              <p>
+                              <div className="mt-6 grid ...">
+                                <input
+                                  required={true}
+                                  value=""
+                                  onChange={function onChange}
+                                  placeholder="Your name"
+                                  aria-label="Your name"
+                                  className="w-full rounded-xl border border-border-subtle bg-elevated px-4 py-3 text-..."
+-                                 data-agent-browser-located="true"
+                                >
+                                ...
+                              ...
+                ...
+              ...
+ 
+    at HTMLInputElement.<anonymous> (<anonymous>:23:14) (<anonymous>:23:14)
+ POST /studio 200 in 25ms (next.js: 0.8ms, application-code: 24ms)
+  └─ ƒ submitFreeTrialImage({"clientName":"Studio Tester","email":"studio@example.com","instructions":"Please use pure white background for Amazon listing, deliver in 24 hours.","...":"2 items not stringified"}) in 13ms src/lib/actions.ts
+ GET /studio 200 in 137ms (next.js: 0.8ms, application-code: 136ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+      <LoadingBoundary name="studio/" loading={null}>
+        <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+          <RedirectBoundary>
+            <RedirectErrorBoundary router={{...}}>
+              <InnerLayoutRouter url="/studio" tree={[...]} params={{}} renderTree={{...}} segmentPath={[...]} ...>
+                <SegmentViewNode type="page" pagePath="studio/pag...">
+                  <SegmentTrieNode>
+                  <StudioPage>
+                    <div className="bg-dot-grid">
+                      <section>
+                      <section className="mx-auto ma...">
+                        <div className="grid items...">
+                          <div>
+                          <div className="space-y-3">
+                            <div>
+                            <div>
+                            <div className="bento-card...">
+                              <div className="flex items...">
+                                <h3
+                                  className="text-[13.5px] font-semibold leading-snug text-primary"
+-                                 data-agent-browser-located="true"
+                                >
++                                 Ghost Mannequin / Neck Joint
+                                ...
+                              ...
+                            ...
+                      ...
+                ...
+              ...
+ 
+ GET /free-tools 200 in 63ms (next.js: 1.0ms, application-code: 62ms)
+ POST /free-tools 200 in 11ms (next.js: 0.9ms, application-code: 10ms)
+  └─ ƒ logEbookDownload({"ebookSlug":"fullstack-rag-saas-playbook","email":"reader@example.com"}) in 3ms src/lib/actions.ts
+ GET / 200 in 96ms (next.js: 2ms, application-code: 94ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /services 200 in 75ms (next.js: 0.8ms, application-code: 74ms)
+ GET /studio 200 in 76ms (next.js: 0.6ms, application-code: 76ms)
+ GET /services 200 in 63ms (next.js: 2ms, application-code: 61ms)
+ GET / 200 in 70ms (next.js: 0.9ms, application-code: 69ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /robots.txt 200 in 69ms (next.js: 29ms, application-code: 39ms)
+ GET /sitemap.xml 200 in 49ms (next.js: 22ms, application-code: 27ms)
+ GET / 200 in 49ms (next.js: 0.8ms, application-code: 48ms)
+ GET / 200 in 71ms (next.js: 1.0ms, application-code: 70ms)
+ GET / 200 in 101ms (next.js: 0.9ms, application-code: 101ms)
+ GET / 200 in 46ms (next.js: 0.7ms, application-code: 46ms)

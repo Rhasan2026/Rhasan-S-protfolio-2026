@@ -1,0 +1,107 @@
+import type { Metadata } from "next";
+import PricingTiers from "@/components/pricing/PricingTiers";
+import ScopeCalculator from "@/components/pricing/ScopeCalculator";
+import SystemBlueprintSvg from "@/components/architecture/SystemBlueprintSvg";
+import { RustSystemsIcon, ReaEngineIcon, FullStackIcon, RagPipelineIcon } from "@/components/brand/ServiceIcons";
+
+export const metadata: Metadata = {
+  title: "Services & Quote Calculator — Software from $650 to $20,000",
+  description:
+    "Full-stack Next.js web apps, Rust & REA high-speed backends, AI/RAG SaaS, Three.js 3D experiences, DevOps and programmatic SEO. Transparent fixed prices from $650 to $20,000 with a 60-day free maintenance warranty.",
+  alternates: { canonical: "/services" },
+  openGraph: {
+    title: "RhasanStudio Services — Software Engineering $650–$20,000",
+    description:
+      "Four fixed-price tiers plus an interactive scope calculator. 2 months free maintenance on every build.",
+    url: "/services",
+  },
+};
+
+const DELIVERY_STANDARDS = [
+  {
+    icon: RustSystemsIcon,
+    title: "Rust & WASM engineering",
+    text: "Axum/Tokio microservices and WebAssembly image & data processors — memory-safe and blazing fast.",
+  },
+  {
+    icon: ReaEngineIcon,
+    title: "REA real-time agents",
+    text: "Event bus architecture with recommendation engine agents and live WebSocket telemetry.",
+  },
+  {
+    icon: FullStackIcon,
+    title: "Type-safe end to end",
+    text: "From the Prisma schema to the React 19 component tree, one type system — no drift, no surprises.",
+  },
+  {
+    icon: RagPipelineIcon,
+    title: "AI done properly",
+    text: "Hybrid pgvector retrieval, reranking and citation grounding — answers your users can trust.",
+  },
+];
+
+export default function ServicesPage() {
+  return (
+    <div className="bg-dot-grid">
+      {/* Page hero */}
+      <section className="mx-auto max-w-6xl px-4 pb-4 pt-10 sm:px-6">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+          / Services &amp; Pricing
+        </p>
+        <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold tracking-[-0.03em] text-primary sm:text-5xl">
+          Transparent engineering, <span className="text-gradient-brand">fixed prices.</span>
+        </h1>
+        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-secondary">
+          Pick a tier, add optional modules, and get an instant estimate — every
+          software build includes domain &amp; DevOps setup options and the{" "}
+          <span className="font-semibold text-primary">60-day free maintenance warranty</span>.
+        </p>
+      </section>
+
+      {/* Pricing tiers */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <PricingTiers />
+      </section>
+
+      {/* Architecture blueprint */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+          / The blueprint behind every build
+        </p>
+        <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+          One architecture, four guarantees.
+        </h2>
+        <div className="mt-8">
+          <SystemBlueprintSvg />
+        </div>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {DELIVERY_STANDARDS.map((d) => (
+            <div key={d.title} className="bento-card rounded-2xl p-5">
+              <d.icon size={34} />
+              <h3 className="mt-4 font-display text-[15px] font-bold text-primary">{d.title}</h3>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-secondary">{d.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Quote calculator */}
+      <section id="quote" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12 sm:px-6">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+          / Interactive Quote Calculator
+        </p>
+        <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+          Scope your project in 60 seconds.
+        </h2>
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
+          Select a base tier and add-ons — the live estimate and delivery window
+          update instantly. Send it when you&apos;re ready and you&apos;ll get a
+          fixed-price proposal within 24 hours.
+        </p>
+        <div className="mt-10">
+          <ScopeCalculator />
+        </div>
+      </section>
+    </div>
+  );
+}

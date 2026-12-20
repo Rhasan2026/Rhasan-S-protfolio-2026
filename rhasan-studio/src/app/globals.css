@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── RhasanStudio "Obsidian Cyber-Minimalist" Color System ── */
+  --color-obsidian: #09090b;
+  --color-card: #111114;
+  --color-elevated: #18181b;
+  --color-primary: #fafafa;
+  --color-secondary: #a1a1aa;
+  --color-muted: #52525b;
+  --color-accent: #06b6d4;
+  --color-accent-indigo: #6366f1;
+  --color-accent-rust: #f97316;
+  --color-accent-emerald: #10b981;
+
+  /* ── Typography ── */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+:root {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border-subtle: var(--border-subtle);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(6, 182, 212, 0.28);
+  color: #fafafa;
+}
+
+/* Thin obsidian scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.55);
+}
+
+@layer utilities {
+  /* Architectural 40px Dot Grid Background */
+  .bg-dot-grid {
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px
+    );
+    background-size: 40px 40px;
+  }
+
+  /* Glassmorphic Card with Cyan Spotlight Border */
+  .bento-card {
+    background: linear-gradient(
+      180deg,
+      rgba(24, 24, 27, 0.7) 0%,
+      rgba(17, 17, 20, 0.9) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    transition:
+      border-color 0.3s ease,
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .bento-card:hover {
+    border-color: rgba(6, 182, 212, 0.45);
+    box-shadow: 0 0 32px -8px rgba(6, 182, 212, 0.22);
+    transform: translateY(-2px);
+  }
+
+  /* Rust Systems Card Hover Variant */
+  .bento-card-rust:hover {
+    border-color: rgba(249, 115, 22, 0.5);
+    box-shadow: 0 0 32px -8px rgba(249, 115, 22, 0.22);
+    transform: translateY(-2px);
+  }
+
+  /* Hero Gradient Text */
+  .text-gradient-brand {
+    background: linear-gradient(135deg, #fafafa 0%, #06b6d4 55%, #6366f1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Glass navigation surface */
+  .glass-surface {
+    background: rgba(17, 17, 20, 0.75);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  }
+
+  /* Emerald status pulse dot */
+  .status-pulse {
+    position: relative;
+  }
+  .status-pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: #10b981;
+    animation: status-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  /* Subtle top accent hairline for sections */
+  .section-hairline {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(6, 182, 212, 0.35),
+      transparent
+    );
+    height: 1px;
+  }
+}
+
+@keyframes status-ping {
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
