@@ -1,0 +1,95 @@
+import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import { JsonLdSchema } from "@/components/seo/JsonLdSchema";
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://rhasanstudio.com"),
+  title: {
+    default: "RhasanStudio — Full-Stack Web, Rust & AI SaaS Engineering + Visual Studio",
+    template: "%s | RhasanStudio",
+  },
+  description:
+    "Production-grade web apps, Rust & REA real-time systems, AI/RAG SaaS, Three.js 3D experiences, SEO/GEO/AEO and $0.25/image post-production. Fixed prices $650–$20,000 with a 60-day free maintenance warranty.",
+  keywords: [
+    "full-stack development agency",
+    "Next.js agency",
+    "Rust development",
+    "AI SaaS development",
+    "RAG pipeline",
+    "pgvector",
+    "Three.js 3D web",
+    "clipping path service",
+    "image post-production",
+    "SEO GEO AEO",
+    "Bangladesh software agency",
+  ],
+  authors: [{ name: "Rakibul Hasan" }],
+  creator: "Rakibul Hasan (Rhasan@dev)",
+  openGraph: {
+    type: "website",
+    siteName: "RhasanStudio",
+    title: "RhasanStudio — From Pixel-Perfect Visuals to Production AI, Rust & REA Systems",
+    description:
+      "Full-stack web, Rust high-concurrency backends, AI/RAG SaaS, 3D experiences, SEO/GEO/AEO & high-volume image post-production — backed by a 60-day free maintenance guarantee.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "RhasanStudio — Web, Rust, AI SaaS & Visual Studio",
+    description:
+      "Fixed-price builds from $650 to $20,000 with 2 months free maintenance.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#09090B",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html
+      lang="en"
+      className={`${jakarta.variable} ${inter.variable} ${jetbrains.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col">
+        <JsonLdSchema />
+        <Navbar />
+        <main className="flex-1 pt-24 lg:pt-28">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,145 @@
+import type { Metadata } from "next";
+import { StudioIcon } from "@/components/brand/ServiceIcons";
+import { Check, Clock, ShieldCheck } from "lucide-react";
+import BeforeAfterSlider from "@/components/studio/BeforeAfterSlider";
+import FreeTrialForm from "@/components/studio/FreeTrialForm";
+
+export const metadata: Metadata = {
+  title: "Pro Image Post-Production Studio — $0.25/image + Free Trial",
+  description:
+    "Hand-drawn clipping paths from $0.25/image, multi-layer color correction $0.50, ghost mannequin $0.85 and high-end jewelry masking $1.50. Get 3 images edited free in 6 hours — e-commerce retouching at studio scale.",
+  alternates: { canonical: "/studio" },
+  openGraph: {
+    title: "RhasanStudio — Pro Image Post-Production from $0.25/image",
+    description:
+      "Hand-drawn clipping paths, ghost mannequin, jewelry masking. 3 free trial images delivered in 6 hours.",
+    url: "/studio",
+  },
+};
+
+const PRICING = [
+  {
+    service: "Hand-Drawn Clipping Path & Background Removal",
+    price: "$0.25",
+    unit: "/ image",
+    turnaround: "24h",
+    note: "100% hand-drawn bezier paths — zero auto-select, pixel-perfect edges.",
+  },
+  {
+    service: "Multi-Layer Color Correction & Product Retouching",
+    price: "$0.50",
+    unit: "/ image",
+    turnaround: "24–48h",
+    note: "White balance, exposure, dust & scratch removal, Amazon-ready output.",
+  },
+  {
+    service: "Ghost Mannequin / Neck Joint",
+    price: "$0.85",
+    unit: "/ image",
+    turnaround: "24–48h",
+    note: "Natural neck joints and symmetric hollow effects for apparel catalogs.",
+  },
+  {
+    service: "High-End Jewelry & Complex Hair Masking",
+    price: "$1.50",
+    unit: "/ image",
+    turnaround: "48h",
+    note: "Alpha-channel masking for reflective jewelry, fur, hair and flyaways.",
+  },
+];
+
+const GUARANTEES = [
+  "Dedicated senior retoucher + QA pass on every file",
+  "Raw file confidentiality — deleted from our storage on request",
+  "Free revisions until the marketplace approves",
+  "Bulk capacity: 2,000+ images/day at peak season",
+];
+
+export default function StudioPage() {
+  return (
+    <div className="bg-dot-grid">
+      {/* Page hero */}
+      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+          / Pro Image Post-Production Studio
+        </p>
+        <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold tracking-[-0.03em] text-primary sm:text-5xl">
+          Pixel-perfect visuals, <span className="text-gradient-brand">at e-commerce scale.</span>
+        </h1>
+        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-secondary">
+          The same pipeline behind ClippingBD&apos;s enterprise workflow — manual
+          hand-drawn clipping paths, ghost mannequin, and studio retouching, with
+          automated Python FastAPI delivery for catalogs of any size.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <span className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3.5 py-2 font-mono text-[12px] text-accent">
+            <StudioIcon size={16} /> FROM $0.25 / IMAGE
+          </span>
+          <span className="flex items-center gap-2 rounded-full border border-accent-emerald/30 bg-accent-emerald/10 px-3.5 py-2 font-mono text-[12px] text-accent-emerald">
+            <Clock size={14} strokeWidth={2} /> FREE TRIAL — 6H DELIVERY
+          </span>
+        </div>
+      </section>
+
+      {/* Before/After slider */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="grid items-start gap-8 lg:grid-cols-[1.25fr_0.75fr]">
+          <div>
+            <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
+              Drag the handle. Inspect the edges.
+            </h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-secondary">
+              Raw product photo on the left, clipped &amp; color-corrected result on
+              the right — zoom in anywhere: no halos, no jagged edges, no missing
+              pixels. That is what hand-drawn paths buy you.
+            </p>
+            <div className="mt-6">
+              <BeforeAfterSlider />
+            </div>
+          </div>
+
+          {/* Transparent pricing */}
+          <div className="space-y-3">
+            {PRICING.map((p) => (
+              <div key={p.service} className="bento-card rounded-2xl p-5">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="text-[13.5px] font-semibold leading-snug text-primary">{p.service}</h3>
+                  <p className="shrink-0 font-mono text-lg font-bold text-accent">
+                    {p.price}
+                    <span className="text-[11px] font-normal text-muted">{p.unit}</span>
+                  </p>
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-secondary">{p.note}</p>
+                <p className="mt-2 font-mono text-[11px] text-muted">TURNAROUND · {p.turnaround}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Guarantees + trial form */}
+      <section className="mx-auto max-w-6xl px-4 pb-6 pt-6 sm:px-6">
+        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
+              Studio guarantees.
+            </h2>
+            <ul className="mt-5 space-y-3">
+              {GUARANTEES.map((g) => (
+                <li key={g} className="flex items-start gap-2.5 text-sm leading-relaxed text-secondary">
+                  <Check size={17} strokeWidth={2.2} className="mt-0.5 shrink-0 text-accent-emerald" />
+                  {g}
+                </li>
+              ))}
+              <li className="flex items-start gap-2.5 text-sm leading-relaxed text-secondary">
+                <ShieldCheck size={17} strokeWidth={1.75} className="mt-0.5 shrink-0 text-accent-emerald" />
+                Volume discounts from 500 images/month — ask for the agency rate card.
+              </li>
+            </ul>
+          </div>
+          <FreeTrialForm />
+        </div>
+      </section>
+    </div>
+  );
+}
