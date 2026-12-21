@@ -7,7 +7,7 @@
  * Tilts toward the cursor (lerp 0.05) on desktop; auto-rotates gently on mobile.
  */
 import { useMemo, useRef, useState, useEffect } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 const CYAN = new THREE.Color("#06B6D4");
@@ -15,16 +15,39 @@ const INDIGO = new THREE.Color("#6366F1");
 const RUST = new THREE.Color("#F97316");
 const PARTICLE_COUNT = 180;
 
+// Per-mount random data is generated inside module-scope factories so the
+// render phase itself stays pure (react-hooks/purity).
+function makeWaveSeeds(): Float32Array {
+  return Float32Array.from({ length: 4000 }, () => Math.random() * Math.PI * 2);
+}
+
+function makeParticleField(): { positions: Float32Array; colors: Float32Array } {
+  const positions = new Float32Array(PARTICLE_COUNT * 3);
+  const colors = new Float32Array(PARTICLE_COUNT * 3);
+  const c = new THREE.Color();
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    const r = 3.6 + Math.random() * 2.6;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+    positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+    positions[i * 3 + 2] = r * Math.cos(phi);
+    // 20% Rust-ember energy nodes, 80% cyan ambient particles
+    c.copy(Math.random() < 0.2 ? RUST : CYAN);
+    colors[i * 3] = c.r;
+    colors[i * 3 + 1] = c.g;
+    colors[i * 3 + 2] = c.b;
+  }
+  return { positions, colors };
+}
+
 function NeuralCore({ autoRotate }: { autoRotate: boolean }) {
   const group = useRef<THREE.Group>(null);
   const core = useRef<THREE.Mesh>(null);
   const pointer = useRef({ x: 0, y: 0 });
 
   // Per-vertex wave seeds for the inner core
-  const seeds = useMemo(
-    () => Float32Array.from({ length: 4000 }, () => Math.random() * Math.PI * 2),
-    []
-  );
+  const seeds = useMemo(() => makeWaveSeeds(), []);
   const basePositions = useMemo(() => {
     const geo = new THREE.IcosahedronGeometry(2.2, 2);
     const arr = (geo.getAttribute("position") as THREE.BufferAttribute).array.slice();
@@ -95,25 +118,7 @@ function NeuralCore({ autoRotate }: { autoRotate: boolean }) {
 
 function Particles() {
   const ref = useRef<THREE.Points>(null);
-  const { positions, colors } = useMemo(() => {
-    const positions = new Float32Array(PARTICLE_COUNT * 3);
-    const colors = new Float32Array(PARTICLE_COUNT * 3);
-    const c = new THREE.Color();
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      const r = 3.6 + Math.random() * 2.6;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      positions[i * 3 + 2] = r * Math.cos(phi);
-      // 20% Rust-ember energy nodes, 80% cyan ambient particles
-      c.copy(Math.random() < 0.2 ? RUST : CYAN);
-      colors[i * 3] = c.r;
-      colors[i * 3 + 1] = c.g;
-      colors[i * 3 + 2] = c.b;
-    }
-    return { positions, colors };
-  }, []);
+  const { positions, colors } = useMemo(() => makeParticleField(), []);
 
   useFrame((_, delta) => {
     if (ref.current) {
@@ -147,6 +152,7 @@ export default function NeuralCoreCanvas() {
   useEffect(() => {
     // Coarse-pointer (mobile) devices get gentle auto-rotation instead of cursor tracking
     const mq = window.matchMedia("(pointer: coarse)");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync media query read on mount
     setAutoRotate(mq.matches);
     const onChange = (e: MediaQueryListEvent) => setAutoRotate(e.matches);
     mq.addEventListener("change", onChange);

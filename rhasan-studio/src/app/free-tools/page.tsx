@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import PageHero from "@/components/motion/PageHero";
+import { Reveal } from "@/components/motion/Reveal";
 import AiImageGenerator from "@/components/tools/AiImageGenerator";
 import EbookVault from "@/components/tools/EbookVault";
 import ImageCompressor from "@/components/tools/ImageCompressor";
+import ToolsNetworkFlow from "@/components/flow/ToolsNetworkFlow";
 import { Sparkles, BookOpen, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -38,60 +41,95 @@ const SECTIONS = [
 export default function FreeToolsPage() {
   return (
     <div className="bg-dot-grid">
-      {/* Page hero */}
-      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
-        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
-          / Free Tools — No Sign-Up Required
-        </p>
-        <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold tracking-[-0.03em] text-primary sm:text-5xl">
-          Useful tools first. <span className="text-gradient-brand">Pitches second.</span>
-        </h1>
-        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-secondary">
-          The same engines that power our client platforms — unlocked for free.
-          If they save you time, imagine what a full build would do.
-        </p>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-3">
-          {SECTIONS.map((s) => (
-            <li key={s.label} className="bento-card rounded-2xl p-5">
-              <s.icon size={24} strokeWidth={1.75} className="text-accent" />
-              <h2 className="mt-3 font-display text-[15px] font-bold text-primary">{s.label}</h2>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-secondary">{s.desc}</p>
-            </li>
+      <PageHero
+        eyebrow="/ Free Tools — No Sign-Up Required"
+        title="Useful tools first."
+        accentTitle="Pitches second."
+        description="The same engines that power our client platforms — unlocked for free. If they save you time, imagine what a full build would do."
+      />
+
+      {/* Tools network — n8n-style hub-and-spoke graph */}
+      <section className="mx-auto max-w-6xl px-4 pb-4 pt-6 sm:px-6">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / Wire Them Into Your Workflow
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            You&apos;re the hub. <span className="text-gradient-brand">Connect anything.</span>
+          </h2>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
+            The graph below is fully live — drag any node, and drag from one
+            connector dot to another to sketch the automation you&apos;d want
+            built around these tools. It works like n8n: you wire it, we ship it.
+          </p>
+        </Reveal>
+        <Reveal delay={0.25} className="mt-10">
+          <ToolsNetworkFlow />
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-3 text-center font-mono text-[11px] text-muted">
+            INTERACTIVE NETWORK · DRAG NODES · CONNECT ANY DOT TO ANY DOT
+          </p>
+        </Reveal>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {SECTIONS.map((s, i) => (
+            <Reveal key={s.label} delay={i * 0.1}>
+              <div className="bento-card h-full rounded-2xl p-5">
+                <s.icon size={24} strokeWidth={1.75} className="text-accent" />
+                <h2 className="mt-3 font-display text-[15px] font-bold text-primary">{s.label}</h2>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-secondary">{s.desc}</p>
+              </div>
+            </Reveal>
           ))}
-        </ul>
+        </div>
       </section>
 
       {/* Tool 1: AI Image Generator */}
       <section id="ai-image-generator" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12 sm:px-6">
-        <div className="mb-6 flex items-center gap-3">
-          <Sparkles size={22} strokeWidth={1.75} className="text-accent" />
-          <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
-            AI Image Generator
-          </h2>
-        </div>
-        <AiImageGenerator />
+        <Reveal>
+          <div className="mb-6 flex items-center gap-3">
+            <Sparkles size={22} strokeWidth={1.75} className="text-accent" />
+            <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
+              AI Image Generator
+            </h2>
+          </div>
+        </Reveal>
+        <Reveal delay={0.15}>
+          <AiImageGenerator />
+        </Reveal>
       </section>
 
       {/* Tool 2: E-book vault */}
       <section id="ebook-vault" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12 sm:px-6">
-        <div className="mb-6 flex items-center gap-3">
-          <BookOpen size={22} strokeWidth={1.75} className="text-accent-emerald" />
-          <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
-            Engineering &amp; Growth E-Book Vault
-          </h2>
-        </div>
-        <EbookVault />
+        <Reveal>
+          <div className="mb-6 flex items-center gap-3">
+            <BookOpen size={22} strokeWidth={1.75} className="text-accent-emerald" />
+            <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
+              Engineering &amp; Growth E-Book Vault
+            </h2>
+          </div>
+        </Reveal>
+        <Reveal delay={0.15}>
+          <EbookVault />
+        </Reveal>
       </section>
 
       {/* Tool 3: Image compressor */}
       <section id="image-optimizer" className="mx-auto max-w-6xl scroll-mt-28 px-4 pb-12 sm:px-6">
-        <div className="mb-6 flex items-center gap-3">
-          <Zap size={22} strokeWidth={1.75} className="text-accent" />
-          <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
-            Image Optimizer &amp; WebP Converter
-          </h2>
-        </div>
-        <ImageCompressor />
+        <Reveal>
+          <div className="mb-6 flex items-center gap-3">
+            <Zap size={22} strokeWidth={1.75} className="text-accent" />
+            <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
+              Image Optimizer &amp; WebP Converter
+            </h2>
+          </div>
+        </Reveal>
+        <Reveal delay={0.15}>
+          <ImageCompressor />
+        </Reveal>
       </section>
     </div>
   );

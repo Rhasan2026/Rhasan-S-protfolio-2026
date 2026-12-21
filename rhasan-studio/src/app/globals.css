@@ -163,3 +163,54 @@ body {
 .animate-float-slow {
   animation: float-slow 6s ease-in-out infinite;
 }
+
+/* ── React Flow (xyflow) obsidian theme ───────────────────── */
+.flow-canvas .react-flow__attribution {
+  background: transparent;
+  color: #52525b;
+}
+.flow-canvas .react-flow__edge-path {
+  stroke: rgba(6, 182, 212, 0.5);
+  stroke-width: 1.5;
+}
+.flow-canvas .react-flow__edge.animated .react-flow__edge-path {
+  stroke-dasharray: 5 5;
+  animation: flow-dash 0.9s linear infinite;
+}
+.flow-canvas .react-flow__edge.selected .react-flow__edge-path,
+.flow-canvas .react-flow__edge:hover .react-flow__edge-path {
+  stroke: #06b6d4;
+  stroke-width: 2;
+}
+.flow-canvas .react-flow__handle {
+  border-radius: 9999px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.flow-canvas .react-flow__handle:hover {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 6px rgba(6, 182, 212, 0.18);
+}
+.flow-canvas .react-flow__handle-connecting {
+  box-shadow: 0 0 0 7px rgba(6, 182, 212, 0.3);
+}
+.flow-canvas .react-flow__node {
+  font-family: var(--font-sans);
+  cursor: grab;
+}
+.flow-canvas .react-flow__node:active {
+  cursor: grabbing;
+}
+.flow-canvas .react-flow__node.dragging {
+  cursor: grabbing;
+}
+.flow-canvas .react-flow__pane {
+  cursor: default;
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -10;
+  }
+}

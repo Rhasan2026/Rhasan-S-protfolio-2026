@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import PageHero from "@/components/motion/PageHero";
+import { Reveal } from "@/components/motion/Reveal";
 import { SeoGrowthIcon } from "@/components/brand/ServiceIcons";
 import { Check, ArrowUpRight, Gauge, Bot, MessageSquareQuote } from "lucide-react";
+import SearchVisibilityFlow from "@/components/flow/SearchVisibilityFlow";
 
 export const metadata: Metadata = {
   title: "SEO, GEO & AEO Search Dominance — from $299",
@@ -104,106 +107,130 @@ const FAQ = [
 export default function GrowthPage() {
   return (
     <div className="bg-dot-grid">
-      {/* Page hero */}
-      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
-        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
-          / Growth — SEO · GEO · AEO
-        </p>
-        <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold tracking-[-0.03em] text-primary sm:text-5xl">
-          Be found in Google. <span className="text-gradient-brand">Be cited by AI.</span>
-        </h1>
-        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-secondary">
-          In 2026, buyers ask ChatGPT and Perplexity before they search Google.
-          Winning means dominating all three layers of search visibility — and it
-          starts with engineering, not content mills.
-        </p>
-        <div className="mt-6">
-          <SeoGrowthIcon size={48} />
-        </div>
-      </section>
+      <PageHero
+        eyebrow="/ Growth — SEO · GEO · AEO"
+        title="Be found in Google."
+        accentTitle="Be cited by AI."
+        description="In 2026, buyers ask ChatGPT and Perplexity before they search Google. Winning means dominating all three layers of search visibility — and it starts with engineering, not content mills."
+        badges={<SeoGrowthIcon size={48} />}
+      />
 
       {/* Three layers */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-4 lg:grid-cols-3">
-          {LAYERS.map((l) => (
-            <article key={l.title} className={`bento-card rounded-2xl p-6 ${l.border}`}>
-              <l.icon size={30} strokeWidth={1.75} className={l.accent} />
-              <h2 className="mt-4 font-display text-lg font-bold tracking-[-0.02em] text-primary">
-                {l.title}
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-secondary">{l.text}</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {l.tags.map((t) => (
-                  <span key={t} className="rounded-lg border border-border-subtle bg-elevated px-2.5 py-1 font-mono text-[11px] text-secondary">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </article>
+          {LAYERS.map((l, i) => (
+            <Reveal key={l.title} delay={i * 0.1}>
+              <article className={`bento-card h-full rounded-2xl p-6 ${l.border}`}>
+                <l.icon size={30} strokeWidth={1.75} className={l.accent} />
+                <h2 className="mt-4 font-display text-lg font-bold tracking-[-0.02em] text-primary">
+                  {l.title}
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-secondary">{l.text}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {l.tags.map((t) => (
+                    <span key={t} className="rounded-lg border border-border-subtle bg-elevated px-2.5 py-1 font-mono text-[11px] text-secondary">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>
 
+      {/* Visibility funnel — n8n-style node graph */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / The Visibility Funnel, Live
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            Signals in. <span className="text-gradient-brand">Surfaces out.</span>
+          </h2>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
+            Everything we engineer on the left feeds the three optimization
+            layers, which pay out on the search surfaces that actually convert.
+            Drag nodes to rearrange the funnel or wire your own paths.
+          </p>
+        </Reveal>
+        <Reveal delay={0.25} className="mt-10">
+          <SearchVisibilityFlow />
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-3 text-center font-mono text-[11px] text-muted">
+            INTERACTIVE FUNNEL · DRAG NODES · WIRE SIGNALS TO SURFACES
+          </p>
+        </Reveal>
+      </section>
+
       {/* Packages */}
       <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-        <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
-          Growth packages — <span className="font-mono text-2xl">$299 – $950</span>
-        </h2>
+        <Reveal>
+          <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            Growth packages — <span className="font-mono text-2xl">$299 – $950</span>
+          </h2>
+        </Reveal>
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
-          {PACKAGES.map((p) => (
-            <article
-              key={p.name}
-              className={`bento-card relative flex flex-col rounded-2xl p-6 ${
-                p.featured ? "ring-1 ring-accent/50" : ""
-              }`}
-            >
-              {p.featured && (
-                <span className="absolute -top-2.5 right-5 rounded-full bg-accent px-2.5 py-1 font-mono text-[10px] font-bold text-obsidian">
-                  MOST POPULAR
-                </span>
-              )}
-              <h3 className="font-display text-lg font-bold text-primary">{p.name}</h3>
-              <p className="mt-1 font-mono text-3xl font-bold text-accent">{p.price}</p>
-              <p className="mt-1 font-mono text-[11px] text-muted">IDEAL FOR · {p.ideal}</p>
-              <ul className="mt-5 flex-1 space-y-2.5">
-                {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-secondary">
-                    <Check size={16} strokeWidth={2.2} className="mt-0.5 shrink-0 text-accent" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="/services#quote"
-                className="mt-6 inline-flex items-center justify-between gap-2 rounded-xl border border-border-subtle bg-elevated px-4 py-3 text-sm font-semibold text-primary transition-colors duration-200 hover:border-accent/50 group"
+          {PACKAGES.map((p, i) => (
+            <Reveal key={p.name} delay={i * 0.1}>
+              <article
+                className={`bento-card relative flex h-full flex-col rounded-2xl p-6 ${
+                  p.featured ? "ring-1 ring-accent/50" : ""
+                }`}
               >
-                Start with this package
-                <ArrowUpRight size={15} strokeWidth={2.2} className="text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
-            </article>
+                {p.featured && (
+                  <span className="absolute -top-2.5 right-5 rounded-full bg-accent px-2.5 py-1 font-mono text-[10px] font-bold text-obsidian">
+                    MOST POPULAR
+                  </span>
+                )}
+                <h3 className="font-display text-lg font-bold text-primary">{p.name}</h3>
+                <p className="mt-1 font-mono text-3xl font-bold text-accent">{p.price}</p>
+                <p className="mt-1 font-mono text-[11px] text-muted">IDEAL FOR · {p.ideal}</p>
+                <ul className="mt-5 flex-1 space-y-2.5">
+                  {p.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-secondary">
+                      <Check size={16} strokeWidth={2.2} className="mt-0.5 shrink-0 text-accent" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="/services#quote"
+                  className="mt-6 inline-flex items-center justify-between gap-2 rounded-xl border border-border-subtle bg-elevated px-4 py-3 text-sm font-semibold text-primary transition-colors duration-200 hover:border-accent/50 group"
+                >
+                  Start with this package
+                  <ArrowUpRight size={15} strokeWidth={2.2} className="text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* FAQ (answer-engine optimized) */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
-          Frequently asked questions
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm text-secondary">
-          Structured answers, exactly how answer engines like them.
-        </p>
+        <Reveal>
+          <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            Frequently asked questions
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm text-secondary">
+            Structured answers, exactly how answer engines like them.
+          </p>
+        </Reveal>
         <div className="mt-8 grid gap-3 lg:grid-cols-2">
-          {FAQ.map((item) => (
-            <details key={item.q} className="bento-card group rounded-2xl p-5 [&_summary]:cursor-pointer">
-              <summary className="flex list-none items-center justify-between gap-3 font-display text-[15px] font-bold text-primary marker:hidden [&::-webkit-details-marker]:hidden">
-                {item.q}
-                <span className="shrink-0 font-mono text-lg leading-none text-accent transition-transform duration-200 group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 text-sm leading-relaxed text-secondary">{item.a}</p>
-            </details>
+          {FAQ.map((item, i) => (
+            <Reveal key={item.q} delay={i * 0.08}>
+              <details className="bento-card group rounded-2xl p-5 [&_summary]:cursor-pointer">
+                <summary className="flex list-none items-center justify-between gap-3 font-display text-[15px] font-bold text-primary marker:hidden [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <span className="shrink-0 font-mono text-lg leading-none text-accent transition-transform duration-200 group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-secondary">{item.a}</p>
+              </details>
+            </Reveal>
           ))}
         </div>
       </section>

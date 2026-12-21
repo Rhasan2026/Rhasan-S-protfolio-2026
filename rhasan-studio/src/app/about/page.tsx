@@ -9,6 +9,8 @@ import {
   Clock,
 } from "lucide-react";
 import { GithubIcon, FacebookIcon } from "@/components/brand/BrandIcons";
+import { Reveal, WordReveal } from "@/components/motion/Reveal";
+import SkillsGraphFlow from "@/components/flow/SkillsGraphFlow";
 
 export const metadata: Metadata = {
   title: "About Rakibul Hasan (Rhasan@dev) — Founder & Lead Architect",
@@ -109,6 +111,7 @@ export default function AboutPage() {
     <div className="bg-dot-grid">
       {/* Hero profile card */}
       <section className="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
+        <Reveal y={34} blur={16}>
         <div className="bento-card grid items-center gap-8 rounded-3xl p-6 sm:p-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="relative mx-auto w-full max-w-xs">
             <div
@@ -134,7 +137,7 @@ export default function AboutPage() {
               / Founder &amp; Lead Architect
             </p>
             <h1 className="mt-2 font-display text-4xl font-extrabold tracking-[-0.03em] text-primary sm:text-5xl">
-              Rakibul Hasan
+              <WordReveal text="Rakibul Hasan" delay={0.2} />
             </h1>
             <p className="mt-2 font-mono text-sm text-accent">@Rhasan@dev</p>
             <p className="mt-4 text-[15px] leading-relaxed text-secondary">
@@ -189,16 +192,18 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* Timeline */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
-          Career &amp; education timeline
+          <WordReveal text="Career & education timeline" />
         </h2>
         <ol className="mt-10 space-y-0">
           {TIMELINE.map((t, i) => (
             <li key={`${t.role}-${i}`} className="relative flex gap-5 pb-10 last:pb-0 sm:gap-8">
+              <Reveal className="flex flex-1 gap-5 sm:gap-8" delay={0.05} y={20} blur={8}>
               {/* Rail */}
               <div className="flex flex-col items-center">
                 <span
@@ -231,6 +236,7 @@ export default function AboutPage() {
                   ))}
                 </ul>
               </div>
+              </Reveal>
             </li>
           ))}
         </ol>
@@ -241,9 +247,21 @@ export default function AboutPage() {
         <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
           Complete technical matrix
         </h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+
+        {/* Founder capability graph — n8n-style node map */}
+        <Reveal delay={0.15} className="mt-8">
+          <SkillsGraphFlow />
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-3 text-center font-mono text-[11px] text-muted">
+            INTERACTIVE CAPABILITY MAP · DRAG NODES · WIRE YOUR OWN PATHS
+          </p>
+        </Reveal>
+
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {SKILLS.map((s) => (
-            <div key={s.group} className="bento-card rounded-2xl p-6">
+            <Reveal key={s.group} y={20} blur={8}>
+              <div className="bento-card h-full rounded-2xl p-6">
               <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">
                 {s.group}
               </h3>
@@ -257,11 +275,13 @@ export default function AboutPage() {
                   </span>
                 ))}
               </div>
-            </div>
+              </div>
+            </Reveal>
           ))}
         </div>
 
-        <div className="mt-10 rounded-2xl border border-accent/30 bg-accent/[0.06] p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <Reveal delay={0.1}>
+          <div className="mt-10 rounded-2xl border border-accent/30 bg-accent/[0.06] p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
           <div>
             <h3 className="font-display text-xl font-bold text-primary">
               Work directly with the architect.
@@ -277,7 +297,8 @@ export default function AboutPage() {
           >
             Scope your project →
           </a>
-        </div>
+          </div>
+        </Reveal>
       </section>
     </div>
   );

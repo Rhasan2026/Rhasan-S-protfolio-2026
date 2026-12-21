@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
+    "@xyflow/react": "^13.1.0",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.94.0",
     "next": "16.5.3",
