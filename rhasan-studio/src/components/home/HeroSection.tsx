@@ -217,7 +217,7 @@ export default function HeroSection() {
               delay={0.35}
               stagger={0.05}
             />{" "}
-            <WordReveal text="3D Experiences & Visual Studios." delay={1.15} stagger={0.05} />
+            <WordReveal text="3D Experiences & Visual Studios." delay={1.15} stagger={0.05} wordClassName="text-gradient-aurora" />
           </motion.h1>
 
           <motion.p
