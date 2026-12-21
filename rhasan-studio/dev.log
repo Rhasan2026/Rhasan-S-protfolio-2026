@@ -45,3 +45,108 @@ Route / is rendering with server caches disabled. Next.js skips Instant Navigati
  GET / 200 in 134ms (next.js: 0.9ms, application-code: 133ms)
  GET / 200 in 82ms (next.js: 0.8ms, application-code: 81ms)
  GET / 200 in 59ms (next.js: 0.8ms, application-code: 58ms)
+ GET / 200 in 67ms (next.js: 1.0ms, application-code: 66ms)
+ GET / 200 in 70ms (next.js: 0.8ms, application-code: 69ms)
+ GET / 200 in 60ms (next.js: 0.6ms, application-code: 60ms)
+ GET / 200 in 125ms (next.js: 0.9ms, application-code: 124ms)
+ GET / 200 in 59ms (next.js: 0.8ms, application-code: 58ms)
+ GET / 200 in 63ms (next.js: 0.9ms, application-code: 62ms)
+⚠ Blocked cross-origin request to Next.js dev resource /__nextjs_font/geist-latin.woff2 from "preview-chat-4dc51370-9b4f-4d55-925f-5d0c9ac88580.space-z.ai".
+Cross-origin access to Next.js dev resources is blocked by default for safety.
+
+To allow this host in development, add it to "allowedDevOrigins" in next.config.js and restart the dev server:
+
+// next.config.js
+module.exports = {
+  allowedDevOrigins: ['preview-chat-4dc51370-9b4f-4d55-925f-5d0c9ac88580.space-z.ai'],
+}
+
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /services 200 in 90ms (next.js: 3ms, application-code: 88ms)
+ GET /studio 200 in 36ms (next.js: 2.0ms, application-code: 34ms)
+ GET /studio 200 in 39ms (next.js: 1.6ms, application-code: 37ms)
+ GET / 200 in 30ms (next.js: 1.3ms, application-code: 28ms)
+ GET / 200 in 69ms (next.js: 0.9ms, application-code: 68ms)
+ GET / 200 in 68ms (next.js: 1.1ms, application-code: 67ms)
+ GET / 200 in 278ms (next.js: 0.8ms, application-code: 277ms)
+ GET / 200 in 167ms (next.js: 0.8ms, application-code: 166ms)
+ GET / 200 in 164ms (next.js: 0.7ms, application-code: 163ms)
+ GET /studio 200 in 63ms (next.js: 1.1ms, application-code: 62ms)
+ GET / 200 in 56ms (next.js: 0.8ms, application-code: 55ms)
+ GET / 200 in 33ms (next.js: 1.4ms, application-code: 31ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /services 200 in 36ms (next.js: 1.7ms, application-code: 34ms)
+ GET /studio 200 in 48ms (next.js: 2ms, application-code: 46ms)
+ GET /growth 200 in 46ms (next.js: 1.8ms, application-code: 45ms)
+ GET /free-tools 200 in 37ms (next.js: 1.7ms, application-code: 35ms)
+ GET /about 200 in 46ms (next.js: 2ms, application-code: 44ms)
+✓ Compiled in 202ms
+✓ Compiled in 156ms
+✓ Compiled in 83ms
+✓ Compiled in 65ms
+✓ Compiled in 43ms
+✓ Compiled in 24ms
+✓ Compiled in 64ms
+✓ Compiled in 134ms
+✓ Compiled in 20ms
+✓ Compiled in 531ms
+✓ Compiled in 57ms
+✓ Compiled in 60ms
+ GET / 200 in 147ms (next.js: 6ms, application-code: 141ms)
+ GET / 200 in 62ms (next.js: 0.7ms, application-code: 61ms)
+ GET / 200 in 81ms (next.js: 0.8ms, application-code: 80ms)
+ GET / 200 in 255ms (next.js: 0.9ms, application-code: 254ms)
+✓ Compiled in 204ms
+ GET / 200 in 245ms (next.js: 6ms, application-code: 239ms)
+✓ Compiled in 321ms
+[browser] ./src/components/layout/Navbar.tsx:213:10
+Error: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+  211 |             </Link>
+  212 |           </motion.div>
+> 213 |         )}
+      |          ^
+  214 |       </AnimatePresence>
+  215 |     </header>
+  216 |   );
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./src/components/layout/Navbar.tsx
+    ./src/app/layout.tsx 
+[browser] ./src/components/layout/Navbar.tsx:213:10
+Error: Unexpected token. Did you mean `{'}'}` or `&rbrace;`?
+  211 |             </Link>
+  212 |           </motion.div>
+> 213 |         )}
+      |          ^
+  214 |       </AnimatePresence>
+  215 |     </header>
+  216 |   );
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./src/components/layout/Navbar.tsx
+    ./src/app/layout.tsx 
+✓ Compiled in 210ms
+ GET / 200 in 118ms (next.js: 14ms, application-code: 103ms)
+ GET / 200 in 229ms (next.js: 0.8ms, application-code: 228ms)
+ GET /services 200 in 206ms (next.js: 2ms, application-code: 204ms)
+ GET /studio 200 in 227ms (next.js: 1.8ms, application-code: 225ms)
+ GET /growth 200 in 198ms (next.js: 6ms, application-code: 192ms)
+ GET /free-tools 200 in 120ms (next.js: 1.8ms, application-code: 119ms)
+ GET /about 200 in 82ms (next.js: 1.8ms, application-code: 81ms)
+ GET /nonexistent-404-test 404 in 1066ms (next.js: 999ms, application-code: 68ms)
+ GET / 200 in 166ms (next.js: 4ms, application-code: 163ms)
+ GET /services 200 in 113ms (next.js: 5ms, application-code: 108ms)
+ GET /studio 200 in 131ms (next.js: 2ms, application-code: 129ms)
+ GET /growth 200 in 84ms (next.js: 1.2ms, application-code: 83ms)
+ GET /free-tools 200 in 108ms (next.js: 0.9ms, application-code: 107ms)
+ GET /about 200 in 139ms (next.js: 1.1ms, application-code: 138ms)
+ GET /this-page-does-not-exist 404 in 153ms (next.js: 6ms, application-code: 146ms)
+ GET / 200 in 191ms (next.js: 1.0ms, application-code: 190ms)
+ GET / 200 in 63ms (next.js: 0.9ms, application-code: 62ms)

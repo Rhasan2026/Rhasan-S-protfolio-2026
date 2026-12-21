@@ -1,0 +1,9 @@
+
+> rhasan-studio@0.1.0 start
+> next start -p 3001
+
+▲ Next.js 16.5.3
+- Local:         http://localhost:3001
+- Network:       http://21.0.16.212:3001
+✓ Ready in 260ms
+✓ Running next.config.ts took 54ms

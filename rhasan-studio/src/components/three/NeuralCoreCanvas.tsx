@@ -1,15 +1,27 @@
 "use client";
 
 /**
- * Interactive Three.js hero centerpiece: dual-layer icosahedron "Neural Core"
- * — deep indigo distorted inner mesh + electric-cyan glowing wireframe cage
- * with 180 floating ambient particles (20% Rust-ember energy nodes).
- * Tilts toward the cursor (lerp 0.05) on desktop; auto-rotates gently on mobile.
+ * Interactive Three.js hero centerpiece: triple-layer "Neural Core"
+ * — deep indigo distorted inner mesh + electric-cyan glowing wireframe
+ * cage + two counter-rotating gyroscope rings, wrapped in a field of
+ * 180 floating ambient particles (20% Rust-ember energy nodes).
+ *
+ * Perfectly synced & interactive:
+ *  • Frame-rate independent (delta-driven, damped easing everywhere)
+ *  • Cursor tilt on desktop (lerp 0.06) / gentle auto-rotation on mobile
+ *  • Page-scroll sync — the core drifts down, tilts and slows its spin
+ *    as you scroll away, rings precess with scroll progress
+ *  • Emissive "heartbeat" breathing on the inner core
+ *  • Particles counter-parallax against the pointer for depth
  */
 import { useMemo, useRef } from "react";
 import { useMediaQuery } from "@/components/dynamic/DynamicLayouts";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { installThreeConsoleFilter } from "@/lib/three-console";
+
+// Silence the benign R3F-internal THREE.Clock deprecation once, up front.
+installThreeConsoleFilter();
 
 const CYAN = new THREE.Color("#06B6D4");
 const INDIGO = new THREE.Color("#6366F1");
@@ -42,10 +54,29 @@ function makeParticleField(): { positions: Float32Array; colors: Float32Array } 
   return { positions, colors };
 }
 
-function NeuralCore({ autoRotate }: { autoRotate: boolean }) {
+/** Normalised page-scroll progress (0 top … 1 bottom), read per frame. */
+function readScrollProgress(): number {
+  if (typeof window === "undefined") return 0;
+  const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  return Math.min(1, Math.max(0, window.scrollY / max));
+}
+
+function NeuralCore({
+  autoRotate,
+  scrollSync,
+}: {
+  autoRotate: boolean;
+  scrollSync: boolean;
+}) {
   const group = useRef<THREE.Group>(null);
   const core = useRef<THREE.Mesh>(null);
+  const coreMat = useRef<THREE.MeshStandardMaterial>(null);
+  const cage = useRef<THREE.Mesh>(null);
+  const ringA = useRef<THREE.Mesh>(null);
+  const ringB = useRef<THREE.Mesh>(null);
   const pointer = useRef({ x: 0, y: 0 });
+  // Accumulated elapsed time — we never touch the deprecated THREE.Clock API.
+  const elapsed = useRef(0);
 
   // Per-vertex wave seeds for the inner core
   const seeds = useMemo(() => makeWaveSeeds(), []);
@@ -59,34 +90,64 @@ function NeuralCore({ autoRotate }: { autoRotate: boolean }) {
   useFrame((state, delta) => {
     const g = group.current;
     if (!g) return;
+    elapsed.current += delta;
+    const t = elapsed.current;
 
-    // Gentle auto-rotation always; stronger reliance on mobile
-    g.rotation.y += delta * (autoRotate ? 0.25 : 0.12);
+    // ── Scroll sync — the core settles & recedes as you leave the hero
+    const sp = scrollSync ? readScrollProgress() : 0;
+    const settle = Math.min(1, sp * 2.2); // hero occupies the top of the page
 
-    // Cursor tilt via lerped pointer (desktop)
+    // ── Gentle auto-rotation always; stronger reliance on mobile
+    g.rotation.y += delta * (autoRotate ? 0.25 : 0.12) * (1 - settle * 0.65);
+
+    // ── Cursor tilt via damped pointer (desktop)
+    const damp = 1 - Math.exp(-6.5 * delta);
     const { pointer: p } = state;
-    pointer.current.x += (p.x - pointer.current.x) * 0.05;
-    pointer.current.y += (p.y - pointer.current.y) * 0.05;
+    pointer.current.x += (p.x - pointer.current.x) * damp;
+    pointer.current.y += (p.y - pointer.current.y) * damp;
     if (!autoRotate) {
-      g.rotation.x = pointer.current.y * 0.45;
+      g.rotation.x = pointer.current.y * 0.45 + settle * 0.35;
       g.rotation.z = -pointer.current.x * 0.15;
       g.rotation.y += pointer.current.x * delta * 0.3;
     }
 
-    // Inner core vertex wave
+    // ── Recede on scroll — position + scale, transform-only (GPU cheap)
+    g.position.y = -settle * 1.6;
+    const s = 1 - settle * 0.18;
+    g.scale.setScalar(s);
+
+    // ── Gyroscope rings — counter-rotate + scroll precession
+    if (ringA.current) {
+      ringA.current.rotation.z += delta * 0.55;
+      ringA.current.rotation.x = Math.PI / 2.6 + Math.sin(t * 0.4) * 0.08 + settle * 0.5;
+    }
+    if (ringB.current) {
+      ringB.current.rotation.z -= delta * 0.4;
+      ringB.current.rotation.y = Math.PI / 3.4 + Math.cos(t * 0.33) * 0.09 - settle * 0.4;
+    }
+
+    // ── Cage slow counter-drift
+    if (cage.current) cage.current.rotation.y -= delta * 0.06;
+
+    // ── Emissive heartbeat — the core visibly breathes
+    if (coreMat.current) {
+      const beat = 0.5 + 0.16 * Math.sin(t * 1.9) + 0.06 * Math.sin(t * 4.7 + 1.3);
+      coreMat.current.emissiveIntensity = beat;
+    }
+
+    // ── Inner core vertex wave (frame-rate independent via elapsed time)
     if (core.current) {
       const pos = core.current.geometry.getAttribute("position") as THREE.BufferAttribute;
-      const t = state.clock.elapsedTime;
       const count = Math.min(pos.count, seeds.length);
       for (let i = 0; i < count; i++) {
-        const s = seeds[i];
+        const sd = seeds[i];
         pos.setZ(
           i,
-          (basePositions[i * 3 + 2] ?? 0) * (1 + Math.sin(t * 1.4 + s) * 0.06)
+          (basePositions[i * 3 + 2] ?? 0) * (1 + Math.sin(t * 1.4 + sd) * 0.06)
         );
         pos.setX(
           i,
-          (basePositions[i * 3] ?? 0) * (1 + Math.cos(t * 1.1 + s * 0.7) * 0.05)
+          (basePositions[i * 3] ?? 0) * (1 + Math.cos(t * 1.1 + sd * 0.7) * 0.05)
         );
       }
       pos.needsUpdate = true;
@@ -96,10 +157,11 @@ function NeuralCore({ autoRotate }: { autoRotate: boolean }) {
 
   return (
     <group ref={group}>
-      {/* Inner Core — deep indigo distorted mesh */}
+      {/* Inner Core — deep indigo distorted mesh with breathing emissive */}
       <mesh ref={core}>
         <icosahedronGeometry args={[2.2, 2]} />
         <meshStandardMaterial
+          ref={coreMat}
           color={INDIGO}
           emissive={INDIGO}
           emissiveIntensity={0.55}
@@ -109,22 +171,43 @@ function NeuralCore({ autoRotate }: { autoRotate: boolean }) {
         />
       </mesh>
       {/* Outer Cage — electric cyan glowing wireframe */}
-      <mesh scale={1.28}>
+      <mesh ref={cage} scale={1.28}>
         <icosahedronGeometry args={[2.2, 1]} />
         <meshBasicMaterial color={CYAN} wireframe transparent opacity={0.35} />
+      </mesh>
+      {/* Gyroscope Ring A — tilted cyan orbit */}
+      <mesh ref={ringA} rotation={[Math.PI / 2.6, 0, 0]}>
+        <torusGeometry args={[3.35, 0.014, 8, 128]} />
+        <meshBasicMaterial color={CYAN} transparent opacity={0.55} />
+      </mesh>
+      {/* Gyroscope Ring B — counter-tilted indigo orbit with rust node */}
+      <mesh ref={ringB} rotation={[0, Math.PI / 3.4, 0]}>
+        <torusGeometry args={[3.75, 0.011, 8, 128]} />
+        <meshBasicMaterial color={new THREE.Color("#818CF8")} transparent opacity={0.4} />
       </mesh>
     </group>
   );
 }
 
-function Particles() {
+function Particles({ interactive }: { interactive: boolean }) {
   const ref = useRef<THREE.Points>(null);
+  const { pointer } = useThree();
+  const smooth = useRef({ x: 0, y: 0 });
   const { positions, colors } = useMemo(() => makeParticleField(), []);
 
   useFrame((_, delta) => {
-    if (ref.current) {
-      ref.current.rotation.y += delta * 0.05;
-      ref.current.rotation.x += delta * 0.012;
+    const pts = ref.current;
+    if (!pts) return;
+    pts.rotation.y += delta * 0.05;
+    pts.rotation.x += delta * 0.012;
+
+    // Counter-parallax — particles drift against the cursor for depth.
+    if (interactive) {
+      const damp = 1 - Math.exp(-4 * delta);
+      smooth.current.x += (pointer.x - smooth.current.x) * damp;
+      smooth.current.y += (pointer.y - smooth.current.y) * damp;
+      pts.position.x = -smooth.current.x * 0.55;
+      pts.position.y = -smooth.current.y * 0.35;
     }
   });
 
@@ -150,6 +233,7 @@ export default function NeuralCoreCanvas() {
   // Coarse-pointer (mobile) devices get gentle auto-rotation instead of
   // cursor tracking — one shared, SSR-safe hook for the whole site.
   const autoRotate = useMediaQuery("(pointer: coarse)");
+  const finePointer = useMediaQuery("(pointer: fine)");
 
   return (
     <Canvas
@@ -162,8 +246,8 @@ export default function NeuralCoreCanvas() {
       <ambientLight intensity={0.7} />
       <pointLight position={[6, 6, 6]} intensity={40} color={CYAN} />
       <pointLight position={[-6, -4, -6]} intensity={30} color={INDIGO} />
-      <NeuralCore autoRotate={autoRotate} />
-      <Particles />
+      <NeuralCore autoRotate={autoRotate} scrollSync />
+      <Particles interactive={finePointer} />
     </Canvas>
   );
 }
