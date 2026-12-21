@@ -14,7 +14,8 @@ import {
   Search,
   ShieldCheck,
 } from "lucide-react";
-import { fadeUp, staggerContainer, viewportOnce } from "@/components/motion";
+import { fadeUp, staggerContainer } from "@/components/motion";
+import { WordReveal } from "@/components/motion/Reveal";
 
 // SSR-safe dynamic import with a crisp CSS radial glow fallback
 const NeuralCoreCanvas = dynamic(
@@ -209,11 +210,14 @@ export default function HeroSection() {
             variants={fadeUp}
             className="mt-5 font-display text-[34px] font-extrabold leading-[1.08] tracking-[-0.03em] text-primary sm:text-5xl lg:text-[54px]"
           >
-            We Engineer{" "}
-            <span className="text-gradient-brand">
-              Production-Grade Web Apps, Rust &amp; AI SaaS,
-            </span>{" "}
-            3D Experiences &amp; Visual Studios.
+            <WordReveal text="We Engineer" stagger={0.07} />
+            <WordReveal
+              text="Production-Grade Web Apps, Rust & AI SaaS,"
+              wordClassName="text-gradient-brand"
+              delay={0.35}
+              stagger={0.05}
+            />{" "}
+            <WordReveal text="3D Experiences & Visual Studios." delay={1.15} stagger={0.05} />
           </motion.h1>
 
           <motion.p

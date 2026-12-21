@@ -28,10 +28,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
       <motion.nav
@@ -115,6 +111,7 @@ export default function Navbar() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    onClick={() => setOpen(false)}
                     className="block rounded-xl px-4 py-3 text-[15px] font-medium text-secondary transition-colors hover:bg-white/[0.06] hover:text-primary"
                   >
                     {link.label}
@@ -124,6 +121,7 @@ export default function Navbar() {
             </ul>
             <Link
               href="/services#quote"
+              onClick={() => setOpen(false)}
               className="mt-2 flex items-center justify-center gap-1.5 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-obsidian"
             >
               Get a Quote <ArrowUpRight size={15} strokeWidth={2.2} />

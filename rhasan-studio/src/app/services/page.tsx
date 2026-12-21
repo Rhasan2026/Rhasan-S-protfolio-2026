@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import PageHero from "@/components/motion/PageHero";
+import { Reveal } from "@/components/motion/Reveal";
 import PricingTiers from "@/components/pricing/PricingTiers";
 import ScopeCalculator from "@/components/pricing/ScopeCalculator";
 import SystemBlueprintSvg from "@/components/architecture/SystemBlueprintSvg";
+import ServiceStackFlow from "@/components/flow/ServiceStackFlow";
 import { RustSystemsIcon, ReaEngineIcon, FullStackIcon, RagPipelineIcon } from "@/components/brand/ServiceIcons";
 
 export const metadata: Metadata = {
@@ -43,64 +46,98 @@ const DELIVERY_STANDARDS = [
 export default function ServicesPage() {
   return (
     <div className="bg-dot-grid">
-      {/* Page hero */}
-      <section className="mx-auto max-w-6xl px-4 pb-4 pt-10 sm:px-6">
-        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
-          / Services &amp; Pricing
-        </p>
-        <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold tracking-[-0.03em] text-primary sm:text-5xl">
-          Transparent engineering, <span className="text-gradient-brand">fixed prices.</span>
-        </h1>
-        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-secondary">
-          Pick a tier, add optional modules, and get an instant estimate — every
-          software build includes domain &amp; DevOps setup options and the{" "}
-          <span className="font-semibold text-primary">60-day free maintenance warranty</span>.
-        </p>
-      </section>
+      <PageHero
+        eyebrow="/ Services & Pricing"
+        title="Transparent engineering,"
+        accentTitle="fixed prices."
+        description={
+          <>
+            Pick a tier, add optional modules, and get an instant estimate — every
+            software build includes domain &amp; DevOps setup options and the{" "}
+            <span className="font-semibold text-primary">60-day free maintenance warranty</span>.
+          </>
+        }
+      />
 
       {/* Pricing tiers */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <PricingTiers />
+        <Reveal>
+          <PricingTiers />
+        </Reveal>
+      </section>
+
+      {/* Compose-your-stack — n8n-style node graph */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / Compose Your Stack
+          </p>
+        </Reveal>
+        <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+          Every tier, <span className="text-gradient-brand">wired to its modules.</span>
+        </h2>
+        <Reveal delay={0.15}>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
+            The graph below is live: drag any node to rearrange it, or grab a
+            wire from a price tier&apos;s dot and drop it onto any engineering
+            module to sketch the exact stack you&apos;d get. Then scope it
+            precisely in the calculator further down.
+          </p>
+        </Reveal>
+        <Reveal delay={0.25} className="mt-10">
+          <ServiceStackFlow />
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-3 text-center font-mono text-[11px] text-muted">
+            INTERACTIVE GRAPH · DRAG NODES · WIRE TIERS TO MODULES
+          </p>
+        </Reveal>
       </section>
 
       {/* Architecture blueprint */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
-          / The blueprint behind every build
-        </p>
-        <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
-          One architecture, four guarantees.
-        </h2>
-        <div className="mt-8">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / The blueprint behind every build
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            One architecture, four guarantees.
+          </h2>
+        </Reveal>
+        <Reveal delay={0.15} className="mt-8">
           <SystemBlueprintSvg />
-        </div>
+        </Reveal>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {DELIVERY_STANDARDS.map((d) => (
-            <div key={d.title} className="bento-card rounded-2xl p-5">
-              <d.icon size={34} />
-              <h3 className="mt-4 font-display text-[15px] font-bold text-primary">{d.title}</h3>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-secondary">{d.text}</p>
-            </div>
+          {DELIVERY_STANDARDS.map((d, i) => (
+            <Reveal key={d.title} delay={i * 0.09}>
+              <div className="bento-card h-full rounded-2xl p-5">
+                <d.icon size={34} />
+                <h3 className="mt-4 font-display text-[15px] font-bold text-primary">{d.title}</h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-secondary">{d.text}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* Quote calculator */}
       <section id="quote" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12 sm:px-6">
-        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
-          / Interactive Quote Calculator
-        </p>
-        <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
-          Scope your project in 60 seconds.
-        </h2>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
-          Select a base tier and add-ons — the live estimate and delivery window
-          update instantly. Send it when you&apos;re ready and you&apos;ll get a
-          fixed-price proposal within 24 hours.
-        </p>
-        <div className="mt-10">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / Interactive Quote Calculator
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            Scope your project in 60 seconds.
+          </h2>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
+            Select a base tier and add-ons — the live estimate and delivery window
+            update instantly. Send it when you&apos;re ready and you&apos;ll get a
+            fixed-price proposal within 24 hours.
+          </p>
+        </Reveal>
+        <Reveal delay={0.2} className="mt-10">
           <ScopeCalculator />
-        </div>
+        </Reveal>
       </section>
     </div>
   );

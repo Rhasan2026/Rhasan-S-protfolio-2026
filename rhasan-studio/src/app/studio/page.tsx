@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import PageHero from "@/components/motion/PageHero";
+import { Reveal } from "@/components/motion/Reveal";
 import { StudioIcon } from "@/components/brand/ServiceIcons";
 import { Check, Clock, ShieldCheck } from "lucide-react";
 import BeforeAfterSlider from "@/components/studio/BeforeAfterSlider";
 import StudioEstimator from "@/components/studio/StudioEstimator";
 import FreeTrialForm from "@/components/studio/FreeTrialForm";
+import RetouchPipelineFlow from "@/components/flow/RetouchPipelineFlow";
 
 export const metadata: Metadata = {
   title: "Pro Image Post-Production Studio — $0.25/image + Free Trial",
@@ -59,33 +62,27 @@ const GUARANTEES = [
 export default function StudioPage() {
   return (
     <div className="bg-dot-grid">
-      {/* Page hero */}
-      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
-        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
-          / Pro Image Post-Production Studio
-        </p>
-        <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold tracking-[-0.03em] text-primary sm:text-5xl">
-          Pixel-perfect visuals, <span className="text-gradient-brand">at e-commerce scale.</span>
-        </h1>
-        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-secondary">
-          The same pipeline behind ClippingBD&apos;s enterprise workflow — manual
-          hand-drawn clipping paths, ghost mannequin, and studio retouching, with
-          automated Python FastAPI delivery for catalogs of any size.
-        </p>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <span className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3.5 py-2 font-mono text-[12px] text-accent">
-            <StudioIcon size={16} /> FROM $0.25 / IMAGE
-          </span>
-          <span className="flex items-center gap-2 rounded-full border border-accent-emerald/30 bg-accent-emerald/10 px-3.5 py-2 font-mono text-[12px] text-accent-emerald">
-            <Clock size={14} strokeWidth={2} /> FREE TRIAL — 6H DELIVERY
-          </span>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="/ Pro Image Post-Production Studio"
+        title="Pixel-perfect visuals,"
+        accentTitle="at e-commerce scale."
+        description="The same pipeline behind ClippingBD's enterprise workflow — manual hand-drawn clipping paths, ghost mannequin, and studio retouching, with automated Python FastAPI delivery for catalogs of any size."
+        badges={
+          <>
+            <span className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3.5 py-2 font-mono text-[12px] text-accent">
+              <StudioIcon size={16} /> FROM $0.25 / IMAGE
+            </span>
+            <span className="flex items-center gap-2 rounded-full border border-accent-emerald/30 bg-accent-emerald/10 px-3.5 py-2 font-mono text-[12px] text-accent-emerald">
+              <Clock size={14} strokeWidth={2} /> FREE TRIAL — 6H DELIVERY
+            </span>
+          </>
+        }
+      />
 
       {/* Before/After slider */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid items-start gap-8 lg:grid-cols-[1.25fr_0.75fr]">
-          <div>
+          <Reveal>
             <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
               Drag the handle. Inspect the edges.
             </h2>
@@ -97,48 +94,77 @@ export default function StudioPage() {
             <div className="mt-6">
               <BeforeAfterSlider />
             </div>
-          </div>
+          </Reveal>
 
           {/* Transparent pricing */}
           <div className="space-y-3">
-            {PRICING.map((p) => (
-              <div key={p.service} className="bento-card rounded-2xl p-5">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-[13.5px] font-semibold leading-snug text-primary">{p.service}</h3>
-                  <p className="shrink-0 font-mono text-lg font-bold text-accent">
-                    {p.price}
-                    <span className="text-[11px] font-normal text-muted">{p.unit}</span>
-                  </p>
+            {PRICING.map((p, i) => (
+              <Reveal key={p.service} delay={i * 0.08}>
+                <div className="bento-card rounded-2xl p-5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="text-[13.5px] font-semibold leading-snug text-primary">{p.service}</h3>
+                    <p className="shrink-0 font-mono text-lg font-bold text-accent">
+                      {p.price}
+                      <span className="text-[11px] font-normal text-muted">{p.unit}</span>
+                    </p>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-secondary">{p.note}</p>
+                  <p className="mt-2 font-mono text-[11px] text-muted">TURNAROUND · {p.turnaround}</p>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-secondary">{p.note}</p>
-                <p className="mt-2 font-mono text-[11px] text-muted">TURNAROUND · {p.turnaround}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
+      {/* Live retouch pipeline — n8n-style node graph */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / The Retouch Pipeline, Live
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            Watch a batch travel the line.
+          </h2>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
+            The cyan pulse shows exactly where your images are right now — from
+            raw upload to marketplace-ready delivery. Drag nodes to rearrange,
+            or wire your own hand-offs between the dots.
+          </p>
+        </Reveal>
+        <Reveal delay={0.25} className="mt-10">
+          <RetouchPipelineFlow />
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-3 text-center font-mono text-[11px] text-muted">
+            LIVE PIPELINE · PROCESSING PULSE CYCLES EVERY 2.2S · DRAG &amp; REWIRE
+          </p>
+        </Reveal>
+      </section>
+
       {/* Volume estimator */}
       <section id="estimator" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12 sm:px-6">
-        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
-          / Volume Estimator
-        </p>
-        <h2 className="mt-3 font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
-          Price your catalog in 10 seconds.
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-secondary">
-          Pick a service and set your monthly volume — volume discounts up to 20%
-          apply automatically from 500 images/month.
-        </p>
-        <div className="mt-8">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / Volume Estimator
+          </p>
+          <h2 className="mt-3 font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
+            Price your catalog in 10 seconds.
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-secondary">
+            Pick a service and set your monthly volume — volume discounts up to 20%
+            apply automatically from 500 images/month.
+          </p>
+        </Reveal>
+        <Reveal delay={0.2} className="mt-8">
           <StudioEstimator />
-        </div>
+        </Reveal>
       </section>
 
       {/* Guarantees + trial form */}
       <section className="mx-auto max-w-6xl px-4 pb-6 pt-6 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-          <div>
+          <Reveal>
             <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
               Studio guarantees.
             </h2>
@@ -154,8 +180,10 @@ export default function StudioPage() {
                 Volume discounts from 500 images/month — ask for the agency rate card.
               </li>
             </ul>
-          </div>
-          <FreeTrialForm />
+          </Reveal>
+          <Reveal delay={0.15}>
+            <FreeTrialForm />
+          </Reveal>
         </div>
       </section>
     </div>

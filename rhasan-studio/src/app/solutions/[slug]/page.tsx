@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { SOLUTIONS, getSolution } from "@/lib/solutions";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Reveal, WordReveal } from "@/components/motion/Reveal";
 
 const SITE = "https://rhasanstudio.com";
 
@@ -98,7 +99,7 @@ export default async function SolutionPage({
           / Solutions · {solution.keyword}
         </p>
         <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold tracking-[-0.03em] text-primary sm:text-5xl">
-          {solution.h1}
+          <WordReveal text={solution.h1} />
         </h1>
         <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-secondary">
           {solution.intro}
@@ -137,13 +138,15 @@ export default async function SolutionPage({
       {/* Body sections */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-4 lg:grid-cols-3">
-          {solution.sections.map((sec) => (
-            <article key={sec.heading} className="bento-card rounded-2xl p-6">
-              <h2 className="font-display text-[17px] font-bold leading-snug tracking-[-0.02em] text-primary">
-                {sec.heading}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-secondary">{sec.body}</p>
-            </article>
+          {solution.sections.map((sec, i) => (
+            <Reveal key={sec.heading} delay={i * 0.09} y={20} blur={8}>
+              <article className="bento-card h-full rounded-2xl p-6">
+                <h2 className="font-display text-[17px] font-bold leading-snug tracking-[-0.02em] text-primary">
+                  {sec.heading}
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-secondary">{sec.body}</p>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>
