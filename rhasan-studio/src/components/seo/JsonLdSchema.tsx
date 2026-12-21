@@ -4,6 +4,8 @@
  * Person (founder grounding) and FAQPage (answer engine optimization).
  */
 
+import { JsonLd } from "@/components/seo/JsonLd";
+
 const SITE = "https://rhasanstudio.com";
 
 const organization = {
@@ -162,18 +164,9 @@ const faq = {
 export function JsonLdSchema() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }}
-      />
+      <JsonLd data={organization} />
+      <JsonLd data={person} />
+      <JsonLd data={faq} />
     </>
   );
 }

@@ -2,10 +2,19 @@
 
 import { z } from "zod";
 import { store } from "@/lib/store";
+import { rateLimitByIp } from "@/lib/rate-limit";
 
 export type ActionResult<T = undefined> =
   | { ok: true; data?: T }
   | { ok: false; error: string };
+
+/** Shared guard: 8 submissions per 10 minutes per IP, per form bucket. */
+async function guard(bucket: string): Promise<string | null> {
+  const allowed = await rateLimitByIp(`actions:${bucket}`, 8, 10 * 60 * 1000);
+  return allowed
+    ? null
+    : "Too many submissions from your network — please try again later or contact us directly by email.";
+}
 
 /* ── Quote calculator ──────────────────────────────────────────────────── */
 
@@ -42,6 +51,8 @@ export async function submitProjectQuote(
   data: QuoteFormData
 ): Promise<ActionResult> {
   try {
+    const limited = await guard("quote");
+    if (limited) return { ok: false, error: limited };
     const parsed = quoteSchema.safeParse({
       ...data,
       whatsapp: data.whatsapp?.trim() || undefined,
@@ -54,7 +65,10 @@ export async function submitProjectQuote(
       whatsapp: parsed.data.whatsapp ?? undefined,
     });
     return { ok: true };
-  } catch {
+  } catch (err) {
+    if (err instanceof Error && err.name === "StoreFullError") {
+      return { ok: false, error: "We are at capacity for new quote requests right now — please email us directly at rbkhan00009@gmail.com." };
+    }
     return { ok: false, error: "Something went wrong while saving your quote. Please retry." };
   }
 }
@@ -67,7 +81,15 @@ const trialSchema = z.object({
   serviceCategory: z.enum(["CLIPPING_PATH", "GHOST_MANNEQUIN", "RETOUCHING"], {
     message: "Pick a service category.",
   }),
-  sampleLink: z.string().max(500).optional().or(z.literal("")),
+  // http(s) only — never accept javascript:/data:/file: schemes that an admin
+  // dashboard might later render as a link (stored-XSS surface).
+  sampleLink: z
+    .string()
+    .max(500)
+    .url("Sample link must be a valid URL (https://…).")
+    .regex(/^https:\/\//, "Sample link must start with https://")
+    .optional()
+    .or(z.literal("")),
   instructions: z
     .string()
     .min(10, "Tell us briefly what you need (at least 10 characters).")
@@ -86,6 +108,8 @@ export async function submitFreeTrialImage(
   data: TrialFormData
 ): Promise<ActionResult> {
   try {
+    const limited = await guard("trial");
+    if (limited) return { ok: false, error: limited };
     const parsed = trialSchema.safeParse({
       ...data,
       sampleLink: data.sampleLink?.trim() || undefined,
@@ -98,7 +122,10 @@ export async function submitFreeTrialImage(
       sampleLink: parsed.data.sampleLink ?? undefined,
     });
     return { ok: true };
-  } catch {
+  } catch (err) {
+    if (err instanceof Error && err.name === "StoreFullError") {
+      return { ok: false, error: "Trial slots are full right now — please email us directly at rbkhan00009@gmail.com." };
+    }
     return { ok: false, error: "Could not submit your trial request. Please retry." };
   }
 }
@@ -115,13 +142,19 @@ export async function logEbookDownload(data: {
   ebookSlug: string;
 }): Promise<ActionResult> {
   try {
+    const limited = await guard("ebook");
+    if (limited) return { ok: false, error: limited };
     const parsed = ebookSchema.safeParse(data);
     if (!parsed.success) {
       return { ok: false, error: parsed.error.issues[0]?.message ?? "Invalid input." };
     }
     await store.saveEbookDownload(parsed.data);
     return { ok: true };
-  } catch {
+  } catch (err) {
+    if (err instanceof Error && err.name === "StoreFullError") {
+      // Never block the download itself on telemetry capacity.
+      return { ok: true };
+    }
     return { ok: false, error: "Could not log the download. Please retry." };
   }
 }

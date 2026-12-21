@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { Mail, MapPin, ShieldCheck } from "lucide-react";
 import { GithubIcon, FacebookIcon } from "@/components/brand/BrandIcons";
+import { SOLUTIONS } from "@/lib/solutions";
 
 const SERVICE_LINKS = [
   { href: "/services", label: "Software & SaaS Engineering" },
@@ -9,6 +10,11 @@ const SERVICE_LINKS = [
   { href: "/growth", label: "SEO / GEO / AEO Growth" },
   { href: "/free-tools", label: "Free Tools & E-Books" },
 ];
+
+const SOLUTION_LINKS = SOLUTIONS.slice(0, 4).map((s) => ({
+  href: `/solutions/${s.slug}`,
+  label: s.keyword.replace(/\b\w/g, (c) => c.toUpperCase()),
+}));
 
 const COMPANY_LINKS = [
   { href: "/about", label: "Founder Profile" },
@@ -21,7 +27,7 @@ export default function Footer() {
   return (
     <footer className="relative mt-24 border-t border-border-subtle bg-card/40">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.85fr_0.95fr_0.85fr_1.2fr]">
           {/* Brand column */}
           <div>
             <Logo size={34} />
@@ -42,6 +48,22 @@ export default function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5">
               {SERVICE_LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-sm text-secondary transition-colors hover:text-accent">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Solutions (programmatic SEO mesh) */}
+          <nav aria-label="Solutions">
+            <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">
+              Solutions
+            </h3>
+            <ul className="mt-4 space-y-2.5">
+              {SOLUTION_LINKS.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-sm text-secondary transition-colors hover:text-accent">
                     {l.label}
