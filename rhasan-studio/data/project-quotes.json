@@ -1,14 +1,1 @@
-[
-  {
-    "clientName": "Test Client",
-    "email": "test@example.com",
-    "serviceTier": "Growth Full-Stack Web App",
-    "selectedModules": [],
-    "estimatedBudget": 1800,
-    "timelineWeeks": 4,
-    "projectBrief": "We need a multi-tenant SaaS platform with RAG search and Stripe billing for our e-learning startup.",
-    "status": "NEW",
-    "id": "cmxw5mh8yf1ocz5o0",
-    "createdAt": "2026-12-20T18:03:11.698Z"
-  }
-]
+[]
