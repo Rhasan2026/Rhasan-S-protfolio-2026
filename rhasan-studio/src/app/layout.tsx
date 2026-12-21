@@ -3,6 +3,8 @@ import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import ScrollProgress from "@/components/layout/ScrollProgress";
+import SiteBackground from "@/components/background/SiteBackground";
 import { JsonLdSchema } from "@/components/seo/JsonLdSchema";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -84,11 +86,16 @@ export default function RootLayout({
       lang="en"
       className={`${jakarta.variable} ${inter.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="relative flex min-h-full flex-col">
+        {/* Living 3D sky behind every page — stars, aurora seas, meteors */}
+        <SiteBackground />
+        <ScrollProgress />
         <JsonLdSchema />
         <Navbar />
-        <main className="flex-1 pt-24 lg:pt-28">{children}</main>
-        <Footer />
+        <main className="relative z-10 flex-1 pt-24 lg:pt-28">{children}</main>
+        <div className="relative z-10">
+          <Footer />
+        </div>
       </body>
     </html>
   );

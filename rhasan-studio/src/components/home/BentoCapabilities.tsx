@@ -47,7 +47,7 @@ function SpotlightCard({
       href={href}
       onMouseMove={onMouseMove}
       aria-label={label}
-      className={`bento-card ${rust ? "bento-card-rust" : ""} group relative block overflow-hidden rounded-2xl p-6 ${className}`}
+      className={`bento-card spotlight-card ${rust ? "bento-card-rust" : ""} group relative block overflow-hidden rounded-2xl p-6 ${className}`}
     >
       <span
         aria-hidden
