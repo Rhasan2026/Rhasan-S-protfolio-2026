@@ -43,3 +43,6 @@ next-env.d.ts
 # project debug log + sandbox data store
 /dev.log
 /data/
+
+# Lead-capture PII — never commit (Security pipeline finding)
+data/*.json

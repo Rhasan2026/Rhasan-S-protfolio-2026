@@ -1,4 +1,4 @@
-import { HomeSkeleton } from "@/components/ui/PageSkeleton";
+import { HomeSkeleton } from "@/components/dynamic/DynamicLayouts";
 
 export default function Loading() {
   return <HomeSkeleton />;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Upload, Loader2, Download, Trash2, Zap } from "lucide-react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -32,6 +32,19 @@ export default function ImageCompressor() {
   const [busy, setBusy] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const itemsRef = useRef<Item[]>([]);
+
+  // Keep the ref in sync via effect (no ref access during render).
+  useEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
+
+  // Revoke every remaining blob URL when the tool unmounts (no leaks).
+  useEffect(() => {
+    return () => {
+      itemsRef.current.forEach((i) => URL.revokeObjectURL(i.blobUrl));
+    };
+  }, []);
 
   const processFiles = async (files: FileList | File[]) => {
     setBusy(true);

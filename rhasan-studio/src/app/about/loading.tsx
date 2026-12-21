@@ -1,4 +1,4 @@
-import { AboutSkeleton } from "@/components/ui/PageSkeleton";
+import { AboutSkeleton } from "@/components/dynamic/DynamicLayouts";
 
 export default function Loading() {
   return <AboutSkeleton />;

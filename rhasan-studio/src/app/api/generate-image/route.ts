@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import ZAI from "z-ai-web-dev-sdk";
-import { rateLimit } from "@/lib/rate-limit";
+import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { headers } from "next/headers";
 
 const bodySchema = z.object({
@@ -32,8 +32,9 @@ const STYLE_SUFFIX: Record<string, string> = {
  * paid API, so per-IP throttling is mandatory (Security Reviewer finding #1).
  */
 export async function POST(req: Request) {
+  // Same hardened IP derivation as the server actions (spoof-resistant).
   const hdrs = await headers();
-  const ip = hdrs.get("x-forwarded-for")?.split(",")[0].trim() ?? hdrs.get("x-real-ip") ?? "unknown";
+  const ip = getClientIp(hdrs);
   if (!rateLimit(`generate-image:${ip}`, 6, 5 * 60 * 1000)) {
     return NextResponse.json(
       {
@@ -65,10 +66,16 @@ export async function POST(req: Request) {
 
   try {
     const zai = await ZAI.create();
-    const response = await zai.images.generations.create({
-      prompt: fullPrompt,
-      size: size as Parameters<typeof zai.images.generations.create>[0]["size"],
-    });
+    // Hard 60s deadline — never let a slow provider hang the request.
+    const response = await Promise.race([
+      zai.images.generations.create({
+        prompt: fullPrompt,
+        size: size as Parameters<typeof zai.images.generations.create>[0]["size"],
+      }),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("Generation timed out.")), 60_000)
+      ),
+    ]);
     const imageBase64 = response.data?.[0]?.base64;
     if (!imageBase64) throw new Error("Empty generation response.");
     return NextResponse.json({

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PageHero from "@/components/motion/PageHero";
+import { PageHero } from "@/components/dynamic/DynamicLayouts";
 import { Reveal } from "@/components/motion/Reveal";
 import { SeoGrowthIcon } from "@/components/brand/ServiceIcons";
 import { Check, ArrowUpRight, Gauge, Bot, MessageSquareQuote } from "lucide-react";

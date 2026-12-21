@@ -26,12 +26,17 @@ export default function AiImageGenerator() {
     setBusy(true);
     setError(null);
     setImage(null);
+    // Client-side 70s deadline — the spinner can never run forever.
+    const ctrl = new AbortController();
+    const timeout = setTimeout(() => ctrl.abort(), 70_000);
     try {
       const res = await fetch("/api/generate-image", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt, style, aspect }),
+        signal: ctrl.signal,
       });
+      clearTimeout(timeout);
       const data = (await res.json()) as { ok?: boolean; image?: string; error?: string };
       if (data.ok && data.image) {
         setImage(data.image);
@@ -39,8 +44,11 @@ export default function AiImageGenerator() {
         setError(data.error ?? "Generation failed — please try again.");
       }
     } catch {
-      setError("Network error — please try again.");
+      setError(
+        "The generation took too long or the network dropped — please try again."
+      );
     } finally {
+      clearTimeout(timeout);
       setBusy(false);
     }
   };

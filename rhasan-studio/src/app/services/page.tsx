@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PageHero from "@/components/motion/PageHero";
+import { PageHero } from "@/components/dynamic/DynamicLayouts";
 import { Reveal } from "@/components/motion/Reveal";
 import PricingTiers from "@/components/pricing/PricingTiers";
 import ScopeCalculator from "@/components/pricing/ScopeCalculator";

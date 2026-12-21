@@ -6,7 +6,8 @@
  * with 180 floating ambient particles (20% Rust-ember energy nodes).
  * Tilts toward the cursor (lerp 0.05) on desktop; auto-rotates gently on mobile.
  */
-import { useMemo, useRef, useState, useEffect } from "react";
+import { useMemo, useRef } from "react";
+import { useMediaQuery } from "@/components/dynamic/DynamicLayouts";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -146,20 +147,9 @@ function Particles() {
 }
 
 export default function NeuralCoreCanvas() {
-  const [autoRotate, setAutoRotate] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    // Coarse-pointer (mobile) devices get gentle auto-rotation instead of cursor tracking
-    const mq = window.matchMedia("(pointer: coarse)");
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync media query read on mount
-    setAutoRotate(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setAutoRotate(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-
-  if (failed) return <CssFallback />;
+  // Coarse-pointer (mobile) devices get gentle auto-rotation instead of
+  // cursor tracking — one shared, SSR-safe hook for the whole site.
+  const autoRotate = useMediaQuery("(pointer: coarse)");
 
   return (
     <Canvas
@@ -167,7 +157,7 @@ export default function NeuralCoreCanvas() {
       camera={{ position: [0, 0.6, 9], fov: 42 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
-      onError={() => setFailed(true)}
+      fallback={<CssFallback />}
     >
       <ambientLight intensity={0.7} />
       <pointLight position={[6, 6, 6]} intensity={40} color={CYAN} />

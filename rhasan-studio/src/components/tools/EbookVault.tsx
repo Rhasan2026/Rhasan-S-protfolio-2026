@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { BookOpen, Download, X, Loader2, Check } from "lucide-react";
 import { logEbookDownload } from "@/lib/actions";
@@ -65,22 +65,46 @@ export default function EbookVault() {
   const [pending, startTransition] = useTransition();
 
   const active = EBOOKS.find((b) => b.slug === open);
+  const emailRef = useRef<HTMLInputElement>(null);
+
+  // A11y: Escape closes the dialog; background scroll locks while open.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    // Move focus into the dialog for keyboard users.
+    requestAnimationFrame(() => emailRef.current?.focus());
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open]);
 
   const onDownload = (e: React.FormEvent) => {
     e.preventDefault();
     if (!active) return;
     setError(null);
     startTransition(async () => {
-      const res = await logEbookDownload({ email, ebookSlug: active.slug });
-      if (res.ok) {
-        setDone(active.slug);
-        // Trigger the actual file download
-        const a = document.createElement("a");
-        a.href = `/ebooks/${active.slug}.pdf`;
-        a.download = `${active.slug}.pdf`;
-        a.click();
-      } else {
-        setError(res.error);
+      try {
+        const res = await logEbookDownload({ email, ebookSlug: active.slug });
+        if (res.ok) {
+          setDone(active.slug);
+          // Trigger the actual file download
+          const a = document.createElement("a");
+          a.href = `/ebooks/${active.slug}.pdf`;
+          a.download = `${active.slug}.pdf`;
+          a.click();
+        } else {
+          setError(res.error);
+        }
+      } catch {
+        setError(
+          "Network error — the download could not be prepared. Please try again."
+        );
       }
     });
   };
@@ -108,7 +132,7 @@ export default function EbookVault() {
                 setEmail("");
                 setError(null);
               }}
-              className={`mt-5 inline-flex items-center justify-center gap-2 rounded-xl border border-border-subtle bg-elevated px-4 py-3 text-sm font-semibold text-primary transition-colors duration-200 group-hover:${"border-accent/50"}`}
+              className={`mt-5 inline-flex items-center justify-center gap-2 rounded-xl border border-border-subtle bg-elevated px-4 py-3 text-sm font-semibold text-primary transition-colors duration-200 ${b.border}`}
             >
               <Download size={15} strokeWidth={2.2} className={b.accent} />
               Free PDF download
@@ -186,6 +210,7 @@ export default function EbookVault() {
                   <div className="mt-2 flex flex-col gap-2.5 sm:flex-row">
                     <input
                       id="ebook-email"
+                      ref={emailRef}
                       required
                       type="email"
                       value={email}
