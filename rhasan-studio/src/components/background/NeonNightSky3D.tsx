@@ -45,6 +45,18 @@ interface Meteor {
   hue: string;
 }
 
+/** Drifting nebula cloud — a huge soft radial glow slowly crossing the sky. */
+interface Nebula {
+  xRatio: number;
+  yRatio: number;
+  radiusRatio: number;
+  color: string;
+  /** radians per second of drift around a lazy lissajous loop */
+  driftX: number;
+  driftY: number;
+  phase: number;
+}
+
 /* Obsidian-tuned palette — cyan / indigo / teal / violet / warm rust glint */
 const STAR_PALETTE = [
   "#E4E4E7", // obsidian white
@@ -89,6 +101,37 @@ const AURORA_RIBBONS: AuroraRibbon[] = [
 
 const METEOR_HUES = ["#22D3EE", "#818CF8", "#5EEAD4", "#E4E4E7"];
 
+/* Deep-space nebula clouds — ultra-low alpha so text stays pristine */
+const NEBULAE: Nebula[] = [
+  {
+    xRatio: 0.22,
+    yRatio: 0.3,
+    radiusRatio: 0.5,
+    color: "rgba(99, 102, 241, 0.05)",
+    driftX: 0.021,
+    driftY: 0.014,
+    phase: 0.7,
+  },
+  {
+    xRatio: 0.74,
+    yRatio: 0.52,
+    radiusRatio: 0.58,
+    color: "rgba(6, 182, 212, 0.045)",
+    driftX: 0.016,
+    driftY: 0.019,
+    phase: 3.1,
+  },
+  {
+    xRatio: 0.46,
+    yRatio: 0.72,
+    radiusRatio: 0.42,
+    color: "rgba(139, 92, 246, 0.04)",
+    driftX: 0.024,
+    driftY: 0.011,
+    phase: 5.0,
+  },
+];
+
 /**
  * NeonNightSky3D — RhasanStudio edition
  * High-DPI canvas: 3D perspective starfield flying toward the camera,
@@ -131,6 +174,7 @@ export function NeonNightSky3D({
     let targetCamX = 0;
     let targetCamY = 0;
     let scrollWarp = 0;
+    let scrollProgress = 0; // 0 top … 1 bottom — damped, syncs aurora & sky
     let currentSpeed = propsRef.current.baseSpeed;
     let currentIntensity = propsRef.current.auroraIntensity;
     let lastScrollY = window.scrollY;
@@ -216,6 +260,26 @@ export function NeonNightSky3D({
       ctx.fillRect(0, 0, width, height);
     };
 
+    /** Slowly drifting nebula clouds — depth layer between backdrop & stars. */
+    const drawNebulae = (time: number) => {
+      const seconds = time / 1000;
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      for (const n of NEBULAE) {
+        const nx =
+          width * (n.xRatio + Math.sin(seconds * n.driftX + n.phase) * 0.06);
+        const ny =
+          height * (n.yRatio + Math.cos(seconds * n.driftY + n.phase * 1.7) * 0.05);
+        const r = Math.min(width, height) * n.radiusRatio;
+        const grad = ctx.createRadialGradient(nx, ny, 0, nx, ny, r);
+        grad.addColorStop(0, n.color);
+        grad.addColorStop(1, "rgba(9, 9, 11, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+      }
+      ctx.restore();
+    };
+
     const drawAuroraSeas = (time: number) => {
       const intensity = currentIntensity;
       if (intensity <= 0.01) return;
@@ -224,8 +288,14 @@ export function NeonNightSky3D({
       ctx.globalCompositeOperation = "screen";
       ctx.globalAlpha = Math.min(1.2, intensity);
 
+      // Scroll sync — aurora seas rise gently as you travel down the page,
+      // phase-shifted per ribbon so they never move as one slab.
+      const scrollLift = scrollProgress * height * 0.22;
+
       for (const ribbon of AURORA_RIBBONS) {
-        const baseY = height * ribbon.yRatio + camY * 0.12;
+        const baseY =
+          height * ribbon.yRatio + camY * 0.12 - scrollLift * ribbon.yRatio;
+        const scrollPhase = scrollProgress * Math.PI * 1.6;
         const grad = ctx.createLinearGradient(
           0,
           baseY - ribbon.amplitude,
@@ -242,8 +312,12 @@ export function NeonNightSky3D({
         const step = Math.max(18, Math.floor(width / 48));
         for (let x = 0; x <= width + step; x += step) {
           const wave1 =
-            Math.sin(x * ribbon.frequency + time * ribbon.speed + ribbon.phase) *
-            ribbon.amplitude;
+            Math.sin(
+              x * ribbon.frequency +
+                time * ribbon.speed +
+                ribbon.phase +
+                scrollPhase
+            ) * ribbon.amplitude;
           const wave2 =
             Math.cos(x * ribbon.frequency * 0.55 - time * ribbon.speed * 0.7) *
             (ribbon.amplitude * 0.35);
@@ -382,10 +456,20 @@ export function NeonNightSky3D({
       scrollWarp = Math.min(26, scrollWarp + delta * 0.13);
     };
 
+    /** Instant read of normalised scroll progress (damped in animate()). */
+    const readProgress = () => {
+      const max = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      return Math.min(1, Math.max(0, window.scrollY / max));
+    };
+
     const drawStaticFrame = () => {
       resize();
       syncStarCount();
       drawBackdrop();
+      drawNebulae(performance.now());
       drawAuroraSeas(performance.now());
       drawStars(performance.now(), 16.67);
     };
@@ -403,6 +487,7 @@ export function NeonNightSky3D({
       currentSpeed += (propsRef.current.baseSpeed - currentSpeed) * damp;
       currentIntensity += (propsRef.current.auroraIntensity - currentIntensity) * damp;
       scrollWarp *= Math.pow(0.92, frameScale);
+      scrollProgress += (readProgress() - scrollProgress) * damp;
 
       if (time >= nextMeteorAt) {
         spawnMeteor();
@@ -410,6 +495,7 @@ export function NeonNightSky3D({
       }
 
       drawBackdrop();
+      drawNebulae(time);
       drawAuroraSeas(time);
       drawStars(time, dt);
       drawMeteors(dt);

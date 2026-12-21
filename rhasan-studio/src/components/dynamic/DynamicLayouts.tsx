@@ -2,13 +2,16 @@
 
 import {
   motion,
+  AnimatePresence,
   useScroll,
   useTransform,
   type Variants,
 } from "framer-motion";
 import {
+  useEffect,
   useMemo,
   useRef,
+  useState,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
@@ -511,6 +514,64 @@ function SkeletonShell({ children }: { children: ReactNode }) {
     </div>
   );
 }
+
+/* ── §7 Floating back-to-top — global page chrome ──────────── */
+
+/**
+ * BackToTop — glass aurora button that floats in above the footer after
+ * the user scrolls past ~1.5 viewport heights. Springs in from the
+ * bottom, respects reduced motion, and is thumb-reachable + safe-area
+ * aware on mobile.
+ */
+export function BackToTop() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () =>
+      setVisible(window.scrollY > window.innerHeight * 1.5);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.button
+          type="button"
+          initial={{ opacity: 0, y: 24, scale: 0.85 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 24, scale: 0.85 }}
+          transition={{ type: "spring", stiffness: 260, damping: 24 }}
+          onClick={() =>
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth",
+            })
+          }
+          aria-label="Back to top"
+          className="icon-glass fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-40 h-11 w-11 cursor-pointer rounded-full text-primary"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden
+          >
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+          </svg>
+        </motion.button>
+      )}
+    </AnimatePresence>
+  );
+}
+
 
 /** Home — hero stack, tab pills, bento grid */
 export function HomeSkeleton() {

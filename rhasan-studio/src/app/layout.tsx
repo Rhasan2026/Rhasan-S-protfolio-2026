@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 import SiteBackground from "@/components/background/SiteBackground";
+import { BackToTop } from "@/components/dynamic/DynamicLayouts";
 import { JsonLdSchema } from "@/components/seo/JsonLdSchema";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -96,6 +97,7 @@ export default function RootLayout({
         <div className="relative z-10">
           <Footer />
         </div>
+        <BackToTop />
       </body>
     </html>
   );
