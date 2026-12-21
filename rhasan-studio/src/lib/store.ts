@@ -1,6 +1,12 @@
 // ── RhasanStudio data models (mirrors prisma/schema.prisma) ────────────────
 // Production: PostgreSQL via Prisma ORM (see prisma/schema.prisma + Supabase).
 // Sandbox/preview: file-backed store so every form works without a DB server.
+//
+// Hardening notes (Security Reviewer):
+// - writes are atomic (tmp file + rename) so a crash can never leave a torn file
+// - a per-file write mutex serializes read-modify-write cycles (no lost records)
+// - a corrupt store file surfaces as an error instead of silently resetting
+// - each store is capped (MAX_RECORDS) so abuse cannot grow files unboundedly
 
 export type ProjectQuoteInput = {
   clientName: string;
@@ -36,36 +42,73 @@ const FILES = {
   ebooks: path.join(DATA_DIR, "ebook-downloads.json"),
 };
 
+/** Refuse inserts beyond this per-store cap — leads belong in PostgreSQL. */
+const MAX_RECORDS = 500;
+
 type Record_ = Record<string, unknown> & { id: string; createdAt: string };
 
-async function read(file: string): Promise<Record_[]> {
-  try {
-    const raw = await fs.readFile(file, "utf-8");
-    return JSON.parse(raw) as Record_[];
-  } catch {
-    return [];
+class StoreFullError extends Error {
+  constructor() {
+    super("Store capacity reached — persist to PostgreSQL.");
+    this.name = "StoreFullError";
   }
+}
+
+async function read(file: string): Promise<Record_[]> {
+  let raw: string;
+  try {
+    raw = await fs.readFile(file, "utf-8");
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw err;
+  }
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) throw new Error("Store root is not an array.");
+    return parsed as Record_[];
+  } catch {
+    // Corrupt store: fail loudly rather than silently erasing history on next write.
+    throw new Error("Data store file is corrupt; refusing to overwrite.");
+  }
+}
+
+/** Serialize read-modify-write per file so concurrent actions never drop rows. */
+const locks = new Map<string, Promise<unknown>>();
+
+function withLock<T>(file: string, fn: () => Promise<T>): Promise<T> {
+  const prev = locks.get(file) ?? Promise.resolve();
+  const next = prev.then(fn, fn);
+  locks.set(
+    file,
+    next.catch(() => undefined)
+  );
+  return next;
 }
 
 async function write(file: string, rows: Record_[]) {
   await fs.mkdir(DATA_DIR, { recursive: true });
-  await fs.writeFile(file, JSON.stringify(rows, null, 2), "utf-8");
+  const tmp = `${file}.${process.pid}.tmp`;
+  await fs.writeFile(tmp, JSON.stringify(rows, null, 2), "utf-8");
+  await fs.rename(tmp, file); // atomic on POSIX
 }
 
-function cuid() {
-  return `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
+function recordId() {
+  return crypto.randomUUID();
 }
 
 async function insert(file: string, row: Omit<Record_, "id" | "createdAt">) {
-  const rows = await read(file);
-  const record: Record_ = {
-    ...row,
-    id: cuid(),
-    createdAt: new Date().toISOString(),
-  };
-  rows.push(record);
-  await write(file, rows);
-  return record;
+  return withLock(file, async () => {
+    const rows = await read(file);
+    if (rows.length >= MAX_RECORDS) throw new StoreFullError();
+    const record: Record_ = {
+      ...row,
+      id: recordId(),
+      createdAt: new Date().toISOString(),
+    };
+    rows.push(record);
+    await write(file, rows);
+    return record;
+  });
 }
 
 export const store = {

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SOLUTIONS } from "@/lib/solutions";
 
 const BASE = "https://rhasanstudio.com";
 
@@ -12,10 +13,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   ];
 
-  return routes.map((r) => ({
-    url: `${BASE}${r.path}`,
-    lastModified: new Date(),
-    changeFrequency: r.changeFrequency,
-    priority: r.priority,
-  }));
+  return [
+    ...routes.map((r) => ({
+      url: `${BASE}${r.path}`,
+      lastModified: new Date(),
+      changeFrequency: r.changeFrequency,
+      priority: r.priority,
+    })),
+    // Programmatic long-tail landing pages
+    ...SOLUTIONS.map((s) => ({
+      url: `${BASE}/solutions/${s.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    })),
+  ];
 }

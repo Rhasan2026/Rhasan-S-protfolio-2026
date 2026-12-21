@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { StudioIcon } from "@/components/brand/ServiceIcons";
 import { Check, Clock, ShieldCheck } from "lucide-react";
 import BeforeAfterSlider from "@/components/studio/BeforeAfterSlider";
+import StudioEstimator from "@/components/studio/StudioEstimator";
 import FreeTrialForm from "@/components/studio/FreeTrialForm";
 
 export const metadata: Metadata = {
@@ -114,6 +115,23 @@ export default function StudioPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Volume estimator */}
+      <section id="estimator" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12 sm:px-6">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+          / Volume Estimator
+        </p>
+        <h2 className="mt-3 font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
+          Price your catalog in 10 seconds.
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-secondary">
+          Pick a service and set your monthly volume — volume discounts up to 20%
+          apply automatically from 500 images/month.
+        </p>
+        <div className="mt-8">
+          <StudioEstimator />
         </div>
       </section>
 
