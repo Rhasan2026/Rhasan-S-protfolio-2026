@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -14,8 +14,8 @@ import {
   Search,
   ShieldCheck,
 } from "lucide-react";
-import { fadeUp, staggerContainer } from "@/components/motion";
-import { WordReveal } from "@/components/motion/Reveal";
+import { fadeUp, staggerContainer } from "@/components/dynamic/DynamicLayouts";
+import { WordReveal } from "@/components/dynamic/DynamicLayouts";
 
 // SSR-safe dynamic import with a crisp CSS radial glow fallback
 const NeuralCoreCanvas = dynamic(
@@ -101,18 +101,38 @@ const TRUST_ITEMS = [
 function SystemPreviewTabs() {
   const [active, setActive] = useState(TABS[0].id);
   const tab = TABS.find((t) => t.id === active)!;
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   return (
     <div className={`glass-surface rounded-2xl border ${tab.border} p-4 sm:p-5`}>
       {/* Tab bar with shared-element pill */}
       <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Live system previews">
-        {TABS.map((t) => {
+        {TABS.map((t, i) => {
           const isActive = t.id === active;
           return (
             <button
               key={t.id}
+              ref={(el) => {
+                tabRefs.current[i] = el;
+              }}
               role="tab"
+              id={`system-tab-${t.id}`}
               aria-selected={isActive}
+              aria-controls="system-tab-panel"
+              tabIndex={isActive ? 0 : -1}
+              onKeyDown={(e) => {
+                // ARIA tabs pattern: arrows move + activate, Home/End jump.
+                const idx = TABS.findIndex((x) => x.id === active);
+                let next = idx;
+                if (e.key === "ArrowRight") next = (idx + 1) % TABS.length;
+                else if (e.key === "ArrowLeft") next = (idx - 1 + TABS.length) % TABS.length;
+                else if (e.key === "Home") next = 0;
+                else if (e.key === "End") next = TABS.length - 1;
+                else return;
+                e.preventDefault();
+                setActive(TABS[next].id);
+                tabRefs.current[next]?.focus();
+              }}
               onClick={() => setActive(t.id)}
               className={`relative rounded-xl px-3 py-2 text-[13px] font-semibold transition-colors duration-200 ${
                 isActive ? "text-primary" : "text-secondary hover:text-primary"
@@ -135,7 +155,12 @@ function SystemPreviewTabs() {
       </div>
 
       {/* Terminal preview */}
-      <div className="mt-4 overflow-hidden rounded-xl border border-border-subtle bg-obsidian/80">
+      <div
+        id="system-tab-panel"
+        role="tabpanel"
+        aria-labelledby={`system-tab-${tab.id}`}
+        className="mt-4 overflow-hidden rounded-xl border border-border-subtle bg-obsidian/80"
+      >
         <div className="flex items-center gap-1.5 border-b border-border-subtle px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />

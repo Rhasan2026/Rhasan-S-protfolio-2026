@@ -1,4 +1,4 @@
-import { FreeToolsSkeleton } from "@/components/ui/PageSkeleton";
+import { FreeToolsSkeleton } from "@/components/dynamic/DynamicLayouts";
 
 export default function Loading() {
   return <FreeToolsSkeleton />;

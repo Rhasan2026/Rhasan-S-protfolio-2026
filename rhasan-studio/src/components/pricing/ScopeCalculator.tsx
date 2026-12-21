@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import { motion } from "framer-motion";
 import { Check, Loader2, Send, ShieldCheck, CalendarClock, Calculator } from "lucide-react";
 import { submitProjectQuote } from "@/lib/actions";
@@ -53,15 +53,50 @@ function money(n: number) {
   return `$${n.toLocaleString("en-US")}`;
 }
 
+const SCOPE_DRAFT_KEY = "rhasan-scope-draft";
+
+type ScopeDraft = {
+  tierId?: string;
+  addons?: string[];
+  brief?: string;
+};
+
+/** Restore the visitor's in-progress scope across reloads (localStorage). */
+function loadDraft(): ScopeDraft {
+  if (typeof window === "undefined") return {};
+  try {
+    return JSON.parse(localStorage.getItem(SCOPE_DRAFT_KEY) ?? "{}") as ScopeDraft;
+  } catch {
+    return {};
+  }
+}
+
 export default function ScopeCalculator() {
-  const [tierId, setTierId] = useState(TIERS[0].id);
-  const [addons, setAddons] = useState<Set<string>>(new Set());
-  const [brief, setBrief] = useState("");
+  const draft = loadDraft();
+  const [tierId, setTierId] = useState(
+    TIERS.some((t) => t.id === draft.tierId) ? draft.tierId! : TIERS[0].id
+  );
+  const [addons, setAddons] = useState<Set<string>>(
+    () => new Set((draft.addons ?? []).filter((id) => ADDONS.some((a) => a.id === id)))
+  );
+  const [brief, setBrief] = useState(draft.brief ?? "");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [feedback, setFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
   const [pending, startTransition] = useTransition();
+
+  // Persist the configuration (never the contact fields — privacy).
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        SCOPE_DRAFT_KEY,
+        JSON.stringify({ tierId, addons: [...addons], brief } satisfies ScopeDraft)
+      );
+    } catch {
+      /* storage full/blocked — persistence is best-effort */
+    }
+  }, [tierId, addons, brief]);
 
   const tier = TIERS.find((t) => t.id === tierId)!;
 
@@ -86,27 +121,39 @@ export default function ScopeCalculator() {
     e.preventDefault();
     setFeedback(null);
     startTransition(async () => {
-      const res = await submitProjectQuote({
-        clientName: name,
-        email,
-        whatsapp,
-        serviceTier: tier.name,
-        selectedModules: selected.map((a) => a.label),
-        estimatedBudget: total,
-        timelineWeeks: weeks,
-        projectBrief: brief,
-      });
-      if (res.ok) {
-        setFeedback({
-          ok: true,
-          msg: "Quote received. You'll hear back within 24 hours with a fixed-price proposal.",
+      try {
+        const res = await submitProjectQuote({
+          clientName: name,
+          email,
+          whatsapp,
+          serviceTier: tier.name,
+          selectedModules: selected.map((a) => a.label),
+          estimatedBudget: total,
+          timelineWeeks: weeks,
+          projectBrief: brief,
         });
-        setName("");
-        setEmail("");
-        setWhatsapp("");
-        setBrief("");
-      } else {
-        setFeedback({ ok: false, msg: res.error });
+        if (res.ok) {
+          setFeedback({
+            ok: true,
+            msg: "Quote received. You'll hear back within 24 hours with a fixed-price proposal.",
+          });
+          setName("");
+          setEmail("");
+          setWhatsapp("");
+          setBrief("");
+          try {
+            localStorage.removeItem(SCOPE_DRAFT_KEY);
+          } catch {
+            /* ignore */
+          }
+        } else {
+          setFeedback({ ok: false, msg: res.error });
+        }
+      } catch {
+        setFeedback({
+          ok: false,
+          msg: "Network error — your quote could not be sent. Please try again or email us directly.",
+        });
       }
     });
   };

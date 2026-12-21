@@ -40,12 +40,23 @@ export default function FlowCanvas({
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
 
   // Live flows (e.g. the studio pipeline) push new node/edge arrays on
-  // every stage tick — sync internal state whenever the arrays change.
+  // every stage tick — sync WITHOUT wiping visitor work: user-dragged
+  // positions and user-drawn edges always win over incoming defaults.
   useEffect(() => {
-    setNodes(initialNodes);
+    setNodes((nds) =>
+      initialNodes.map((n) => {
+        const prev = nds.find((p) => p.id === n.id);
+        // Keep the visitor's dragged position; take fresh data/accent styling.
+        return prev ? { ...n, position: prev.position, selected: prev.selected } : n;
+      })
+    );
   }, [initialNodes, setNodes]);
   useEffect(() => {
-    setEdges(initialEdges);
+    setEdges((eds) => {
+      // Keep edges the visitor drew themselves; refresh the built-in ones.
+      const custom = eds.filter((e) => !initialEdges.some((ie) => ie.id === e.id));
+      return [...initialEdges, ...custom];
+    });
   }, [initialEdges, setEdges]);
 
   const onConnect: OnConnect = (connection: Connection) => {

@@ -1,4 +1,4 @@
-import { GrowthSkeleton } from "@/components/ui/PageSkeleton";
+import { GrowthSkeleton } from "@/components/dynamic/DynamicLayouts";
 
 export default function Loading() {
   return <GrowthSkeleton />;

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useMounted } from "@/components/dynamic/DynamicLayouts";
 import { NeonNightSky3D } from "./NeonNightSky3D";
 
 /**
@@ -31,8 +32,7 @@ export default function SiteBackground() {
     };
   });
 
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">

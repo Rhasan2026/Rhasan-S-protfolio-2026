@@ -23,24 +23,31 @@ export default function FreeTrialForm() {
     e.preventDefault();
     setFeedback(null);
     startTransition(async () => {
-      const res = await submitFreeTrialImage({
-        clientName: name,
-        email,
-        serviceCategory: category,
-        sampleLink: link,
-        instructions,
-      });
-      if (res.ok) {
-        setFeedback({
-          ok: true,
-          msg: "Trial received — upload instructions are on the way. Your 3 edited images will arrive within 6 hours.",
+      try {
+        const res = await submitFreeTrialImage({
+          clientName: name,
+          email,
+          serviceCategory: category,
+          sampleLink: link,
+          instructions,
         });
-        setName("");
-        setEmail("");
-        setLink("");
-        setInstructions("");
-      } else {
-        setFeedback({ ok: false, msg: res.error });
+        if (res.ok) {
+          setFeedback({
+            ok: true,
+            msg: "Trial received — upload instructions are on the way. Your 3 edited images will arrive within 6 hours.",
+          });
+          setName("");
+          setEmail("");
+          setLink("");
+          setInstructions("");
+        } else {
+          setFeedback({ ok: false, msg: res.error });
+        }
+      } catch {
+        setFeedback({
+          ok: false,
+          msg: "Network error — your trial request could not be sent. Please try again or email us directly.",
+        });
       }
     });
   };

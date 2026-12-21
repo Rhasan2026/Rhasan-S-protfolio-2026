@@ -25,9 +25,21 @@ function sweep(now: number) {
 }
 
 export function getClientIp(hdrs: Awaited<ReturnType<typeof headers>>): string {
+  // Prefer proxy-set headers that clients cannot override. The
+  // platform/CDN (e.g. Cloudflare or the sandbox gateway) sets these
+  // after stripping any client-supplied value.
+  const trusted =
+    hdrs.get("cf-connecting-ip") ?? hdrs.get("x-real-ip");
+  if (trusted) return trusted.trim();
+  // Fallback: x-forwarded-for. Take the RIGHTMOST entry — the hop added
+  // by our own proxy is the only one a client cannot spoof (left entries
+  // are attacker-controlled and would defeat every rate limit).
   const fwd = hdrs.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim();
-  return hdrs.get("x-real-ip") ?? "unknown";
+  if (fwd) {
+    const hops = fwd.split(",").map((h) => h.trim()).filter(Boolean);
+    if (hops.length > 0) return hops[hops.length - 1];
+  }
+  return "unknown";
 }
 
 /**

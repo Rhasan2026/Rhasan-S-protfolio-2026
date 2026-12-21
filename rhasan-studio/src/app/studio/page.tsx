@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PageHero from "@/components/motion/PageHero";
+import { PageHero } from "@/components/dynamic/DynamicLayouts";
 import { Reveal } from "@/components/motion/Reveal";
 import { StudioIcon } from "@/components/brand/ServiceIcons";
 import { Check, Clock, ShieldCheck } from "lucide-react";
@@ -152,8 +152,9 @@ export default function StudioPage() {
             Price your catalog in 10 seconds.
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-secondary">
-            Pick a service and set your monthly volume — volume discounts up to 20%
-            apply automatically from 500 images/month.
+            Pick a service and set your monthly volume — volume discounts apply
+            automatically (5% from 100, 10% from 500, up to 20% from 2,000
+            images/month).
           </p>
         </Reveal>
         <Reveal delay={0.2} className="mt-8">

@@ -20,7 +20,10 @@ async function guard(bucket: string): Promise<string | null> {
 
 const quoteSchema = z.object({
   clientName: z.string().min(2, "Please enter your name.").max(120),
-  email: z.string().email("Please enter a valid email address."),
+  email: z
+    .string()
+    .email("Please enter a valid email address.")
+    .max(254),
   whatsapp: z
     .string()
     .max(40)
@@ -77,7 +80,10 @@ export async function submitProjectQuote(
 
 const trialSchema = z.object({
   clientName: z.string().min(2, "Please enter your name.").max(120),
-  email: z.string().email("Please enter a valid email address."),
+  email: z
+    .string()
+    .email("Please enter a valid email address.")
+    .max(254),
   serviceCategory: z.enum(["CLIPPING_PATH", "GHOST_MANNEQUIN", "RETOUCHING"], {
     message: "Pick a service category.",
   }),
@@ -132,9 +138,15 @@ export async function submitFreeTrialImage(
 
 /* ── E-book download logging ────────────────────────────────────────────── */
 
+const EBOOK_SLUGS = [
+  "fullstack-rag-saas-playbook",
+  "seo-geo-aeo-dominance",
+  "rust-threejs-web-engineering",
+] as const;
+
 const ebookSchema = z.object({
-  email: z.string().email("Please enter a valid email address."),
-  ebookSlug: z.string().min(1).max(120),
+  email: z.string().email("Please enter a valid email address.").max(254),
+  ebookSlug: z.enum(EBOOK_SLUGS, { message: "Unknown e-book." }),
 });
 
 export async function logEbookDownload(data: {

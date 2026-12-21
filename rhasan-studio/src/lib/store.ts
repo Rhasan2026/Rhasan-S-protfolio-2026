@@ -117,5 +117,6 @@ export const store = {
   saveFreeTrial: (input: FreeTrialInput) =>
     insert(FILES.trials, { ...input, status: "PENDING" }),
   saveEbookDownload: (input: EbookDownloadInput) =>
-    insert(FILES.ebooks, { ...input }),
+    // `downloadedAt` mirrors the Prisma model field for 1:1 portability.
+    insert(FILES.ebooks, { ...input, downloadedAt: new Date().toISOString() }),
 };

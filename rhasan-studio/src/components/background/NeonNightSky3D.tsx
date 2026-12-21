@@ -136,7 +136,7 @@ export function NeonNightSky3D({
     let lastScrollY = window.scrollY;
     let lastTime = performance.now();
     let nextMeteorAt = performance.now() + 3200 + Math.random() * 4200;
-    let meteors: Meteor[] = [];
+    const meteors: Meteor[] = [];
 
     const pickColor = () =>
       STAR_PALETTE[Math.floor(Math.random() * STAR_PALETTE.length)];
@@ -157,7 +157,7 @@ export function NeonNightSky3D({
       };
     };
 
-    let stars: Star[] = [];
+    const stars: Star[] = [];
 
     const syncStarCount = () => {
       const target = Math.max(40, Math.min(700, propsRef.current.starCount));
@@ -417,13 +417,20 @@ export function NeonNightSky3D({
       rafId = requestAnimationFrame(animate);
     };
 
+    // Reduced-motion: the canvas shows one static frame — repaint it
+    // after any resize/rotation so the backdrop never goes blank.
+    const onStaticResize = () => {
+      resize();
+      if (reducedMotion) drawStaticFrame();
+    };
+
     resize();
     const resizeObserver =
-      typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(onStaticResize) : null;
     if (resizeObserver && canvas.parentElement) {
       resizeObserver.observe(canvas.parentElement);
     }
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", onStaticResize);
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("scroll", handleScroll, { passive: true });
 
@@ -436,7 +443,7 @@ export function NeonNightSky3D({
     return () => {
       cancelAnimationFrame(rafId);
       resizeObserver?.disconnect();
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onStaticResize);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("scroll", handleScroll);
     };

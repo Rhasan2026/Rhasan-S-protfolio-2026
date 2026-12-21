@@ -8,10 +8,6 @@ import { Reveal, WordReveal } from "@/components/motion/Reveal";
 
 const SITE = "https://rhasanstudio.com";
 
-// Fully static, slug-dependent pages: allow the params access to block the
-// shell (content IS the slug), instead of streaming a placeholder.
-export const instant = false;
-
 export function generateStaticParams() {
   return SOLUTIONS.map((s) => ({ slug: s.slug }));
 }
