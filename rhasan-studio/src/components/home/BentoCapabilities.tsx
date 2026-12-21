@@ -168,6 +168,13 @@ export default function BentoCapabilities() {
               WebGL product configurators, shader backgrounds and interactive
               storytelling — at a locked 60fps with Lighthouse 99+.
             </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {["Three.js", "WebGL", "R3F", "60fps"].map((t) => (
+                <span key={t} className="rounded-lg border border-border-subtle bg-elevated px-2.5 py-1 font-mono text-[11px] text-secondary">
+                  {t}
+                </span>
+              ))}
+            </div>
             <span className={CARD_LINK}>Enter the third dimension →</span>
           </SpotlightCard>
 
@@ -186,6 +193,13 @@ export default function BentoCapabilities() {
               Custom domains, Cloudflare DNS/WAF, Docker, Linux VPS and GitHub
               Actions CI/CD — provisioned and hardened for you.
             </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {["Cloudflare", "Docker", "Linux VPS", "CI/CD"].map((t) => (
+                <span key={t} className="rounded-lg border border-border-subtle bg-elevated px-2.5 py-1 font-mono text-[11px] text-secondary">
+                  {t}
+                </span>
+              ))}
+            </div>
             <span className={CARD_LINK}>Ship with confidence →</span>
           </SpotlightCard>
 
