@@ -1,6 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import type { SkyTheme } from "@/lib/sky-settings";
+
+export type { SkyTheme };
 
 export interface NeonNightSky3DProps {
   /** Number of 3D stars projected through space */
@@ -11,6 +14,11 @@ export interface NeonNightSky3DProps {
   auroraIntensity?: number;
   /** Enable mouse/touch parallax and scroll warp */
   interactive?: boolean;
+  /**
+   * Eye-friendly dual theme: "dark" = Obsidian Midnight (brand default),
+   * "light" = Calm Sky & Gradient Sea. Stars re-tint live on switch.
+   */
+  theme?: SkyTheme;
   className?: string;
 }
 
@@ -51,14 +59,13 @@ interface Nebula {
   yRatio: number;
   radiusRatio: number;
   color: string;
-  /** radians per second of drift around a lazy lissajous loop */
   driftX: number;
   driftY: number;
   phase: number;
 }
 
-/* Obsidian-tuned palette — cyan / indigo / teal / violet / warm rust glint */
-const STAR_PALETTE = [
+/* ── Obsidian Midnight palette (brand dark) ────────────────── */
+const STAR_PALETTE_DARK = [
   "#E4E4E7", // obsidian white
   "#7DD3FC", // sky cyan
   "#22D3EE", // accent cyan
@@ -68,8 +75,17 @@ const STAR_PALETTE = [
   "#FDBA74", // warm rust glint
 ];
 
-/* Low-alpha ribbons so foreground copy stays readable */
-const AURORA_RIBBONS: AuroraRibbon[] = [
+/* ── Calm Sky palette (light) ──────────────────────────────── */
+const STAR_PALETTE_LIGHT = [
+  "#FFFFFF", // sunlit mist spark
+  "#E0F2FE", // pale sky
+  "#BAE6FD", // soft azure
+  "#99F6E4", // seafoam glint
+  "#FDE68A", // soft golden shimmer
+];
+
+/* Low-alpha obsidian ribbons — foreground copy stays readable */
+const AURORA_RIBBONS_DARK: AuroraRibbon[] = [
   {
     yRatio: 0.42,
     amplitude: 46,
@@ -99,9 +115,40 @@ const AURORA_RIBBONS: AuroraRibbon[] = [
   },
 ];
 
+/* Calm gradient seas for the light theme */
+const AURORA_RIBBONS_LIGHT: AuroraRibbon[] = [
+  {
+    yRatio: 0.62,
+    amplitude: 28,
+    frequency: 0.0024,
+    speed: 0.0004,
+    phase: 0.4,
+    thickness: 210,
+    colors: ["rgba(56, 189, 248, 0.32)", "rgba(45, 212, 191, 0.22)", "rgba(224, 242, 254, 0)"],
+  },
+  {
+    yRatio: 0.72,
+    amplitude: 34,
+    frequency: 0.002,
+    speed: -0.00034,
+    phase: 2.4,
+    thickness: 230,
+    colors: ["rgba(14, 116, 144, 0.26)", "rgba(15, 118, 110, 0.20)", "rgba(224, 242, 254, 0)"],
+  },
+  {
+    yRatio: 0.82,
+    amplitude: 22,
+    frequency: 0.0028,
+    speed: 0.00048,
+    phase: 4.7,
+    thickness: 210,
+    colors: ["rgba(217, 119, 6, 0.12)", "rgba(13, 148, 136, 0.24)", "rgba(224, 242, 254, 0)"],
+  },
+];
+
 const METEOR_HUES = ["#22D3EE", "#818CF8", "#5EEAD4", "#E4E4E7"];
 
-/* Deep-space nebula clouds — ultra-low alpha so text stays pristine */
+/* Deep-space nebula clouds — dark theme only, ultra-low alpha */
 const NEBULAE: Nebula[] = [
   {
     xRatio: 0.22,
@@ -135,23 +182,25 @@ const NEBULAE: Nebula[] = [
 /**
  * NeonNightSky3D — RhasanStudio edition
  * High-DPI canvas: 3D perspective starfield flying toward the camera,
- * obsidian aurora seas, damped cursor parallax, scroll-triggered warp
- * and occasional meteor streaks. Frame-rate independent; honours
- * prefers-reduced-motion (renders a single static frame).
+ * dual-theme aurora seas (Obsidian Midnight / Calm Sky), nebula clouds,
+ * meteors, damped cursor parallax, scroll-triggered warp and a
+ * scroll-synced aurora rise. Frame-rate independent; honours
+ * prefers-reduced-motion (renders a single static frame per theme).
  */
 export function NeonNightSky3D({
   starCount = 260,
   baseSpeed = 1.1,
   auroraIntensity = 0.8,
   interactive = true,
+  theme = "dark",
   className = "",
 }: NeonNightSky3DProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const propsRef = useRef({ starCount, baseSpeed, auroraIntensity, interactive });
+  const propsRef = useRef({ starCount, baseSpeed, auroraIntensity, interactive, theme });
 
   useEffect(() => {
-    propsRef.current = { starCount, baseSpeed, auroraIntensity, interactive };
-  }, [starCount, baseSpeed, auroraIntensity, interactive]);
+    propsRef.current = { starCount, baseSpeed, auroraIntensity, interactive, theme };
+  }, [starCount, baseSpeed, auroraIntensity, interactive, theme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -177,13 +226,17 @@ export function NeonNightSky3D({
     let scrollProgress = 0; // 0 top … 1 bottom — damped, syncs aurora & sky
     let currentSpeed = propsRef.current.baseSpeed;
     let currentIntensity = propsRef.current.auroraIntensity;
+    let lastTheme = propsRef.current.theme;
     let lastScrollY = window.scrollY;
     let lastTime = performance.now();
     let nextMeteorAt = performance.now() + 3200 + Math.random() * 4200;
     const meteors: Meteor[] = [];
 
-    const pickColor = () =>
-      STAR_PALETTE[Math.floor(Math.random() * STAR_PALETTE.length)];
+    const pickColor = (themeMode: SkyTheme) => {
+      const palette =
+        themeMode === "dark" ? STAR_PALETTE_DARK : STAR_PALETTE_LIGHT;
+      return palette[Math.floor(Math.random() * palette.length)];
+    };
 
     const createStar = (randomZ = true): Star => {
       const spreadX = Math.max(width, 1000) * 1.45;
@@ -195,13 +248,20 @@ export function NeonNightSky3D({
         z,
         prevZ: z,
         size: Math.random() * 1.8 + 0.5,
-        color: pickColor(),
+        color: pickColor(propsRef.current.theme),
         phase: Math.random() * Math.PI * 2,
         twinkleSpeed: 0.0015 + Math.random() * 0.003,
       };
     };
 
     const stars: Star[] = [];
+
+    /** Live theme switch — re-tint every star in place, no respawn flicker. */
+    const recolorStars = (themeMode: SkyTheme) => {
+      for (let i = 0; i < stars.length; i++) {
+        stars[i].color = pickColor(themeMode);
+      }
+    };
 
     const syncStarCount = () => {
       const target = Math.max(40, Math.min(700, propsRef.current.starCount));
@@ -236,31 +296,47 @@ export function NeonNightSky3D({
     };
 
     const drawBackdrop = () => {
+      const isDark = propsRef.current.theme === "dark";
       const grad = ctx.createLinearGradient(0, 0, 0, height);
-      // Obsidian base — matches --background #09090B
-      grad.addColorStop(0, "#0A0A0E");
-      grad.addColorStop(0.55, "#0D0D13");
-      grad.addColorStop(1, "#07070A");
+
+      if (isDark) {
+        // Obsidian base — matches --background #09090B
+        grad.addColorStop(0, "#0A0A0E");
+        grad.addColorStop(0.55, "#0D0D13");
+        grad.addColorStop(1, "#07070A");
+      } else {
+        // Calm Light Blue Sky transitioning into soft aqua horizon
+        grad.addColorStop(0, "#CBE4F6");
+        grad.addColorStop(0.45, "#DCEEFB");
+        grad.addColorStop(0.72, "#E4F4F3");
+        grad.addColorStop(1, "#B8E1E6");
+      }
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, height);
 
       // Atmospheric glow near the horizon
       const radial = ctx.createRadialGradient(
         width * 0.5 + camX * 0.2,
-        height * 0.46,
+        height * (isDark ? 0.46 : 0.32),
         20,
         width * 0.5,
         height * 0.5,
         Math.max(width, height) * 0.68
       );
-      radial.addColorStop(0, "rgba(34, 211, 238, 0.05)");
-      radial.addColorStop(0.5, "rgba(99, 102, 241, 0.03)");
-      radial.addColorStop(1, "rgba(9, 9, 11, 0)");
+      if (isDark) {
+        radial.addColorStop(0, "rgba(34, 211, 238, 0.05)");
+        radial.addColorStop(0.5, "rgba(99, 102, 241, 0.03)");
+        radial.addColorStop(1, "rgba(9, 9, 11, 0)");
+      } else {
+        // Warm sun bloom for the light theme
+        radial.addColorStop(0, "rgba(255, 251, 235, 0.45)");
+        radial.addColorStop(1, "rgba(224, 242, 254, 0)");
+      }
       ctx.fillStyle = radial;
       ctx.fillRect(0, 0, width, height);
     };
 
-    /** Slowly drifting nebula clouds — depth layer between backdrop & stars. */
+    /** Slowly drifting nebula clouds — dark theme only. */
     const drawNebulae = (time: number) => {
       const seconds = time / 1000;
       ctx.save();
@@ -284,15 +360,18 @@ export function NeonNightSky3D({
       const intensity = currentIntensity;
       if (intensity <= 0.01) return;
 
+      const isDark = propsRef.current.theme === "dark";
+      const ribbons = isDark ? AURORA_RIBBONS_DARK : AURORA_RIBBONS_LIGHT;
+
       ctx.save();
-      ctx.globalCompositeOperation = "screen";
+      ctx.globalCompositeOperation = isDark ? "screen" : "source-over";
       ctx.globalAlpha = Math.min(1.2, intensity);
 
-      // Scroll sync — aurora seas rise gently as you travel down the page,
+      // Scroll sync — seas rise gently as you travel down the page,
       // phase-shifted per ribbon so they never move as one slab.
       const scrollLift = scrollProgress * height * 0.22;
 
-      for (const ribbon of AURORA_RIBBONS) {
+      for (const ribbon of ribbons) {
         const baseY =
           height * ribbon.yRatio + camY * 0.12 - scrollLift * ribbon.yRatio;
         const scrollPhase = scrollProgress * Math.PI * 1.6;
@@ -338,6 +417,7 @@ export function NeonNightSky3D({
       const cy = height * 0.5 + camY;
       const frameScale = dt / 16.67;
       const speed = (currentSpeed * 3.8 + scrollWarp) * frameScale;
+      const isDark = propsRef.current.theme === "dark";
 
       ctx.lineCap = "round";
 
@@ -366,7 +446,8 @@ export function NeonNightSky3D({
 
         const depthAlpha = Math.max(0, Math.min(1, 1 - s.z / maxDepth));
         const twinkle = 0.72 + 0.28 * Math.sin(time * s.twinkleSpeed + s.phase);
-        const alpha = depthAlpha * twinkle * 0.8;
+        // Light theme stars run brighter — the daybreak veil sits above them.
+        const alpha = depthAlpha * twinkle * (isDark ? 0.8 : 0.85);
         const radius = Math.max(0.45, s.size * scale * 0.65);
 
         // Motion streak when moving faster or scrolling
@@ -375,13 +456,13 @@ export function NeonNightSky3D({
           ctx.moveTo(ppx, ppy);
           ctx.lineTo(px, py);
           ctx.strokeStyle = s.color;
-          ctx.globalAlpha = alpha * 0.5;
+          ctx.globalAlpha = alpha * (isDark ? 0.5 : 0.35);
           ctx.lineWidth = Math.max(0.5, radius * 0.85);
           ctx.stroke();
         }
 
-        // Foreground soft halo for close stars
-        if (depthAlpha > 0.68) {
+        // Foreground soft halo for close stars (dark theme only)
+        if (depthAlpha > 0.68 && isDark) {
           ctx.beginPath();
           ctx.arc(px, py, radius * 2.8, 0, Math.PI * 2);
           ctx.fillStyle = s.color;
@@ -401,6 +482,8 @@ export function NeonNightSky3D({
     };
 
     const drawMeteors = (dt: number) => {
+      // Shooting stars belong to the night sky only.
+      if (propsRef.current.theme !== "dark") return;
       const frameScale = dt / 16.67;
       ctx.lineCap = "round";
       for (let i = meteors.length - 1; i >= 0; i--) {
@@ -469,7 +552,7 @@ export function NeonNightSky3D({
       resize();
       syncStarCount();
       drawBackdrop();
-      drawNebulae(performance.now());
+      if (propsRef.current.theme === "dark") drawNebulae(performance.now());
       drawAuroraSeas(performance.now());
       drawStars(performance.now(), 16.67);
     };
@@ -481,6 +564,14 @@ export function NeonNightSky3D({
       const damp = 1 - Math.exp(-0.08 * frameScale);
 
       syncStarCount();
+
+      // Live theme switch — re-tint stars in place (no respawn flicker).
+      if (propsRef.current.theme !== lastTheme) {
+        lastTheme = propsRef.current.theme;
+        recolorStars(lastTheme);
+        // Drop meteors instantly when leaving the night sky.
+        if (lastTheme !== "dark") meteors.length = 0;
+      }
 
       camX += (targetCamX - camX) * damp;
       camY += (targetCamY - camY) * damp;
@@ -495,7 +586,7 @@ export function NeonNightSky3D({
       }
 
       drawBackdrop();
-      drawNebulae(time);
+      if (propsRef.current.theme === "dark") drawNebulae(time);
       drawAuroraSeas(time);
       drawStars(time, dt);
       drawMeteors(dt);

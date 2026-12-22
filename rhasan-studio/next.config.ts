@@ -27,6 +27,9 @@ const csp = [
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // The dev-tools indicator lives bottom-left — exactly where the SkyConsole
+  // floats — so reposition it top-right to keep both reachable in dev.
+  devIndicators: { position: "top-right" },
   turbopack: {
     rules: {
       "*.css": {
