@@ -384,12 +384,62 @@ body {
   transform: translateY(-2px);
 }
 
+/* SkyConsole trigger — a brief aurora pulse to invite interaction */
+@keyframes sky-attention {
+  0% {
+    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(6, 182, 212, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0);
+  }
+}
+.animate-sky-attention {
+  animation: sky-attention 2.4s ease-out 3;
+}
+
+/* ── Daybreak theme (html.sky-light) ────────────────────────
+   When the visitor switches the sky to Calm Sky & Gradient Seas,
+   brighter pastel gradients + elevated secondary text keep every
+   obsidian-designed surface readable over the veiled sky. */
+html.sky-light {
+  --color-secondary: #dbe4f0;
+  --color-muted: #9aa8bd;
+}
+
+html.sky-light .text-gradient-brand {
+  background: linear-gradient(135deg, #f8fafc 0%, #a5f3fc 55%, #c7d2fe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+html.sky-light .text-gradient-aurora {
+  background: linear-gradient(
+    110deg,
+    #f8fafc 10%,
+    #a5f3fc 35%,
+    #c7d2fe 55%,
+    #fcd34d 75%,
+    #f8fafc 95%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
 /* Respect reduced motion for all custom CSS animations */
 @media (prefers-reduced-motion: reduce) {
   .shimmer::after,
   .text-gradient-aurora,
   .animate-float-slow,
-  .status-pulse::after {
+  .status-pulse::after,
+  .animate-sky-attention {
     animation: none !important;
   }
   .btn-premium::after {
