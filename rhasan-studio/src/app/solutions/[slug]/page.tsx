@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { SOLUTIONS, getSolution } from "@/lib/solutions";
@@ -74,7 +75,7 @@ function SolutionJsonLd({
   );
 }
 
-export default async function SolutionPage({
+async function SolutionContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -186,5 +187,23 @@ export default async function SolutionPage({
         </div>
       </section>
     </div>
+  );
+}
+
+/**
+ * Route shell — the URL data (params) is consumed inside a Suspense
+ * boundary so Next.js can flush the shell instantly during navigation
+ * (Next 16 instant-navigation requirement; the content itself is still
+ * fully prerendered per generateStaticParams).
+ */
+export default function SolutionPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense>
+      <SolutionContent params={params} />
+    </Suspense>
   );
 }
