@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useMemo, useState, useSyncExternalStore, useTransition } from "react";
 import { motion } from "framer-motion";
 import { Check, Loader2, Send, ShieldCheck, CalendarClock, Calculator } from "lucide-react";
 import { submitProjectQuote } from "@/lib/actions";
@@ -55,48 +55,88 @@ function money(n: number) {
 
 const SCOPE_DRAFT_KEY = "rhasan-scope-draft";
 
+/** The visitor's in-progress scope, persisted to localStorage. */
 type ScopeDraft = {
   tierId?: string;
   addons?: string[];
   brief?: string;
 };
 
-/** Restore the visitor's in-progress scope across reloads (localStorage). */
-function loadDraft(): ScopeDraft {
-  if (typeof window === "undefined") return {};
-  try {
-    return JSON.parse(localStorage.getItem(SCOPE_DRAFT_KEY) ?? "{}") as ScopeDraft;
-  } catch {
-    return {};
+const EMPTY_DRAFT: ScopeDraft = {};
+const draftListeners = new Set<() => void>();
+let cachedDraft: ScopeDraft | null = null;
+
+function subscribeDraft(listener: () => void): () => void {
+  draftListeners.add(listener);
+  return () => draftListeners.delete(listener);
+}
+
+/** Client snapshot: the saved draft (stable reference until updated). */
+function getDraftSnapshot(): ScopeDraft {
+  if (cachedDraft === null) {
+    cachedDraft = {};
+    try {
+      const raw = localStorage.getItem(SCOPE_DRAFT_KEY);
+      if (raw) cachedDraft = JSON.parse(raw) as ScopeDraft;
+    } catch {
+      /* corrupt or blocked — fall back to an empty draft */
+    }
   }
+  return cachedDraft;
+}
+
+/** Server/hydration snapshot: always empty, so SSR and the first client
+ *  render are identical — the saved draft swaps in right after mount. */
+function getServerDraftSnapshot(): ScopeDraft {
+  return EMPTY_DRAFT;
+}
+
+function updateDraft(patch: Partial<ScopeDraft>): void {
+  const next = { ...getDraftSnapshot(), ...patch };
+  cachedDraft = next;
+  try {
+    localStorage.setItem(SCOPE_DRAFT_KEY, JSON.stringify(next));
+  } catch {
+    /* storage full/blocked — persistence is best-effort */
+  }
+  draftListeners.forEach((listener) => listener());
+}
+
+/** Reset the draft after a successful submission. */
+function clearDraft(): void {
+  cachedDraft = {};
+  try {
+    localStorage.removeItem(SCOPE_DRAFT_KEY);
+  } catch {
+    /* ignore */
+  }
+  draftListeners.forEach((listener) => listener());
 }
 
 export default function ScopeCalculator() {
-  const draft = loadDraft();
-  const [tierId, setTierId] = useState(
-    TIERS.some((t) => t.id === draft.tierId) ? draft.tierId! : TIERS[0].id
+  // The in-progress scope lives in the localStorage-backed store above:
+  // SSR renders defaults (empty server snapshot) and the saved draft
+  // swaps in right after hydration — no mismatch, no cascading restore
+  // effect, and every change is persisted the moment it happens.
+  const draft = useSyncExternalStore(
+    subscribeDraft,
+    getDraftSnapshot,
+    getServerDraftSnapshot,
   );
-  const [addons, setAddons] = useState<Set<string>>(
-    () => new Set((draft.addons ?? []).filter((id) => ADDONS.some((a) => a.id === id)))
-  );
-  const [brief, setBrief] = useState(draft.brief ?? "");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [feedback, setFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
   const [pending, startTransition] = useTransition();
 
-  // Persist the configuration (never the contact fields — privacy).
-  useEffect(() => {
-    try {
-      localStorage.setItem(
-        SCOPE_DRAFT_KEY,
-        JSON.stringify({ tierId, addons: [...addons], brief } satisfies ScopeDraft)
-      );
-    } catch {
-      /* storage full/blocked — persistence is best-effort */
-    }
-  }, [tierId, addons, brief]);
+  const tierId = TIERS.some((t) => t.id === draft.tierId) ? draft.tierId! : TIERS[0].id;
+  const addons = useMemo(
+    () => new Set((draft.addons ?? []).filter((id) => ADDONS.some((a) => a.id === id))),
+    [draft.addons]
+  );
+  const brief = typeof draft.brief === "string" ? draft.brief : "";
+  const setTierId = (id: string) => updateDraft({ tierId: id });
+  const setBrief = (value: string) => updateDraft({ brief: value });
 
   const tier = TIERS.find((t) => t.id === tierId)!;
 
@@ -109,13 +149,12 @@ export default function ScopeCalculator() {
     return { total, weeks, selected };
   }, [tier, addons]);
 
-  const toggleAddon = (id: string) =>
-    setAddons((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+  const toggleAddon = (id: string) => {
+    const next = new Set(addons);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    updateDraft({ addons: [...next] });
+  };
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -140,12 +179,7 @@ export default function ScopeCalculator() {
           setName("");
           setEmail("");
           setWhatsapp("");
-          setBrief("");
-          try {
-            localStorage.removeItem(SCOPE_DRAFT_KEY);
-          } catch {
-            /* ignore */
-          }
+          clearDraft();
         } else {
           setFeedback({ ok: false, msg: res.error });
         }

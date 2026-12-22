@@ -1,14 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useMounted } from "@/components/dynamic/DynamicLayouts";
 import { NeonNightSky3D } from "./NeonNightSky3D";
 import { SkyConsole } from "./SkyConsole";
 import {
-  loadSkySettings,
-  randomSkySettings,
-  saveSkySettings,
-  type SkySettings,
+  getServerSkySnapshot,
+  getSkySnapshot,
+  resetSkySettings,
+  subscribeSkySettings,
+  updateSkySettings,
 } from "@/lib/sky-settings";
 /**
  * SiteBackground — the living, fully interactive atmosphere behind every page.
@@ -25,41 +26,24 @@ import {
  * only the console is interactive.
  */
 export default function SiteBackground() {
-  const [settings, setSettings] = useState<SkySettings>(randomSkySettings);
-  const [hydrated, setHydrated] = useState(false);
+  // The sky settings live in a tiny external store (localStorage-backed)
+  // consumed through useSyncExternalStore: the server renders fixed
+  // defaults, hydration matches perfectly, and saved preferences (or a
+  // fresh randomized atmosphere for first-time visitors) swap in right
+  // after mount — the canvas damps every parameter, so the cross-fade is
+  // buttery.
+  const settings = useSyncExternalStore(
+    subscribeSkySettings,
+    getSkySnapshot,
+    getServerSkySnapshot,
+  );
   const mounted = useMounted();
-
-  // Restore saved preferences once on mount (no hydration mismatch —
-  // the canvas damps every parameter, so the cross-fade is buttery).
-  useEffect(() => {
-    const saved = loadSkySettings();
-    if (saved) setSettings(saved);
-    setHydrated(true);
-  }, []);
 
   // Theme-aware CSS hook — flips gradient text tones & secondary text for
   // the daybreak sky via `html.sky-light` overrides in globals.css.
   useEffect(() => {
     document.documentElement.classList.toggle("sky-light", settings.theme === "light");
   }, [settings.theme]);
-
-  const update = useCallback((next: Partial<SkySettings>) => {
-    setSettings((prev) => {
-      const merged = { ...prev, ...next };
-      saveSkySettings(merged);
-      return merged;
-    });
-  }, []);
-
-  const reset = useCallback(() => {
-    setSettings((prev) => {
-      const fresh = randomSkySettings();
-      // Keep the visitor's current theme on reset — only re-roll the tuning.
-      const merged = { ...fresh, theme: prev.theme };
-      saveSkySettings(merged);
-      return merged;
-    });
-  }, []);
 
   const isDark = settings.theme === "dark";
 
@@ -119,9 +103,10 @@ export default function SiteBackground() {
         />
       </div>
 
-      {/* Visitor-facing cockpit for the living sky */}
-      {hydrated && (
-        <SkyConsole settings={settings} onChange={update} onReset={reset} />
+      {/* Visitor-facing cockpit for the living sky (client-only, never
+          rendered during SSR or hydration) */}
+      {mounted && (
+        <SkyConsole settings={settings} onChange={updateSkySettings} onReset={resetSkySettings} />
       )}
     </>
   );

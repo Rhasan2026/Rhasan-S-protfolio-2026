@@ -197,9 +197,16 @@ export function NeonNightSky3D({
 }: NeonNightSky3DProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const propsRef = useRef({ starCount, baseSpeed, auroraIntensity, interactive, theme });
+  /** Set by the mount effect for reduced-motion visitors — repaints the
+   *  static frame so SkyConsole changes (theme, stars, aurora, speed)
+   *  still take effect without any animation. */
+  const repaintRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     propsRef.current = { starCount, baseSpeed, auroraIntensity, interactive, theme };
+    // Reduced-motion visitors get a static frame — repaint it whenever the
+    // visitor retunes the sky (the animated path re-tints live instead).
+    repaintRef.current?.();
   }, [starCount, baseSpeed, auroraIntensity, interactive, theme]);
 
   useEffect(() => {
@@ -613,11 +620,26 @@ export function NeonNightSky3D({
 
     if (reducedMotion) {
       drawStaticFrame();
+      // Keep the static frame in sync with SkyConsole changes — a fresh
+      // repaint re-tints stars, applies aurora/speed tuning and re-renders
+      // the right theme's backdrop, all without animating anything.
+      repaintRef.current = () => {
+        if (propsRef.current.theme !== lastTheme) {
+          lastTheme = propsRef.current.theme;
+          recolorStars(lastTheme);
+          // Drop meteors instantly when leaving the night sky.
+          if (lastTheme !== "dark") meteors.length = 0;
+        }
+        currentSpeed = propsRef.current.baseSpeed;
+        currentIntensity = propsRef.current.auroraIntensity;
+        drawStaticFrame();
+      };
     } else {
       rafId = requestAnimationFrame(animate);
     }
 
     return () => {
+      repaintRef.current = null;
       cancelAnimationFrame(rafId);
       resizeObserver?.disconnect();
       window.removeEventListener("resize", onStaticResize);

@@ -66,24 +66,32 @@ export async function POST(req: Request) {
 
   try {
     const zai = await ZAI.create();
-    // Hard 60s deadline — never let a slow provider hang the request.
-    const response = await Promise.race([
-      zai.images.generations.create({
-        prompt: fullPrompt,
-        size: size as Parameters<typeof zai.images.generations.create>[0]["size"],
-      }),
-      new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error("Generation timed out.")), 60_000)
-      ),
-    ]);
-    const imageBase64 = response.data?.[0]?.base64;
-    if (!imageBase64) throw new Error("Empty generation response.");
-    return NextResponse.json({
-      ok: true,
-      image: `data:image/png;base64,${imageBase64}`,
-      prompt: fullPrompt,
-      aspect,
+    // Hard 60s deadline — never let a slow provider hang the request. The
+    // timer is always cleared so fast generations don't leave dangling
+    // timers holding the request context for a full minute.
+    let deadline: ReturnType<typeof setTimeout> | undefined;
+    const timeoutPromise = new Promise<never>((_, reject) => {
+      deadline = setTimeout(() => reject(new Error("Generation timed out.")), 60_000);
     });
+    try {
+      const response = await Promise.race([
+        zai.images.generations.create({
+          prompt: fullPrompt,
+          size: size as Parameters<typeof zai.images.generations.create>[0]["size"],
+        }),
+        timeoutPromise,
+      ]);
+      const imageBase64 = response.data?.[0]?.base64;
+      if (!imageBase64) throw new Error("Empty generation response.");
+      return NextResponse.json({
+        ok: true,
+        image: `data:image/png;base64,${imageBase64}`,
+        prompt: fullPrompt,
+        aspect,
+      });
+    } finally {
+      clearTimeout(deadline);
+    }
   } catch (err) {
     // Log details server-side only — never leak provider internals to clients.
     console.error("[generate-image] generation failed:", err);

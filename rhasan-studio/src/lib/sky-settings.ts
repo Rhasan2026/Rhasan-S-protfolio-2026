@@ -74,3 +74,57 @@ export function saveSkySettings(settings: SkySettings) {
     /* storage full or blocked — persistence is best-effort */
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* External store (consumed via React's useSyncExternalStore)          */
+/* ------------------------------------------------------------------ */
+
+/** Stable server/hydration snapshot — deterministic, so SSR output and the
+ *  client's first hydration render always match. The real visitor settings
+ *  (saved or randomized) swap in right after hydration. */
+const SERVER_DEFAULTS: SkySettings = {
+  theme: "dark",
+  stars: 260,
+  speed: 1.1,
+  aurora: 0.8,
+  interactive: true,
+};
+
+const listeners = new Set<() => void>();
+let snapshot: SkySettings | null = null;
+
+function publish(next: SkySettings) {
+  snapshot = next;
+  saveSkySettings(next);
+  listeners.forEach((listener) => listener());
+}
+
+/** Subscribe helper for useSyncExternalStore. */
+export function subscribeSkySettings(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+/** Client snapshot: saved preferences, or a fresh randomized atmosphere. */
+export function getSkySnapshot(): SkySettings {
+  if (snapshot === null) snapshot = loadSkySettings() ?? randomSkySettings();
+  return snapshot;
+}
+
+/** Server snapshot: fixed defaults (never touches window). */
+export function getServerSkySnapshot(): SkySettings {
+  return SERVER_DEFAULTS;
+}
+
+/** Merge a partial update into the live settings and persist it. */
+export function updateSkySettings(next: Partial<SkySettings>): void {
+  const merged = sanitizeSkySettings({ ...getSkySnapshot(), ...next });
+  if (merged) publish(merged);
+}
+
+/** Re-roll the randomized tuning, keeping the visitor's chosen theme. */
+export function resetSkySettings(): void {
+  const fresh = randomSkySettings();
+  const merged = sanitizeSkySettings({ ...fresh, theme: getSkySnapshot().theme });
+  if (merged) publish(merged);
+}
