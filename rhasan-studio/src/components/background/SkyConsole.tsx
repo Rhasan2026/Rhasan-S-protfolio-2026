@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Moon, Sun, RotateCcw } from "lucide-react";
@@ -26,13 +26,16 @@ export function SkyConsole({
 }) {
   const [open, setOpen] = useState(false);
   const isDark = settings.theme === "dark";
+  const pathname = usePathname();
 
   // Never leave the panel open across navigation — it would obscure
-  // the next page's first screen.
-  const pathname = usePathname();
-  useEffect(() => {
+  // the next page's first screen. Adjusted during render (React's
+  // recommended pattern; no cascading effect).
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   return (
     <div className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-[max(1.25rem,env(safe-area-inset-left))] z-40">
