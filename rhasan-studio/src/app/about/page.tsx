@@ -203,7 +203,7 @@ export default function AboutPage() {
         <ol className="mt-10 space-y-0">
           {TIMELINE.map((t, i) => (
             <li key={`${t.role}-${i}`} className="relative flex gap-5 pb-10 last:pb-0 sm:gap-8">
-              <Reveal className="flex flex-1 gap-5 sm:gap-8" delay={0.05} y={20} blur={8}>
+              <Reveal className="flex flex-1 gap-5 sm:gap-8" delay={0.05} y={24} blur={12}>
               {/* Rail */}
               <div className="flex flex-col items-center">
                 <span
@@ -219,7 +219,7 @@ export default function AboutPage() {
                   <span aria-hidden className="mt-1 w-px flex-1 bg-border-subtle" />
                 )}
               </div>
-              <div className="bento-card flex-1 rounded-2xl p-5 sm:p-6">
+              <div className="bento-card flex-1 rounded-2xl p-5 sm:p-6 spotlight-card group relative overflow-hidden">
                 <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">
                   {t.period}
                 </p>
@@ -261,7 +261,7 @@ export default function AboutPage() {
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {SKILLS.map((s) => (
             <Reveal key={s.group} y={20} blur={8}>
-              <div className="bento-card h-full rounded-2xl p-6">
+              <div className="bento-card h-full rounded-2xl p-6 spotlight-card group relative overflow-hidden">
               <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">
                 {s.group}
               </h3>

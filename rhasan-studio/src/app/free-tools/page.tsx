@@ -76,8 +76,8 @@ export default function FreeToolsPage() {
       <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         <div className="grid gap-4 sm:grid-cols-3">
           {SECTIONS.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.1}>
-              <div className="bento-card h-full rounded-2xl p-5">
+            <Reveal key={s.label} delay={i * 0.1} y={20} blur={12}>
+              <div className="bento-card h-full rounded-2xl p-5 spotlight-card group relative overflow-hidden">
                 <s.icon size={24} strokeWidth={1.75} className="text-accent" />
                 <h2 className="mt-3 font-display text-[15px] font-bold text-primary">{s.label}</h2>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-secondary">{s.desc}</p>
@@ -89,7 +89,7 @@ export default function FreeToolsPage() {
 
       {/* Tool 1: AI Image Generator */}
       <section id="ai-image-generator" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12 sm:px-6">
-        <Reveal>
+        <Reveal y={20} blur={14}>
           <div className="mb-6 flex items-center gap-3">
             <Sparkles size={22} strokeWidth={1.75} className="text-accent" />
             <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
@@ -97,14 +97,14 @@ export default function FreeToolsPage() {
             </h2>
           </div>
         </Reveal>
-        <Reveal delay={0.15}>
+        <Reveal delay={0.15} y={16} blur={10}>
           <AiImageGenerator />
         </Reveal>
       </section>
 
       {/* Tool 2: E-book vault */}
       <section id="ebook-vault" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12 sm:px-6">
-        <Reveal>
+        <Reveal y={20} blur={14}>
           <div className="mb-6 flex items-center gap-3">
             <BookOpen size={22} strokeWidth={1.75} className="text-accent-emerald" />
             <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
@@ -112,14 +112,14 @@ export default function FreeToolsPage() {
             </h2>
           </div>
         </Reveal>
-        <Reveal delay={0.15}>
+        <Reveal delay={0.15} y={16} blur={10}>
           <EbookVault />
         </Reveal>
       </section>
 
       {/* Tool 3: Image compressor */}
       <section id="image-optimizer" className="mx-auto max-w-6xl scroll-mt-28 px-4 pb-12 sm:px-6">
-        <Reveal>
+        <Reveal y={20} blur={14}>
           <div className="mb-6 flex items-center gap-3">
             <Zap size={22} strokeWidth={1.75} className="text-accent" />
             <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
@@ -127,8 +127,42 @@ export default function FreeToolsPage() {
             </h2>
           </div>
         </Reveal>
-        <Reveal delay={0.15}>
+        <Reveal delay={0.15} y={16} blur={10}>
           <ImageCompressor />
+        </Reveal>
+      </section>
+
+      {/* Premium CTA */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 text-center">
+        <Reveal y={20} blur={14}>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent mb-4">
+            / Need something custom?
+          </p>
+          <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-primary mb-6">
+            These tools are just the beginning.
+          </h3>
+          <p className="text-body mb-8 max-w-2xl mx-auto">
+            The same engines power our client builds. From $650 to $20,000 —
+            fixed prices, 60-day maintenance warranty.
+          </p>
+          <a
+            href="/services#quote"
+            className="btn-premium inline-flex items-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-sm font-semibold text-obsidian transition-all duration-300 hover:bg-cyan-400 hover:shadow-lg shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)]"
+          >
+            Start Your Project →
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
         </Reveal>
       </section>
     </div>

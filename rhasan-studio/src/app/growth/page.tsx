@@ -119,8 +119,8 @@ export default function GrowthPage() {
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-4 lg:grid-cols-3">
           {LAYERS.map((l, i) => (
-            <Reveal key={l.title} delay={i * 0.1}>
-              <article className={`bento-card h-full rounded-2xl p-6 ${l.border}`}>
+            <Reveal key={l.title} delay={i * 0.1} y={20} blur={12}>
+              <article className={`bento-card h-full rounded-2xl p-6 spotlight-card group relative overflow-hidden ${l.border}`}>
                 <l.icon size={30} strokeWidth={1.75} className={l.accent} />
                 <h2 className="mt-4 font-display text-lg font-bold tracking-[-0.02em] text-primary">
                   {l.title}
@@ -175,7 +175,7 @@ export default function GrowthPage() {
           {PACKAGES.map((p, i) => (
             <Reveal key={p.name} delay={i * 0.1}>
               <article
-                className={`bento-card relative flex h-full flex-col rounded-2xl p-6 ${
+                className={`bento-card relative flex h-full flex-col rounded-2xl p-6 spotlight-card group relative overflow-hidden ${
                   p.featured ? "ring-1 ring-accent/50" : ""
                 }`}
               >
@@ -220,8 +220,8 @@ export default function GrowthPage() {
         </Reveal>
         <div className="mt-8 grid gap-3 lg:grid-cols-2">
           {FAQ.map((item, i) => (
-            <Reveal key={item.q} delay={i * 0.08}>
-              <details className="bento-card group rounded-2xl p-5 [&_summary]:cursor-pointer">
+            <Reveal key={item.q} delay={i * 0.08} y={20} blur={10}>
+              <details className="bento-card group rounded-2xl p-5 spotlight-card group relative overflow-hidden [&_summary]:cursor-pointer">
                 <summary className="flex list-none items-center justify-between gap-3 font-display text-[15px] font-bold text-primary marker:hidden [&::-webkit-details-marker]:hidden">
                   {item.q}
                   <span className="shrink-0 font-mono text-lg leading-none text-accent transition-transform duration-200 group-open:rotate-45">
@@ -233,6 +233,38 @@ export default function GrowthPage() {
             </Reveal>
           ))}
         </div>
+      </section>
+      {/* Premium CTA */}
+      <section className="mt-16 text-center">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent mb-4">
+            / Own the search surface
+          </p>
+          <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-primary mb-6">
+            Rank in Google. Get cited by AI.
+          </h3>
+          <p className="text-body mb-8 max-w-2xl mx-auto">
+            SEO, GEO & AEO packages from $299 — answer-engine ready from day one.
+          </p>
+          <a
+            href="/services#quote"
+            className="btn-premium inline-flex items-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-sm font-semibold text-obsidian transition-all duration-300 hover:bg-cyan-400 hover:shadow-lg shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)]"
+          >
+            Start Your Package →
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </Reveal>
       </section>
     </div>
   );

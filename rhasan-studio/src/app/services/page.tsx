@@ -96,7 +96,7 @@ export default function ServicesPage() {
 
       {/* Architecture blueprint */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <Reveal>
+        <Reveal y={20} blur={14}>
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
             / The blueprint behind every build
           </p>
@@ -104,13 +104,15 @@ export default function ServicesPage() {
             One architecture, four guarantees.
           </h2>
         </Reveal>
-        <Reveal delay={0.15} className="mt-8">
+        <Reveal delay={0.15} y={16} blur={8} className="mt-8">
           <SystemBlueprintSvg />
         </Reveal>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {DELIVERY_STANDARDS.map((d, i) => (
             <Reveal key={d.title} delay={i * 0.09}>
-              <div className="bento-card h-full rounded-2xl p-5">
+              <div
+                className="bento-card h-full rounded-2xl p-5 spotlight-card group relative overflow-hidden"
+              >
                 <d.icon size={34} />
                 <h3 className="mt-4 font-display text-[15px] font-bold text-primary">{d.title}</h3>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-secondary">{d.text}</p>
@@ -135,9 +137,42 @@ export default function ServicesPage() {
             fixed-price proposal within 24 hours.
           </p>
         </Reveal>
-        <Reveal delay={0.2} className="mt-10">
+        <Reveal delay={0.2} y={16} blur={8} className="mt-10">
           <ScopeCalculator />
         </Reveal>
+
+        {/* Premium CTA */}
+        <section className="mt-16 text-center">
+          <Reveal>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent mb-4">
+              / Ready to build?
+            </p>
+            <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-primary mb-6">
+              Fixed prices, zero surprises
+            </h3>
+            <p className="text-body mb-8 max-w-2xl mx-auto">
+              From $650 to $20,000 — transparent estimates in 60 seconds.
+            </p>
+            <a
+              href="#quote"
+              className="btn-premium inline-flex items-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-sm font-semibold text-obsidian transition-all duration-300 hover:bg-cyan-400 hover:shadow-lg shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)]"
+            >
+              Start Configuration →
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </Reveal>
+        </section>
       </section>
     </div>
   );
