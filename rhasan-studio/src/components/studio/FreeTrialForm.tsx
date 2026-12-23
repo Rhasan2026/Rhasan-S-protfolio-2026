@@ -56,7 +56,7 @@ export default function FreeTrialForm() {
     "w-full rounded-xl border border-border-subtle bg-elevated px-4 py-3 text-sm text-primary placeholder:text-muted focus:border-accent/60 focus:outline-none";
 
   return (
-    <form onSubmit={onSubmit} className="bento-card rounded-2xl p-6 sm:p-8">
+    <form id="trial-form" onSubmit={onSubmit} className="bento-card rounded-2xl p-6 sm:p-8">
       <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-primary">
         Test our quality first — 3 images, 100% free.
       </h3>
