@@ -7,18 +7,22 @@
     "build": "next build",
     "start": "next start",
     "test": "vitest",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:migrate": "prisma migrate dev",
+    "db:studio": "prisma studio",
+    "db:generate": "prisma generate"
   },
   "dependencies": {
+    "@prisma/client": "^6.4.0",
     "@react-three/fiber": "^9.8.2",
     "@xyflow/react": "^13.1.0",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.94.0",
     "next": "16.5.3",
+    "prisma": "^6.4.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "three": "^0.187.0",
-    "z-ai-web-dev-sdk": "^0.0.18",
     "zod": "^4.6.7"
   },
   "devDependencies": {
