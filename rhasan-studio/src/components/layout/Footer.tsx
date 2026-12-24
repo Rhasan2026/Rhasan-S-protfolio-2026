@@ -6,6 +6,7 @@ import { SOLUTIONS } from "@/lib/solutions";
 
 const SERVICE_LINKS = [
   { href: "/services", label: "Software & SaaS Engineering" },
+  { href: "/dashboard", label: "HRM & CRM Dashboard" },
   { href: "/studio", label: "Image Post-Production Studio" },
   { href: "/growth", label: "SEO / GEO / AEO Growth" },
   { href: "/free-tools", label: "Free Tools & E-Books" },

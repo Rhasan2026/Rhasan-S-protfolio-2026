@@ -5,15 +5,17 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { Logo } from "@/components/brand/Logo";
+import RhLogo from "@/components/ui/RhLogo";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
+  { href: "/dashboard", label: "HRM & CRM" },
   { href: "/studio", label: "Studio" },
   { href: "/growth", label: "Growth" },
   { href: "/free-tools", label: "Free Tools" },
   { href: "/about", label: "About" },
+  { href: "/blog", label: "Blog" },
 ];
 
 export default function Navbar() {
@@ -57,22 +59,22 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
+    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-2 sm:px-6 lg:px-8">
       {/* Gradient hairline shell — a 1px aurora outline that intensifies
           once the user scrolls. The nav floats inside it. */}
       <motion.div
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className={`w-full max-w-6xl rounded-[18px] p-px transition-all duration-500 ${
+        className={`w-full max-w-[1270px] rounded-[16px] p-px transition-all duration-500 ${
           scrolled
             ? "bg-gradient-to-r from-cyan-400/0 via-cyan-400/45 to-indigo-400/0 shadow-[0_10px_50px_-14px_rgba(6,182,212,0.38)]"
             : "bg-gradient-to-r from-white/5 via-white/10 to-white/5"
         }`}
       >
         <nav
-          className={`glass-surface flex w-full items-center justify-between rounded-[17px] px-4 py-2.5 transition-all duration-500 sm:px-5 ${
-            scrolled ? "py-2" : ""
+          className={`glass-surface flex w-full items-center justify-between rounded-[15px] px-3 transition-all duration-500 sm:px-4 ${
+            scrolled ? "py-1 sm:py-1.5" : "py-1.5 sm:py-2"
           }`}
           aria-label="Primary navigation"
         >
@@ -81,11 +83,11 @@ export default function Navbar() {
             aria-label="RhasanStudio — home"
             className="shrink-0 transition-transform duration-300 hover:scale-[1.04] active:scale-[0.98]"
           >
-            <Logo size={32} />
+            <RhLogo size={28} className="text-accent" />
           </Link>
 
           {/* Desktop links */}
-          <ul className="hidden items-center gap-1 lg:flex">
+          <ul className="hidden items-center gap-0.5 md:flex">
             {NAV_LINKS.map((link) => {
               const active =
                 link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
@@ -93,7 +95,7 @@ export default function Navbar() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`group relative rounded-xl px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+                    className={`group relative whitespace-nowrap rounded-xl px-2 py-1.5 text-sm font-medium transition-colors duration-200 sm:px-2.5 xl:px-3.5 ${
                       active ? "text-primary" : "text-secondary hover:text-primary"
                     }`}
                   >
@@ -118,14 +120,14 @@ export default function Navbar() {
             })}
           </ul>
 
-          <div className="hidden items-center gap-3 lg:flex">
-            <span className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3 py-1.5 font-mono text-[11px] text-accent-emerald">
+          <div className="hidden shrink-0 items-center gap-2 lg:flex">
+            <span className="hidden items-center gap-2 rounded-full border border-border-subtle bg-elevated px-2.5 py-1.5 font-mono text-[10px] text-accent-emerald xl:flex">
               <span className="status-pulse relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-emerald" />
               OPEN FOR PROJECTS
             </span>
             <Link
               href="/services#quote"
-              className="btn-premium group relative inline-flex items-center gap-1.5 overflow-hidden rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-obsidian transition-all duration-200 hover:bg-cyan-400 hover:shadow-[0_0_24px_-6px_rgba(6,182,212,0.6)]"
+              className="btn-premium group relative inline-flex items-center gap-1.5 overflow-hidden rounded-xl bg-accent px-3 py-1.5 text-sm font-semibold text-obsidian transition-all duration-200 hover:bg-cyan-400 hover:shadow-[0_0_24px_-6px_rgba(6,182,212,0.6)] sm:px-3.5"
             >
               Get a Quote
               <ArrowUpRight
@@ -140,7 +142,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border-subtle text-primary transition-colors hover:bg-white/[0.06] active:scale-95 lg:hidden"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-subtle text-primary transition-colors hover:bg-white/[0.06] active:scale-95 md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
@@ -162,14 +164,14 @@ export default function Navbar() {
               transition={{ duration: 0.2 }}
               onClick={() => setOpen(false)}
               aria-label="Close menu"
-              className="fixed inset-0 z-40 cursor-default bg-obsidian/70 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-40 cursor-default bg-obsidian/70 backdrop-blur-sm md:hidden"
             />
             <motion.div
               initial={{ opacity: 0, y: -12, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-4 top-[76px] z-50 rounded-2xl border border-border-subtle bg-[#111114]/[0.97] p-3 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.9)] backdrop-blur-2xl lg:hidden"
+              className="absolute inset-x-3 top-[62px] z-50 rounded-2xl border border-border-subtle bg-[#111114]/[0.97] p-3 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.9)] backdrop-blur-2xl md:hidden"
             >
             <ul className="flex flex-col gap-1">
               {NAV_LINKS.map((link, i) => {
