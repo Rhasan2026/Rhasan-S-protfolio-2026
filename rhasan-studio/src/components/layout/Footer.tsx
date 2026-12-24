@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "@/components/brand/Logo";
+import RhLogo from "@/components/ui/RhLogo";
 import { Mail, MapPin, ShieldCheck } from "lucide-react";
 import { GithubIcon, FacebookIcon } from "@/components/brand/BrandIcons";
 import { SOLUTIONS } from "@/lib/solutions";
@@ -30,11 +30,11 @@ export default function Footer() {
       <div className="hairline-glow absolute inset-x-0 top-0" aria-hidden />
 
       <div className="border-t border-border-subtle bg-card/40">
-        <div className="mx-auto max-w-6xl px-4 pb-10 pt-14 sm:px-6">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.85fr_0.95fr_0.85fr_1.2fr]">
-            {/* Brand column */}
+        <div className="mx-auto max-w-[1270px] px-4 pb-6 pt-8 sm:px-6 lg:px-8">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {/* Brand column — isometric R/H monogram + stacked wordmark, matching the navbar's mark */}
             <div>
-              <Logo size={34} />
+              <RhLogo size={34} className="text-accent" />
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-secondary">
                 From Pixel-Perfect Visuals to Production AI, Rust &amp; REA Systems —
                 full-stack engineering and creative post-production for ambitious teams.
@@ -50,7 +50,7 @@ export default function Footer() {
               <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">
                 Services
               </h3>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-3 space-y-2">
                 {SERVICE_LINKS.map((l) => (
                   <li key={l.href}>
                     <Link
@@ -69,7 +69,7 @@ export default function Footer() {
               <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">
                 Solutions
               </h3>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-3 space-y-2">
                 {SOLUTION_LINKS.map((l) => (
                   <li key={l.href}>
                     <Link
@@ -88,7 +88,7 @@ export default function Footer() {
               <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">
                 Company
               </h3>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-3 space-y-2">
                 {COMPANY_LINKS.map((l) => (
                   <li key={l.href}>
                     <Link
@@ -169,7 +169,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border-subtle pt-6 sm:flex-row">
+          <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-border-subtle pt-5 sm:flex-row">
             <p className="font-mono text-xs text-muted">
               © 2026 RhasanStudio — Rakibul Hasan (Rhasan@dev). All rights reserved.
             </p>
@@ -183,7 +183,7 @@ export default function Footer() {
         {/* Giant watermark — the brand burned into the obsidian floor */}
         <div
           aria-hidden
-          className="footer-watermark pointer-events-none -mb-[0.23em] select-none px-4 text-center font-display text-[16.5vw] leading-none tracking-[-0.04em] sm:text-[13vw] lg:text-[11.5vw]"
+          className="footer-watermark pointer-events-none -mb-[0.23em] select-none px-4 text-center font-display text-[14vw] leading-none tracking-[-0.04em] sm:text-[11.5vw] lg:text-[10vw]"
         >
           RHASANSTUDIO
         </div>
