@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { connection } from "next/server";
-import { promises as fs } from "fs";
-import path from "path";
+import { prisma } from "@/lib/store";
 
 /**
  * Public uptime/health endpoint backing the 60-day maintenance warranty's
@@ -12,19 +11,20 @@ import path from "path";
 export async function GET() {
   await connection();
 
-  let dataStore: "ok" | "degraded" = "ok";
+  let database: "ok" | "degraded" = "ok";
   try {
-    // Check-only: a public GET must never mutate the filesystem.
-    await fs.access(path.join(process.cwd(), "data"));
-  } catch {
-    dataStore = "degraded";
+    // Ping the database
+    await prisma.$queryRaw`SELECT 1`;
+  } catch (err) {
+    console.error("Health check database error:", err);
+    database = "degraded";
   }
 
   const body = {
-    status: dataStore === "ok" ? "ok" : "degraded",
+    status: database === "ok" ? "ok" : "degraded",
     service: "rhasanstudio-web",
     checks: {
-      dataStore,
+      database,
       server: "ok",
     },
     timestamp: new Date().toISOString(),

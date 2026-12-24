@@ -11,11 +11,11 @@ describe("ServiceGallery", () => {
   it("renders the default category (E-commerce) on mount", () => {
     render(<ServiceGallery />);
     const slider = screen.getByTestId("slider");
-    expect(slider).toBeInTheDocument();
+    expect(slider).toBeDefined();
 
     // Check default category button is active
     const ecomBtn = screen.getByRole("button", { name: /E-commerce/i });
-    expect(ecomBtn).toHaveAttribute("aria-pressed", "true");
+    expect(ecomBtn.getAttribute("aria-pressed")).toBe("true");
   });
 
   it("switches slider content when category button is clicked", () => {
@@ -26,20 +26,20 @@ describe("ServiceGallery", () => {
     fireEvent.click(jewelryBtn);
 
     // Verify the category button is now active
-    expect(jewelryBtn).toHaveAttribute("aria-pressed", "true");
+    expect(jewelryBtn.getAttribute("aria-pressed")).toBe("true");
 
     // The slider should still be there (just with different images internally)
     const slider = screen.getByTestId("slider");
-    expect(slider).toBeInTheDocument();
+    expect(slider).toBeDefined();
   });
 
   it("shows all four service categories", () => {
     render(<ServiceGallery />);
 
-    expect(screen.getByRole("button", { name: /E-commerce/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Apparel/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Jewelry/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Tech/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /E-commerce/i })).toBeDefined();
+    expect(screen.getByRole("button", { name: /Apparel/i })).toBeDefined();
+    expect(screen.getByRole("button", { name: /Jewelry/i })).toBeDefined();
+    expect(screen.getByRole("button", { name: /Tech/i })).toBeDefined();
   });
 
   it("has proper accessibility attributes", () => {
@@ -47,7 +47,7 @@ describe("ServiceGallery", () => {
 
     const buttons = screen.getAllByRole("button");
     buttons.forEach((btn) => {
-      expect(btn).toHaveAttribute("aria-pressed");
+      expect(btn.getAttribute("aria-pressed")).not.toBeNull();
     });
   });
 });

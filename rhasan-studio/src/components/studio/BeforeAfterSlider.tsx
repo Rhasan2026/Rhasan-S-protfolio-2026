@@ -5,12 +5,24 @@ import { motion } from "framer-motion";
 import { MoveHorizontal } from "lucide-react";
 import { springDivider } from "@/components/motion";
 
+interface BeforeAfterSliderProps {
+  beforeImg: string;
+  afterImg: string;
+  beforeLabel?: string;
+  afterLabel?: string;
+}
+
 /**
  * Draggable Before/After comparison slider with spring physics
  * (stiffness 300, damping 30) showcasing raw product photos vs.
  * clipped & retouched results.
  */
-export default function BeforeAfterSlider() {
+export default function BeforeAfterSlider({
+  beforeImg,
+  afterImg,
+  beforeLabel = "RAW — BEFORE",
+  afterLabel = "CLIPPED — AFTER",
+}: BeforeAfterSliderProps) {
   const [pos, setPos] = useState(50);
   const containerRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
@@ -55,8 +67,8 @@ export default function BeforeAfterSlider() {
       {/* AFTER (base layer) */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/studio-after.jpg"
-        alt="After: clean white background, professional clipping path and studio color correction"
+        src={afterImg}
+        alt={`After: ${afterLabel}`}
         className="absolute inset-0 h-full w-full object-cover"
         draggable={false}
       />
@@ -67,8 +79,8 @@ export default function BeforeAfterSlider() {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/studio-before.jpg"
-          alt="Before: raw unedited product photo with dull lighting and messy background"
+          src={beforeImg}
+          alt={`Before: ${beforeLabel}`}
           className="absolute inset-0 h-full w-full object-cover"
           draggable={false}
         />
@@ -76,16 +88,16 @@ export default function BeforeAfterSlider() {
 
       {/* Labels */}
       <span
-        className="pointer-events-none absolute left-4 top-4 rounded-lg bg-obsidian/80 px-3 py-1.5 font-mono text-[11px] font-bold text-muted backdrop-blur transition-opacity duration-300"
+        className="pointer-events-none absolute left-4 top-4 rounded-lg bg-obsidian/80 px-3 py-1.5 font-mono text-[11px] font-bold text-muted backdrop-blur transition-opacity duration-300 uppercase"
         style={{ opacity: pos > 12 ? 1 : 0 }}
       >
-        RAW — BEFORE
+        {beforeLabel}
       </span>
       <span
-        className="pointer-events-none absolute right-4 top-4 rounded-lg bg-obsidian/80 px-3 py-1.5 font-mono text-[11px] font-bold text-accent-emerald backdrop-blur transition-opacity duration-300"
+        className="pointer-events-none absolute right-4 top-4 rounded-lg bg-obsidian/80 px-3 py-1.5 font-mono text-[11px] font-bold text-accent-emerald backdrop-blur transition-opacity duration-300 uppercase"
         style={{ opacity: pos < 88 ? 1 : 0 }}
       >
-        CLIPPED — AFTER
+        {afterLabel}
       </span>
 
       {/* Divider with spring handle */}

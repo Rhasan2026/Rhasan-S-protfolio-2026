@@ -1,16 +1,15 @@
-// ── RhasanStudio production schema ────────────────────────────────────────
-// PostgreSQL + pgvector on Supabase. In the sandbox preview, forms persist to
-// the file-backed store in src/lib/store.ts; switch DATABASE_URL to Prisma for
-// production (the models map 1:1).
+// ── RhasanStudio Database Schema (Prisma) ─────────────────────────────────
+// Local QA: SQLite (provider = "sqlite", url = "file:./dev.db")
+// Production deployment: Flip provider to "postgresql" and update DATABASE_URL / DIRECT_URL
+// for Supabase / PostgreSQL. The model structures map 1:1.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL")
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
 }
 
 model ProjectQuote {
@@ -19,10 +18,10 @@ model ProjectQuote {
   email           String
   whatsapp        String?
   serviceTier     String
-  selectedModules String[]
+  selectedModules String   // JSON-serialized array of module strings (SQLite string field)
   estimatedBudget Int
   timelineWeeks   Int
-  projectBrief    String   @db.Text
+  projectBrief    String
   status          String   @default("NEW")
   createdAt       DateTime @default(now())
 }
@@ -31,9 +30,9 @@ model FreeTrialImage {
   id              String   @id @default(cuid())
   clientName      String
   email           String
-  serviceCategory String // "CLIPPING_PATH" | "GHOST_MANNEQUIN" | "RETOUCHING"
+  serviceCategory String   // "CLIPPING_PATH" | "GHOST_MANNEQUIN" | "RETOUCHING"
   sampleLink      String?
-  instructions    String   @db.Text
+  instructions    String
   status          String   @default("PENDING")
   createdAt       DateTime @default(now())
 }

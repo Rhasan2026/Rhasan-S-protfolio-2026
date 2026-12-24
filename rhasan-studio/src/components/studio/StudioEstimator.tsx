@@ -4,8 +4,6 @@ import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Calculator,
-  CalendarClock,
-  Percent,
   Download,
   ChevronRight,
   FileText,
