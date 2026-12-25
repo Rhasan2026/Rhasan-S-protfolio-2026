@@ -1,37 +1,62 @@
 # dependencies
 /node_modules
 
-# next.js
+# next.js / vercel / build output
 /.next/
 /out/
 /build
+/dist/
+/.turbo/
+/.vercel/
 
-# env (keep the example, never the real file)
+# env (keep the example, never the real files or local certs/keys)
 .env*
 !.env.example
+*.pem
+*.key
 
 # local database & runtime data
 *.db
 *.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
 /data/
 
 # logs & build metadata
 *.log
-tsconfig.tsbuildinfo
+*.tsbuildinfo
 next-env.d.ts
+.eslintcache
 
 # tooling state (Claude Code worktrees, Serena, test artifacts)
 .claude/
 .serena/
 .superpowers/
 tool-results/
+test-results/
+playwright-report/
+blob-report/
+.auth/
 coverage/
+.nyc_output/
+.cache/
 
-# uploaded raw spec assets (kept local, see upload/)
-/upload/
+# python (scripts/)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # os / editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+*~
+*.swp
+*.swo
