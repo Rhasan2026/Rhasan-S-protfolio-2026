@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { href: "/services", label: "Services" },
   { href: "/dashboard", label: "HRM & CRM" },
   { href: "/studio", label: "Studio" },
+  { href: "/auth", label: "Sign In" },
   { href: "/growth", label: "Growth" },
   { href: "/free-tools", label: "Free Tools" },
   { href: "/about", label: "About" },

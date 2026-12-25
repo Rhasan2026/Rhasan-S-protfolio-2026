@@ -19,6 +19,7 @@ const SOLUTION_LINKS = SOLUTIONS.slice(0, 4).map((s) => ({
 
 const COMPANY_LINKS = [
   { href: "/about", label: "Founder Profile" },
+  { href: "/auth", label: "Sign In / Create Account" },
   { href: "/#case-studies", label: "Case Studies" },
   { href: "/#architecture", label: "System Architecture" },
   { href: "/services#quote", label: "Quote Calculator" },
