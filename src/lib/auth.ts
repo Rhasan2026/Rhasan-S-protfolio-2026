@@ -1,0 +1,70 @@
+import bcrypt from "bcryptjs";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import {
+  SESSION_COOKIE_NAME,
+  hasSessionSecret,
+  verifySessionToken,
+  type SessionPayload,
+} from "@/lib/session";
+
+/**
+ * Single-admin authentication backed by environment variables:
+ *   ADMIN_EMAIL          — the one admin login email
+ *   ADMIN_PASSWORD_HASH  — bcrypt hash (cost 12), generate with
+ *                          `node scripts/hash-admin-password.mjs '<password>'`
+ *   SESSION_SECRET       — signing secret for session tokens (src/lib/session.ts)
+ *
+ * No public sign-up exists: this guards /admin/* (lead/trial/download
+ * submissions) which has no other access control.
+ */
+
+export function isAdminConfigured(): boolean {
+  return Boolean(
+    process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD_HASH && hasSessionSecret(),
+  );
+}
+
+/**
+ * Timing equalization: when the email doesn't match (or auth is
+ * unconfigured), still run a real bcrypt compare against a dummy hash so
+ * response timing can't reveal whether the email exists. Lazily created
+ * once at the same cost (12) as real admin hashes.
+ */
+let dummyHash: string | undefined;
+function getDummyHash(): string {
+  dummyHash ??= bcrypt.hashSync(crypto.randomUUID(), 12);
+  return dummyHash;
+}
+
+/**
+ * Verifies admin credentials. Returns a plain boolean for both wrong-email
+ * and wrong-password (callers must show one generic error — no enumeration).
+ */
+export async function verifyAdminCredentials(email: string, password: string): Promise<boolean> {
+  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const adminHash = process.env.ADMIN_PASSWORD_HASH;
+  if (!adminEmail || !adminHash || !hasSessionSecret()) return false;
+
+  const emailMatches = email.trim().toLowerCase() === adminEmail;
+  try {
+    const ok = await bcrypt.compare(password, emailMatches ? adminHash : getDummyHash());
+    return emailMatches && ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Current admin session from the httpOnly cookie, or null. */
+export async function getSession(): Promise<SessionPayload | null> {
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
+  if (!token) return null;
+  return verifySessionToken(token);
+}
+
+/** Data-access guard for server pages/actions: session or redirect to login. */
+export async function requireAdmin(): Promise<SessionPayload> {
+  const session = await getSession();
+  if (!session) redirect("/admin/login");
+  return session;
+}

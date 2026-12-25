@@ -17,7 +17,11 @@ Fixed prices **$650–$20,000**, **$0.25/image** post-production, and a **60-day
 
 ## Routes
 
-`/` · `/services` · `/studio` · `/growth` · `/free-tools` · `/about` · `/solutions/[slug]` (8 slugs) · `/api/health` · `/api/generate-image`
+`/` · `/services` · `/studio` · `/growth` · `/free-tools` · `/about` · `/solutions/[slug]` (8 slugs) · `/api/health` · `/api/generate-image` · `/admin` (auth-guarded)
+
+## Admin authentication
+
+Single-admin login at `/admin/login` protects the dashboard (latest quotes, trials, downloads). Credentials live in env only: `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` (bcrypt, cost 12), `SESSION_SECRET` (≥32 chars) — see `.env.example`. Rotate the password anytime with `node scripts/hash-admin-password.mjs '<new-password>'` and update `ADMIN_PASSWORD_HASH`. Login is rate-limited (5 attempts / 10 min / IP) with a generic error; sessions are HS256 JWTs in an httpOnly cookie (7 days), enforced by `src/proxy.ts` plus server-side `requireAdmin()` checks.
 
 ## Quick start
 
