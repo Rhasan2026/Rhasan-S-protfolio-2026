@@ -150,7 +150,14 @@ export default function Footer() {
                     <MapPin size={14} strokeWidth={1.75} className="mx-auto" />
                   </span>
                   <span>
-                    Dhaka &amp; Chirirbandar, Dinajpur 5240, Bangladesh
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&query=Chirirbandar%2C%20Dinajpur%2C%20Bangladesh"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition-colors hover:text-accent"
+                    >
+                      Dhaka &amp; Chirirbandar, Dinajpur 5240, Bangladesh
+                    </a>
                     <br />
                     <span className="text-muted">Serving global remote clients</span>
                   </span>
@@ -171,7 +178,7 @@ export default function Footer() {
 
           <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border-subtle pt-6 sm:flex-row">
             <p className="font-mono text-xs text-muted">
-              © 2026 RhasanStudio — Rakibul Hasan (Rhasan@dev). All rights reserved.
+              © 2026 Rhasan@dev (RhasanStudio) — Rakibul Hasan. All rights reserved.
             </p>
             <p className="flex items-center gap-2 font-mono text-xs text-muted">
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-emerald" />
@@ -183,9 +190,9 @@ export default function Footer() {
         {/* Giant watermark — the brand burned into the obsidian floor */}
         <div
           aria-hidden
-          className="footer-watermark pointer-events-none -mb-[0.23em] select-none px-4 text-center font-display text-[16.5vw] leading-none tracking-[-0.04em] sm:text-[13vw] lg:text-[11.5vw]"
+          className="footer-watermark pointer-events-none -mb-[0.23em] select-none px-4 text-center font-display text-[15vw] leading-none tracking-[-0.04em] sm:text-[12vw] lg:text-[10.5vw]"
         >
-          RHASANSTUDIO
+          RHASAN@DEV
         </div>
       </div>
     </footer>

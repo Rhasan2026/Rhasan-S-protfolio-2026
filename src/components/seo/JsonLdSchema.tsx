@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 
 const SITE = "https://rhasanstudio.com";
 
-const organization = {
+export const organization = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${SITE}/#organization`,
@@ -34,6 +34,13 @@ const organization = {
     postalCode: "5240",
     addressCountry: "BD",
   },
+  geo: {
+    "@type": "GeoCoordinates",
+    // Chirirbandar, Dinajpur (town center, per Wikipedia/Wikidata).
+    latitude: 25.6625,
+    longitude: 88.7833,
+  },
+  hasMap: "https://www.google.com/maps/search/?api=1&query=Chirirbandar%2C%20Dinajpur%2C%20Bangladesh",
   areaServed: "Worldwide",
   sameAs: [
     "https://github.com/rbkhan007",

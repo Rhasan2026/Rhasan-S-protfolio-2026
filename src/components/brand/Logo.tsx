@@ -64,8 +64,13 @@ export function Logo({ size = 36 }: { size?: number }) {
   return (
     <span className="inline-flex items-center gap-2.5">
       <LogoMark size={size} />
-      <span className="font-display text-[17px] font-extrabold tracking-[-0.03em] text-primary">
-        Rhasan<span className="text-accent">Studio</span>
+      <span className="leading-none">
+        <span className="font-display text-[17px] font-extrabold tracking-[-0.03em] text-primary">
+          Rhasan<span className="text-accent">@dev</span>
+        </span>
+        <span className="mt-1 block font-mono text-[9px] font-bold tracking-[0.28em] text-muted uppercase">
+          RhasanStudio
+        </span>
       </span>
     </span>
   );

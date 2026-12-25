@@ -78,7 +78,7 @@ export default function Navbar() {
         >
           <Link
             href="/"
-            aria-label="RhasanStudio — home"
+            aria-label="Rhasan@dev (RhasanStudio) — home"
             className="shrink-0 transition-transform duration-300 hover:scale-[1.04] active:scale-[0.98]"
           >
             <Logo size={32} />

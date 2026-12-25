@@ -2,7 +2,7 @@
 
 # RhasanStudio
 
-**Obsidian Cyber-Minimalist AI & Engineering Agency — web, Rust, AI SaaS, 3D experiences, SEO/GEO and image post-production.**
+**Obsidian Cyber-Minimalist AI & Engineering Agency (Rhasan@dev) — website design, development, DevOps & CI/CD, Rust, AI SaaS, 3D experiences, SEO/GEO and image post-production.**
 
 Fixed-price builds **$650–$20,000** · Image post-production from **$0.25/image** · **60-day free maintenance warranty**
 
@@ -34,6 +34,7 @@ Fixed-price builds **$650–$20,000** · Image post-production from **$0.25/imag
 - [Available Scripts](#available-scripts)
 - [Testing & QA](#testing--qa)
 - [Security](#security)
+- [Google Maps & Local Visibility](#google-maps--local-visibility)
 - [Project Structure](#project-structure)
 - [Deployment](#deployment)
 - [Content Management](#content-management)
@@ -51,6 +52,8 @@ Every project ships with a **60-day free maintenance warranty**: bug fixes, upti
 ## Features
 
 - **Marketing site** — home, services, studio, growth, free-tools and about pages with programmatic SEO (per-page metadata, canonicals, OpenGraph, JSON-LD `Person`/`Service`/`FAQPage`)
+- **Website design & development** — UI/UX design systems, accessibility-first interfaces, and type-safe Next.js/React/Rust builds (see the Design · Development · DevOps section on `/services`)
+- **DevOps & CI/CD** — GitHub Actions gates (lint/types/tests/build), Cloudflare Workers deploys via Workers Builds on every push, Docker/VPS options, uptime monitoring — this repo runs on exactly that pipeline
 - **8 long-tail solution pages** — generated statically from one catalog (`src/lib/solutions.ts`) with their own metadata and Service + FAQ structured data
 - **Interactive delivery diagrams** — XYFlow node graphs for pipelines, skills, tools, search visibility and retouching (6 pipeline views)
 - **3D living sky** — a Three.js night-sky background with aurora seas, meteors and a visitor-facing console; lazy-loaded so it never blocks the first paint, with reduced-motion support
@@ -291,6 +294,19 @@ rhasan-studio/
 │   └── proxy.ts               # /admin route guard (Next 16 Proxy)
 └── package.json
 ```
+
+## Google Maps & Local Visibility
+
+On-site signals are in place: `ProfessionalService` + `Person` schema with geo coordinates (25.6625, 88.7833 — Chirirbandar, Dinajpur 5240, Rangpur) and a `hasMap` Google Maps link, visible map links in the footer and about page, and an entity summary in `/llms.txt`.
+
+**Remaining owner-only step** — create a free Google Business Profile at [business.google.com](https://business.google.com):
+
+1. Business name: `RhasanStudio (Rhasan@dev)`
+2. Categories: Web designer (primary), Software company
+3. Service areas: Dinajpur, Rangpur, Bangladesh + remote worldwide (service-area business — no street address needs to be shown)
+4. Website: your live URL · Phone/WhatsApp and email: same as in the footer
+5. Add photos (workspace, founder, project screenshots) and complete Google's verification
+6. Ask happy clients for Google reviews — profile completeness + reviews are the main local ranking levers beyond this codebase
 
 ## Deployment
 

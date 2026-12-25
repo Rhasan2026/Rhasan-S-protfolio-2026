@@ -6,6 +6,7 @@
 
 - Founder: Rakibul Hasan (alias: Rhasan@dev), Senior Full-Stack Developer, AI/RAG Systems Architect & Studio Lead
 - Location: Chirirbandar, Dinajpur, Rangpur, Bangladesh (postal code 5240); remote-first, worldwide clients
+- Coordinates: 25.6625, 88.7833 — Google Maps: https://www.google.com/maps/search/?api=1&query=Chirirbandar%2C%20Dinajpur%2C%20Bangladesh
 - Education: BSc in Computer Science & Engineering, United International University (UIU), Dhaka
 - Contact: rbkhan00009@gmail.com · +880-1774-471120 (WhatsApp available)
 - Code ownership: clients receive 100% of source code and infrastructure in their own Git repositories

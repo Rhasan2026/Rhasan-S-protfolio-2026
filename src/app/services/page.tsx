@@ -6,11 +6,12 @@ import ScopeCalculator from "@/components/pricing/ScopeCalculator";
 import SystemBlueprintSvg from "@/components/architecture/SystemBlueprintSvg";
 import ServiceStackFlow from "@/components/flow/ServiceStackFlow";
 import { RustSystemsIcon, ReaEngineIcon, FullStackIcon, RagPipelineIcon } from "@/components/brand/ServiceIcons";
+import { Palette, Code, GitBranch, Check } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Services & Quote Calculator — Software from $650 to $20,000",
   description:
-    "Full-stack Next.js web apps, Rust & REA high-speed backends, AI/RAG SaaS, Three.js 3D experiences, DevOps and programmatic SEO. Transparent fixed prices from $650 to $20,000 with a 60-day free maintenance warranty.",
+    "Website design, full-stack Next.js development, Rust & REA backends, AI/RAG SaaS, Three.js 3D, DevOps & CI/CD pipelines and programmatic SEO. Fixed prices from $650 to $20,000 with a 60-day free maintenance warranty.",
   alternates: { canonical: "/services" },
   openGraph: {
     title: "RhasanStudio Services — Software Engineering $650–$20,000",
@@ -117,6 +118,76 @@ export default function ServicesPage() {
               </div>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* Design · Development · DevOps */}
+      <section id="design-dev-devops" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12 sm:px-6">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / Design · Development · DevOps
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            Design it. Build it. <span className="text-gradient-brand">Ship it — continuously.</span>
+          </h2>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
+            One studio for the whole lifecycle: interfaces designed around your
+            customers, engineered type-safe end to end, and deployed through
+            automated pipelines with monitoring — no handoffs between vendors.
+          </p>
+        </Reveal>
+        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+          <Reveal>
+            <div className="bento-card h-full rounded-2xl p-6">
+              <Palette size={30} className="text-accent" strokeWidth={1.75} />
+              <h3 className="mt-4 font-display text-lg font-bold text-primary">Website design</h3>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-secondary">
+                Conversion-first interfaces with a real design system — this
+                very site is the reference build.
+              </p>
+              <ul className="mt-4 space-y-2 text-[13px] text-secondary">
+                {["UI/UX research, wireframes & prototypes", "Design systems kept in sync with code", "Accessibility-first: contrast, keyboard, focus states", "Motion with purpose — no decorative noise"].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <Check size={15} strokeWidth={2.5} className="mt-0.5 shrink-0 text-accent-emerald" /> {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+          <Reveal delay={0.12}>
+            <div className="bento-card h-full rounded-2xl p-6">
+              <Code size={30} className="text-accent" strokeWidth={1.75} />
+              <h3 className="mt-4 font-display text-lg font-bold text-primary">Development</h3>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-secondary">
+                Production-grade builds, typed from database schema to the last
+                React component — owned by you, documented, deployed.
+              </p>
+              <ul className="mt-4 space-y-2 text-[13px] text-secondary">
+                {["Next.js / React / TypeScript web apps & SaaS", "Rust APIs, WASM processors & AI/RAG pipelines", "E-commerce & image post-production workflows", "Performance budgets measured, not guessed"].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <Check size={15} strokeWidth={2.5} className="mt-0.5 shrink-0 text-accent-emerald" /> {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+          <Reveal delay={0.24}>
+            <div className="bento-card h-full rounded-2xl p-6">
+              <GitBranch size={30} className="text-accent" strokeWidth={1.75} />
+              <h3 className="mt-4 font-display text-lg font-bold text-primary">DevOps & CI/CD</h3>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-secondary">
+                Every push tested and deployed automatically — the same
+                pipeline this site runs on today.
+              </p>
+              <ul className="mt-4 space-y-2 text-[13px] text-secondary">
+                {["GitHub Actions: lint, types, tests & build gates", "Cloudflare Workers deploys with Hyperdrive to Supabase", "Docker & VPS deployment, SSL and domain setup", "Uptime monitoring & security patching (60-day warranty)"].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <Check size={15} strokeWidth={2.5} className="mt-0.5 shrink-0 text-accent-emerald" /> {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </div>
       </section>
 

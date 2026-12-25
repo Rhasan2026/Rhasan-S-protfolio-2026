@@ -148,10 +148,15 @@ export default function AboutPage() {
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2.5">
-              <span className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3.5 py-2 text-[12.5px] text-secondary">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Chirirbandar%2C%20Dinajpur%2C%20Bangladesh"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3.5 py-2 text-[12.5px] text-secondary transition-colors hover:border-accent hover:text-accent"
+              >
                 <MapPin size={14} strokeWidth={1.75} className="text-accent" />
                 Dhaka &amp; Chirirbandar, Dinajpur 5240, BD
-              </span>
+              </a>
               <span className="flex items-center gap-2 rounded-full border border-accent-emerald/30 bg-accent-emerald/10 px-3.5 py-2 font-mono text-[11px] text-accent-emerald">
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-emerald" />
                 OPEN FOR AGENCY PROJECTS &amp; ENTERPRISE CONSULTING
