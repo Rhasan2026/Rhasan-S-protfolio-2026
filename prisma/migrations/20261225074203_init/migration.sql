@@ -1,6 +1,6 @@
 -- CreateTable
 CREATE TABLE "ProjectQuote" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "clientName" TEXT NOT NULL,
     "email" TEXT NOT NULL,
     "whatsapp" TEXT,
@@ -10,25 +10,31 @@ CREATE TABLE "ProjectQuote" (
     "timelineWeeks" INTEGER NOT NULL,
     "projectBrief" TEXT NOT NULL,
     "status" TEXT NOT NULL DEFAULT 'NEW',
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "ProjectQuote_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
 CREATE TABLE "FreeTrialImage" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "clientName" TEXT NOT NULL,
     "email" TEXT NOT NULL,
     "serviceCategory" TEXT NOT NULL,
     "sampleLink" TEXT,
     "instructions" TEXT NOT NULL,
     "status" TEXT NOT NULL DEFAULT 'PENDING',
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "FreeTrialImage_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
 CREATE TABLE "EbookDownload" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "email" TEXT NOT NULL,
     "ebookSlug" TEXT NOT NULL,
-    "downloadedAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    "downloadedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "EbookDownload_pkey" PRIMARY KEY ("id")
 );

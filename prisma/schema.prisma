@@ -1,15 +1,18 @@
 // ── RhasanStudio data models (Prisma) ─────────────────────────────────────
-// Local QA: SQLite. Production: flip provider to "postgresql" and point
-// DATABASE_URL/DIRECT_URL at Supabase (or any Postgres). Models map 1:1 to
-// the previous file-backed store, so the swap is datasource-only.
+// Production: Supabase PostgreSQL. DATABASE_URL uses the transaction-mode
+// pooler (port 6543, pgbouncer=true) for app queries; DIRECT_URL uses the
+// session-mode pooler (port 5432) for migrations, which the transaction
+// pooler cannot run. For throwaway local SQLite QA, flip the provider back
+// to "sqlite", point DATABASE_URL at file:./dev.db, and drop directUrl.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model ProjectQuote {
@@ -18,7 +21,7 @@ model ProjectQuote {
   email           String
   whatsapp        String?
   serviceTier     String
-  // JSON-encoded string[] (SQLite has no array type) — see src/lib/store.ts.
+  // JSON-encoded string[] kept as a portable String column — see src/lib/store.ts.
   selectedModules String
   estimatedBudget Int
   timelineWeeks   Int

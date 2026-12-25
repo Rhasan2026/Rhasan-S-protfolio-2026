@@ -9,7 +9,7 @@ Fixed prices **$650–$20,000**, **$0.25/image** post-production, and a **60-day
 - **Framework:** Next.js 16 (App Router, Turbopack, Cache Components) + React 19 + TypeScript (strict)
 - **Styling/motion:** Tailwind CSS 4, Framer Motion, Lucide icons
 - **3D & diagrams:** Three.js / React Three Fiber (lazy-loaded sky + neural core), XYFlow pipelines
-- **Data:** Prisma ORM — SQLite locally (`DATABASE_URL=file:./dev.db`), PostgreSQL in production (datasource flip in `prisma/schema.prisma`)
+- **Data:** Prisma ORM on Supabase PostgreSQL — runtime via transaction pooler (`DATABASE_URL`, port 6543, `pgbouncer=true`), migrations via session pooler (`DIRECT_URL`, port 5432)
 - **Forms:** Server Actions with Zod validation + per-IP rate limiting (`src/lib/actions.ts`, `src/lib/store.ts`)
 - **AI image tool:** `POST /api/generate-image` via the Z-AI SDK, rate-limited (6 / 5 min / IP)
 - **SEO:** metadata/canonicals, JSON-LD (Person/Service/FAQ), `robots.ts`, `sitemap.ts`, 8 programmatic `/solutions/*` pages
@@ -22,13 +22,13 @@ Fixed prices **$650–$20,000**, **$0.25/image** post-production, and a **60-day
 ## Quick start
 
 ```bash
-cp .env.example .env     # DATABASE_URL="file:./dev.db"
+cp .env.example .env     # fill in your Supabase pooler URLs + password
 npm install              # postinstall runs `prisma generate`
-npx prisma migrate dev   # creates prisma/dev.db locally
+npx prisma migrate dev   # applies migrations via DIRECT_URL
 npm run dev              # http://localhost:3000
 ```
 
-Production: set `DATABASE_URL` to Postgres, change the Prisma datasource provider to `"postgresql"`, migrate, and deploy.
+Never commit `.env`. For throwaway SQLite-only QA, flip the datasource provider in `prisma/schema.prisma` back to `"sqlite"` with `DATABASE_URL="file:./dev.db"` (and drop `directUrl`).
 
 ## Scripts
 

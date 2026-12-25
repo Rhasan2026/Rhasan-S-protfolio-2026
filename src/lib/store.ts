@@ -1,9 +1,8 @@
 // ── RhasanStudio data access (Prisma) ───────────────────────────────────────
-// Local QA: SQLite (DATABASE_URL=file:./dev.db). Production: flip the
-// datasource provider in prisma/schema.prisma to "postgresql" and point
-// DATABASE_URL at Postgres — this module does not change.
-// Replaces the previous JSON-file store, which lost leads on ephemeral /
-// serverless filesystems. Models mirror prisma/schema.prisma 1:1.
+// Supabase PostgreSQL: runtime queries go through DATABASE_URL (transaction
+// pooler, pgbouncer=true); migrations use DIRECT_URL (session pooler) — see
+// prisma/schema.prisma. Replaces the previous JSON-file store, which lost
+// leads on ephemeral / serverless filesystems. Models mirror the schema 1:1.
 
 import { prisma } from "@/lib/prisma";
 
