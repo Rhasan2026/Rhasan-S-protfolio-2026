@@ -13,6 +13,9 @@
     "db:seed": "prisma db seed",
     "postinstall": "prisma generate"
   },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
   "dependencies": {
     "@prisma/client": "6.4.0",
     "@react-three/fiber": "^9.8.2",
@@ -40,6 +43,7 @@
     "jsdom": "^31.3.0",
     "prisma": "6.4.0",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^5.1.2"

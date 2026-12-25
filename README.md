@@ -39,7 +39,7 @@ Never commit `.env`. For throwaway SQLite-only QA, flip the datasource provider 
 | `npx tsc --noEmit` | Type check |
 | `npx vitest run` | Unit/component tests in `src/` |
 | `npm run prisma:migrate` / `prisma:studio` | DB migrations / Prisma Studio |
-| `npm run db:seed` | Seed (from `prisma/seed` config) |
+| `npm run db:seed` | Seed catalog tables (`Solution`, `Ebook`) from `src/lib` data — idempotent upserts by slug; never touches lead/download tables |
 
 CI (`.github/workflows/ci.yml`) runs lint → types → tests → build on every push/PR.
 
