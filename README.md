@@ -296,12 +296,12 @@ rhasan-studio/
 
 ### Cloudflare Workers (live)
 
-Production runs on **Cloudflare Workers** via [vinext](https://github.com/cloudflare/vinext) (the existing Next.js app builds alongside it unchanged): **https://rhasan-studio.rakibul-kimi-batch.workers.dev**
+Production runs on **Cloudflare Workers** via [vinext](https://github.com/cloudflare/vinext) (the existing Next.js app builds alongside it unchanged): **https://rhasanstudio.rakibul-kimi-batch.workers.dev** — also deployed automatically by Cloudflare Workers Builds on every push to `main` (Worker name in `cloudflare.config.ts` must stay `rhasanstudio` to match the Git-connected build project)
 
-- **Config:** `cloudflare.config.ts` (Worker `rhasan-studio`, static-assets cache, Cloudflare Images, Hyperdrive binding) + `vite.config.ts` (vinext + Cloudflare plugins). Build output under `.cloudflare/` is gitignored.
+- **Config:** `cloudflare.config.ts` (Worker `rhasanstudio`, static-assets cache, Cloudflare Images, Hyperdrive binding) + `vite.config.ts` (vinext + Cloudflare plugins). Build output under `.cloudflare/` is gitignored.
 - **Database:** Prisma runs on the pg driver adapter fed by the **Hyperdrive** binding (`HYPERDRIVE`), which pools the Supabase origin (session pooler). The client is generated with `engineType = "library"` + `driverAdapters` preview so it executes in workerd (see `src/lib/prisma.ts`).
 - **Secrets** (values live in `.env`, never in git): declared with `bindings.secret()` in the config and uploaded once:
-  `cf workers secrets update ADMIN_EMAIL --worker rhasan-studio --text <value>` (same for `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, `DATABASE_URL`)
+  `cf workers secrets update ADMIN_EMAIL --worker rhasanstudio --text <value>` (same for `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, `DATABASE_URL`)
 - **Deploy:** `npm run deploy:vinext` (requires `cf auth login` or `CLOUDFLARE_API_TOKEN`)
 - **Local Worker preview:** `npm run build:vinext && npm run start:vinext`, with `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` set to your session-pooler URL (`?sslmode=require`) so the local Hyperdrive binding can reach the database. Copy `.dev.vars.example` to `.dev.vars` for local secret values. (In vinext dev/preview the admin login may report “not configured” — test auth locally with `npm run dev` (Next.js), which reads `.env` directly; deployed secrets are authoritative.)
 
