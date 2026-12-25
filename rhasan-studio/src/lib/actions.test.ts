@@ -13,6 +13,11 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  // Tests fill the capacity fixture; always leave the DB clean so the live
+  // quote form is never left at capacity by a test run.
+  await prisma.projectQuote.deleteMany();
+  await prisma.freeTrialImage.deleteMany();
+  await prisma.ebookDownload.deleteMany();
   await prisma.$disconnect();
 });
 

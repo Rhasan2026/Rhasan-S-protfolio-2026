@@ -29,8 +29,7 @@ graph TD
 - **Styling**: Tailwind CSS 4, "Obsidian Cyber-Minimalist" dark design system
 - **3D/Animation**: Three.js, @react-three/fiber, Framer Motion 15
 - **Database**: Prisma ORM — SQLite (`dev.db`) for local QA, PostgreSQL for production
-- **Payments**: Stripe (Checkout, Payment Intents, idempotent webhooks)
-- **Auth/Security**: Zod validation at the edge, server-side permission checks, Cloudflare WAF
+- **Auth/Security**: Zod validation at the edge, server-side permission checks, IP rate limiting
 - **Testing**: Vitest 5 + React Testing Library, ESLint 10
 
 ## Database
@@ -44,8 +43,7 @@ Data is accessed through Prisma ORM from a single schema in `prisma/schema.prism
 ## Security & Compliance
 
 - **Validation**: every request that touches the database is validated with Zod at the edge, then re-checked against the caller's permissions before any write.
-- **Stripe**: the client never tells the server what to charge. Webhook handlers verify signatures, key processed events by event ID, and refuse duplicates.
-- **Secrets**: environment variables (`.env`) are excluded from git via `.gitignore`.
+- **Secrets**: environment variables (`.env`) are excluded from git via `.gitignore` (the app-level `.env*` pattern covers the app directory)
 - **PII**: persisted only in the database, never in client-side state or logs.
 
 ## Commands
@@ -68,12 +66,14 @@ Data is accessed through Prisma ORM from a single schema in `prisma/schema.prism
 | `/` | Home — hero, six engineering pillars, case studies, live pipeline, founder spotlight |
 | `/about` | Founder profile and credentials |
 | `/services` | Service catalog and pricing tiers |
+| `/auth` | Sign in / create account |
+| `/dashboard` | HRM & CRM dashboard mockup |
 | `/studio` | Image post-production gallery, estimator, guarantees, free trial |
 | `/growth` | SEO/GEO/AEO and analytics services |
 | `/free-tools` | AI tools and ebook downloads |
 | `/blog` | Blog index (3 posts) |
 | `/blog/[slug]` | Individual blog post with JSON-LD BlogPosting schema |
-| `/solutions/[slug]` | Eight programmatic solution pages |
+| `/solutions/[slug]` | Eight programmatic solution pages (`src/lib/solutions.ts`) |
 
 ## Blog
 

@@ -1,2 +1,37 @@
-skills/
-node_modules/
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+/build
+
+# env (keep the example, never the real file)
+.env*
+!.env.example
+
+# local database & runtime data
+*.db
+*.db-journal
+/data/
+
+# logs & build metadata
+*.log
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# tooling state (Claude Code worktrees, Serena, test artifacts)
+.claude/
+.serena/
+.superpowers/
+tool-results/
+coverage/
+
+# uploaded raw spec assets (kept local, see upload/)
+/upload/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -6,6 +6,7 @@ import { ArrowLeft, Clock, Check } from "lucide-react";
 import { BLOG_POSTS, getPost } from "@/lib/blog";
 import { JsonLd } from "@/components/seo/JsonLd";
 import FinalCta from "@/components/ui/FinalCta";
+import TrustStrip from "@/components/ui/TrustStrip";
 import { Reveal, WordReveal } from "@/components/dynamic/DynamicLayouts";
 
 const SITE = "https://rhasanstudio.com";
@@ -144,6 +145,7 @@ async function BlogContent({ params }: { params: Promise<{ slug: string }> }) {
       </section>
 
       <FinalCta />
+      <TrustStrip />
     </div>
   );
 }
