@@ -1,5 +1,5 @@
 import { describe, test, expect } from "vitest";
-import { person } from "./JsonLdSchema";
+import { person, FAQ_ITEMS } from "./JsonLdSchema";
 
 describe("Person JSON-LD Schema", () => {
   const SITE = "https://rhasanstudio.com";
@@ -36,6 +36,7 @@ describe("Person JSON-LD Schema", () => {
     expect(person.address).toEqual({
       "@type": "PostalAddress",
       addressLocality: "Dhaka & Chirirbandar, Dinajpur",
+      addressRegion: "Rangpur",
       postalCode: "5240",
       addressCountry: "BD",
     });
@@ -56,6 +57,19 @@ describe("Person JSON-LD Schema", () => {
     ]);
   });
 
+  test("FAQ items include the location/entity answer (AEO local intent)", () => {
+    expect(FAQ_ITEMS.length).toBeGreaterThanOrEqual(6);
+    const location = FAQ_ITEMS.find((f) => f.q.includes("located"));
+    expect(location).toBeDefined();
+    expect(location?.a).toContain("Chirirbandar");
+    expect(location?.a).toContain("Dinajpur");
+    expect(location?.a).toContain("Rhasan@dev");
+    for (const item of FAQ_ITEMS) {
+      expect(item.q.length).toBeGreaterThan(10);
+      expect(item.a.length).toBeGreaterThan(40);
+    }
+  });
+
   test("has detailed knowsAbout from existing version", () => {
     expect(person.knowsAbout).toEqual([
       "Next.js",
@@ -70,6 +84,8 @@ describe("Person JSON-LD Schema", () => {
       "Docker",
       "Technical SEO",
       "Generative Engine Optimization",
+      "Answer Engine Optimization (AEO)",
+      "Conversion Rate Optimization (CRO)",
     ]);
   });
 });

@@ -30,6 +30,7 @@ const organization = {
   address: {
     "@type": "PostalAddress",
     addressLocality: "Dhaka & Chirirbandar, Dinajpur",
+    addressRegion: "Rangpur",
     postalCode: "5240",
     addressCountry: "BD",
   },
@@ -86,6 +87,7 @@ export const person = {
   address: {
     "@type": "PostalAddress",
     addressLocality: "Dhaka & Chirirbandar, Dinajpur",
+    addressRegion: "Rangpur",
     postalCode: "5240",
     addressCountry: "BD",
   },
@@ -111,54 +113,55 @@ export const person = {
     "Docker",
     "Technical SEO",
     "Generative Engine Optimization",
+    "Answer Engine Optimization (AEO)",
+    "Conversion Rate Optimization (CRO)",
   ],
 };
+
+/**
+ * FAQ items — single source for the FAQPage structured data below AND the
+ * visible FAQ section on the home page (src/components/home/FaqSection.tsx).
+ * Google requires FAQ rich results to mirror visible content, so the two
+ * must never diverge.
+ */
+export const FAQ_ITEMS: { q: string; a: string }[] = [
+  {
+    q: "What does the 60-day free maintenance warranty include?",
+    a: "Every web and software tier includes 2 full months of free post-launch maintenance: bug fixes, uptime monitoring, dependency security patches, and minor content or styling tweaks — at no extra cost.",
+  },
+  {
+    q: "How much does RhasanStudio charge?",
+    a: "Software projects range from $650 (landing pages and 3D experiences) to $20,000 (enterprise Rust + full-stack ecosystems). Image post-production starts at $0.25 per image, and SEO/GEO/AEO growth packages run $299–$950.",
+  },
+  {
+    q: "Who owns the code after the project is delivered?",
+    a: "You do — 100%. All source code, designs, and infrastructure configuration are handed over in your own Git repositories with full documentation on delivery.",
+  },
+  {
+    q: "How fast is the turnaround for image post-production?",
+    a: "Standard clipping path and background removal orders are delivered within 24 hours. Free trials of up to 3 images are completed in about 6 hours so you can judge quality first.",
+  },
+  {
+    q: "Can I test the studio quality before paying?",
+    a: "Yes — the studio offers 3 images edited completely free within 6 hours via the free trial form, covering hand-drawn clipping paths, ghost mannequin, or retouching.",
+  },
+  {
+    q: "Where is RhasanStudio located, and who is Rhasan@dev?",
+    a: "RhasanStudio is led by Rakibul Hasan (Rhasan@dev), a full-stack developer based in Chirirbandar, Dinajpur 5240, Bangladesh. He works directly with clients in Bangladesh and worldwide remotely — no middlemen, no handoffs.",
+  },
+];
 
 const faq = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What does the 60-day free maintenance warranty include?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Every web and software tier includes 2 full months of free post-launch maintenance: bug fixes, uptime monitoring, dependency security patches, and minor content or styling tweaks — at no extra cost.",
-      },
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
     },
-    {
-      "@type": "Question",
-      name: "How much does RhasanStudio charge?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Software projects range from $650 (landing pages and 3D experiences) to $20,000 (enterprise Rust + full-stack ecosystems). Image post-production starts at $0.25 per image, and SEO/GEO/AEO growth packages run $299–$950.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Who owns the code after the project is delivered?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "You do — 100%. All source code, designs, and infrastructure configuration are handed over in your own Git repositories with full documentation on delivery.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How fast is the turnaround for image post-production?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Standard clipping path and background removal orders are delivered within 24 hours. Free trials of up to 3 images are completed in about 6 hours so you can judge quality first.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can I test the studio quality before paying?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes — the studio offers 3 images edited completely free within 6 hours via the free trial form, covering hand-drawn clipping paths, ghost mannequin, or retouching.",
-      },
-    },
-  ],
+  })),
 };
 
 export function JsonLdSchema() {

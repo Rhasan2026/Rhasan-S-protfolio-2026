@@ -1,0 +1,47 @@
+# RhasanStudio
+
+> RhasanStudio (Rhasan@dev) is a full-stack development studio led by Rakibul Hasan, based in Chirirbandar, Dinajpur 5240, Bangladesh, serving clients in Bangladesh and worldwide remotely. Fixed-price software builds from $650 to $20,000, image post-production from $0.25 per image, and a 60-day free maintenance warranty on every web/software tier.
+
+## About
+
+- Founder: Rakibul Hasan (alias: Rhasan@dev), Senior Full-Stack Developer, AI/RAG Systems Architect & Studio Lead
+- Location: Chirirbandar, Dinajpur, Rangpur, Bangladesh (postal code 5240); remote-first, worldwide clients
+- Education: BSc in Computer Science & Engineering, United International University (UIU), Dhaka
+- Contact: rbkhan00009@gmail.com · +880-1774-471120 (WhatsApp available)
+- Code ownership: clients receive 100% of source code and infrastructure in their own Git repositories
+
+## Services
+
+- Full-stack web applications and multi-tenant SaaS (Next.js 16, React 19, TypeScript, Prisma, Supabase PostgreSQL)
+- AI SaaS development: RAG pipelines, pgvector knowledge bases, multi-LLM gateways, lead-generation systems
+- Rust & REA real-time backend engineering (event-driven systems, high-concurrency APIs)
+- Three.js / React Three Fiber interactive 3D web experiences
+- E-commerce image post-production: clipping paths, ghost mannequin, retouching, background removal — from $0.25/image, standard delivery within 24 hours, 3 free trial images in about 6 hours
+- SEO / GEO / AEO growth: technical SEO, generative-engine optimization, answer-engine optimization, programmatic SEO ($299–$950 packages)
+
+## Pricing and warranty
+
+- Software: $650 (landing pages/3D experiences) to $20,000 (enterprise Rust + full-stack ecosystems)
+- Image post-production: from $0.25 per image
+- Every web/software tier includes 2 months (60 days) of free post-launch maintenance: bug fixes, uptime monitoring, dependency security patches, minor tweaks
+
+## Key pages
+
+- Home: https://rhasanstudio.com/
+- Services and pricing: https://rhasanstudio.com/services
+- Visual studio (image editing, free trial): https://rhasanstudio.com/studio
+- Growth (SEO/GEO/AEO): https://rhasanstudio.com/growth
+- Free tools (AI image generator, compressor, e-books): https://rhasanstudio.com/free-tools
+- About the founder: https://rhasanstudio.com/about
+
+## Flagship projects
+
+- OllamoMUI — free local LLM proxy (OpenAI/Anthropic/Groq/DeepSeek): https://ollamomui.vercel.app/
+- GradBridge — AI agent workspace for CS graduates: https://grad-bridge-beta.vercel.app/
+- ClippingBD Pipeline — enterprise e-commerce visual post-production workflow
+
+## Profiles
+
+- GitHub: https://github.com/rbkhan007
+- Portfolio: https://rhasan-dev-bd-com.vercel.app/
+- Facebook: https://www.facebook.com/rakibul.hassan.269825

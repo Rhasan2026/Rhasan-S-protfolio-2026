@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     template: "%s | RhasanStudio",
   },
   description:
-    "Production-grade web apps, Rust & REA real-time systems, AI/RAG SaaS, Three.js 3D experiences, SEO/GEO/AEO and $0.25/image post-production. Fixed prices $650–$20,000 with a 60-day free maintenance warranty.",
+    "Full-stack developer studio in Chirirbandar, Dinajpur, Bangladesh (Rhasan@dev). Next.js web apps, AI/RAG SaaS, Rust, Three.js, SEO/GEO/AEO and $0.25/image editing from $650 — 60-day warranty.",
   keywords: [
     "full-stack development agency",
     "Next.js agency",
@@ -49,6 +49,14 @@ export const metadata: Metadata = {
     "image post-production",
     "SEO GEO AEO",
     "Bangladesh software agency",
+    "Rhasan@dev",
+    "Rakibul Hasan",
+    "Full Stack Developer Bangladesh",
+    "Full Stack Developer Dinajpur",
+    "Web Developer Chirirbandar",
+    "Freelance Full Stack Developer Bangladesh",
+    "Next.js Developer Bangladesh",
+    "Hire Full Stack Developer in Bangladesh",
   ],
   authors: [{ name: "Rakibul Hasan" }],
   creator: "Rakibul Hasan (Rhasan@dev)",

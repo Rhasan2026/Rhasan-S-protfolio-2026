@@ -4,13 +4,14 @@ import BentoCapabilities from "@/components/home/BentoCapabilities";
 import CaseStudies from "@/components/home/CaseStudies";
 import ArchitectureSection from "@/components/home/ArchitectureSection";
 import FounderSpotlight from "@/components/home/FounderSpotlight";
+import FaqSection from "@/components/home/FaqSection";
 import DeliveryPipelineFlow from "@/components/flow/DeliveryPipelineFlow";
 import { ScrollFadeScale, SectionShell } from "@/components/dynamic/DynamicLayouts";
 
 export const metadata: Metadata = {
   title: "RhasanStudio — Full-Stack Web, Rust & AI SaaS Engineering + Visual Studio",
   description:
-    "Production-grade web apps, Rust & REA real-time systems, AI/RAG SaaS, Three.js 3D experiences, SEO/GEO/AEO and $0.25/image post-production. Fixed prices $650–$20,000 with a 60-day free maintenance warranty.",
+    "Full-stack developer studio in Chirirbandar, Dinajpur, Bangladesh (Rhasan@dev). Next.js web apps, AI/RAG SaaS, Rust, Three.js, SEO/GEO/AEO and $0.25/image editing from $650 — 60-day warranty.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "RhasanStudio — From Pixel-Perfect Visuals to Production AI, Rust & REA Systems",
@@ -53,6 +54,7 @@ export default function HomePage() {
 
       <ArchitectureSection />
       <FounderSpotlight />
+      <FaqSection />
     </>
   );
 }
