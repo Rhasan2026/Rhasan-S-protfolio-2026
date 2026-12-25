@@ -73,6 +73,19 @@ export async function POST(req: Request) {
       aspect,
     });
   } catch (err) {
+    // No provider configured: 503 signals "not deployed with a provider yet"
+    // rather than retrying forever with "gateway busy". The client surfaces
+    // the message verbatim, so the visitor gets a real explanation.
+    if (!GATEWAY_CONFIGURED) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Image generation isn't connected yet on this deployment — the free trial is temporarily unavailable. Email hello@rhasanstudio.com and we'll get your images edited manually within 6 hours.",
+        },
+        { status: 503 }
+      );
+    }
     // Log details server-side only — never leak provider internals to clients.
     console.error("[generate-image] generation failed:", err);
     return NextResponse.json(
@@ -97,8 +110,15 @@ export async function POST(req: Request) {
 const IMAGE_ENDPOINT = process.env.IMAGE_API_URL ?? "";
 const IMAGE_API_KEY = process.env.IMAGE_API_KEY ?? "";
 
+/**
+ * Unconfigured gateway: fail fast with an honest 503 (not a 502 "busy")
+ * so visitors aren't told to retry a service that will never answer, and so
+ * a single redeploy with the env wired up immediately restores the free trial.
+ */
+const GATEWAY_CONFIGURED = Boolean(IMAGE_ENDPOINT && IMAGE_API_KEY);
+
 async function generateImage(prompt: string, size: string): Promise<string | null> {
-  if (!IMAGE_ENDPOINT || !IMAGE_API_KEY) {
+  if (!GATEWAY_CONFIGURED) {
     // No provider configured: fail fast and loudly in logs rather than
     // silently returning an image (which would have to be fabricated).
     console.warn("[generate-image] IMAGE_API_URL/IMAGE_API_KEY not configured");

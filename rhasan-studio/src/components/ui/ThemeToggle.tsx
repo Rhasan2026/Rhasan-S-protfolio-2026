@@ -30,6 +30,17 @@ export default function ThemeToggle() {
   // class is present even before the first sky-settings publish lands.
   useEffect(() => {
     document.documentElement.classList.toggle("sky-light", theme === "light");
+
+    // Keep the mobile browser chrome in sync with the manual theme toggle.
+    const meta =
+      document.querySelector('meta[name="theme-color"]') ??
+      document.createElement("meta");
+    meta.setAttribute("name", "theme-color");
+    meta.setAttribute(
+      "content",
+      theme === "light" ? "#f8fafc" : "#09090B",
+    );
+    if (!meta.isConnected) document.head.appendChild(meta);
   }, [theme]);
 
   const isDark = theme === "dark";

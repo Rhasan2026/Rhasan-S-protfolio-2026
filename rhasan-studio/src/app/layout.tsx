@@ -88,10 +88,11 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${jakarta.variable} ${inter.variable} ${jetbrains.variable} h-full antialiased`}
     >
+      <meta name="theme-color" content="#09090B" />
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('rhasan-sky-settings');if(t){var s=JSON.parse(t);if(s&&s.theme==='light'){document.documentElement.classList.add('sky-light');}}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('rhasan-sky-settings');if(t){var s=JSON.parse(t);if(s&&s.theme==='light'){document.documentElement.classList.add('sky-light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#f8fafc');}}}catch(e){}})();`,
           }}
         />
       </head>
