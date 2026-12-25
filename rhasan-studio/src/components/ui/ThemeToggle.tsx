@@ -44,7 +44,7 @@ export default function ThemeToggle() {
         isDark ? "Switch to Calm Sky theme" : "Switch to Midnight theme"
       }
       title={isDark ? "Calm Sky" : "Midnight"}
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-subtle text-primary transition-colors hover:bg-white/[0.06] active:scale-95"
+      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-subtle text-primary transition-colors hover:bg-foreground/[0.06] active:scale-95"
     >
       {isDark ? <Sun size={18} /> : <Moon size={18} />}
     </button>

@@ -275,7 +275,7 @@ export default function StudioEstimator() {
               </div>
               <button
                 onClick={() => setShowExportUI(false)}
-                className="rounded-lg p-2 text-muted hover:bg-white/5 hover:text-primary"
+                className="rounded-lg p-2 text-muted hover:bg-foreground/5 hover:text-primary"
               >
                 ✕
               </button>

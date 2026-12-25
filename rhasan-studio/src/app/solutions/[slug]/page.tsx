@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { SOLUTIONS, getSolution } from "@/lib/solutions";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Reveal, WordReveal } from "@/components/motion/Reveal";
+import { Reveal, WordReveal } from "@/components/dynamic/DynamicLayouts";
 
 const SITE = "https://rhasanstudio.com";
 

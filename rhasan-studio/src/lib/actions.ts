@@ -69,6 +69,7 @@ export async function submitProjectQuote(
     });
     return { ok: true };
   } catch (err) {
+    console.error("[submitProjectQuote] ERROR:", err);
     if (err instanceof Error && err.name === "StoreFullError") {
       return { ok: false, error: "We are at capacity for new quote requests right now — please email us directly at rbkhan00009@gmail.com." };
     }

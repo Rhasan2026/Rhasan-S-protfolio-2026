@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/dynamic/DynamicLayouts";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import { StudioIcon } from "@/components/brand/ServiceIcons";
 import { Check, Clock, ShieldCheck } from "lucide-react";
 import ServiceGallery from "@/components/studio/ServiceGallery";
 import StudioEstimator from "@/components/studio/StudioEstimator";
 import FreeTrialForm from "@/components/studio/FreeTrialForm";
-import RetouchPipelineFlow from "@/components/flow/RetouchPipelineFlow";
+import RetouchPipelineBento from "@/components/flow/RetouchPipelineBento";
 
 export const metadata: Metadata = {
   title: "Pro Image Post-Production Studio — $0.25/image + Free Trial",
@@ -139,7 +139,7 @@ export default function StudioPage() {
           </p>
         </Reveal>
         <Reveal delay={0.25} className="mt-10">
-          <RetouchPipelineFlow />
+          <RetouchPipelineBento />
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mt-3 text-center font-mono text-[11px] text-muted">

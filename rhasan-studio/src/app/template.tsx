@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { APPLE_EASE } from "@/components/motion/Reveal";
+import { APPLE_EASE } from "@/components/dynamic/DynamicLayouts";
 
 /**
  * Route transition template — every navigation gets an Apple-style

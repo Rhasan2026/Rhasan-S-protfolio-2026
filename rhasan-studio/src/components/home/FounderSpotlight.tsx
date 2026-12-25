@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { BadgeCheck, ArrowRight } from "lucide-react";
-import { fadeUp, staggerContainer, viewportOnce } from "@/components/motion";
+import { fadeUp, staggerContainer, viewportOnce } from "@/components/dynamic/DynamicLayouts";
 
 const CREDENTIALS = [
   "20+ production apps delivered",

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Moon, Sun, RotateCcw } from "lucide-react";
+import { Moon, Sun, RotateCcw } from "lucide-react";
 import type { SkySettings, SkyTheme } from "@/lib/sky-settings";
 
 /**
@@ -75,12 +75,12 @@ export function SkyConsole({
                 onClick={onReset}
                 aria-label="Reset sky to defaults"
                 title="Reset sky"
-                className="rounded-lg p-1.5 text-muted transition-colors hover:bg-white/[0.06] hover:text-primary"
+                className="rounded-lg p-1.5 text-muted transition-colors hover:bg-foreground/[0.06] hover:text-primary"
               >
                 <RotateCcw size={13} strokeWidth={2} />
               </button>
             </div>
-            <div className="mt-2 grid grid-cols-2 gap-1 rounded-xl bg-white/[0.04] p-1">
+            <div className="mt-2 grid grid-cols-2 gap-1 rounded-xl bg-foreground/[0.04] p-1">
               {(
                 [
                   { id: "dark", label: "Midnight", icon: Moon },
@@ -101,7 +101,7 @@ export function SkyConsole({
                     {active && (
                       <motion.span
                         layoutId="skyThemePill"
-                        className="absolute inset-0 rounded-lg bg-white/[0.09] ring-1 ring-white/15"
+                        className="absolute inset-0 rounded-lg bg-foreground/[0.09] ring-1 ring-foreground/15"
                         transition={{ type: "spring", stiffness: 350, damping: 30 }}
                       />
                     )}
@@ -154,13 +154,13 @@ export function SkyConsole({
               className={`mt-4 flex w-full items-center justify-between rounded-xl border px-3 py-2 font-mono text-[11px] transition-colors ${
                 settings.interactive
                   ? "border-accent/35 bg-accent/10 text-accent"
-                  : "border-border-subtle bg-white/[0.03] text-muted hover:text-secondary"
+                  : "border-border-subtle bg-foreground/[0.03] text-muted hover:text-secondary"
               }`}
             >
               PARALLAX &amp; WARP
               <span
                 className={`relative inline-flex h-4 w-7 items-center rounded-full transition-colors ${
-                  settings.interactive ? "bg-accent/70" : "bg-white/10"
+                  settings.interactive ? "bg-accent/70" : "bg-foreground/10"
                 }`}
               >
                 <span
@@ -189,11 +189,36 @@ export function SkyConsole({
           open ? "border-accent/50 bg-accent/10" : ""
         }`}
       >
-        <Sparkles
-          size={17}
-          strokeWidth={1.9}
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 120 120"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
           className={isDark ? "text-accent" : "text-accent-rust"}
-        />
+        >
+          <defs>
+            <linearGradient id="skyRhGrad" x1="20" y1="18" x2="100" y2="102" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#22D3EE" />
+              <stop offset="50%" stopColor="#6366F1" />
+              <stop offset="100%" stopColor="#8B5CF6" />
+            </linearGradient>
+            <linearGradient id="skyRhGlass" x1="20" y1="18" x2="100" y2="102" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.22" />
+              <stop offset="55%" stopColor="#6366F1" stopOpacity="0.10" />
+              <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.16" />
+            </linearGradient>
+          </defs>
+          <path d="M28 40L60 21.5L81 33.5L74 37.5L60 29.5L35 44L28 40Z" fill="url(#skyRhGlass)" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M28 40L48 51.5C53.5 54.7 56 59 56 64.5C56 69.5 53 72.8 48.5 72.2L58.5 96L50 91.2L40.5 68.5L35 65.4V83L28 79V40Z" fill="url(#skyRhGlass)" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M35 50.5L46 56.8C48.2 58.1 49.2 60.1 49.2 62.5C49.2 64.8 48 65.9 46 64.8L35 58.5V50.5Z" fill="#09090B" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M62.5 55L69.5 51V66.5L85 57.5V42L92 38V77L85 81V65.5L69.5 74.5V90L62.5 94V55Z" fill="url(#skyRhGlass)" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+          <circle cx="50" cy="31" r="2.8" fill="currentColor" />
+          <circle cx="31.5" cy="62" r="2.2" fill="currentColor" />
+          <circle cx="66" cy="72" r="2.4" fill="currentColor" />
+          <circle cx="88.5" cy="59" r="2.4" fill="currentColor" />
+        </svg>
         {/* Gentle attention pulse — first 3 seconds only */}
         {!open && (
           <span

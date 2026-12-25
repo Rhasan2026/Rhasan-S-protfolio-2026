@@ -66,6 +66,14 @@ export async function rateLimitByIp(
   limit: number,
   windowMs: number
 ): Promise<boolean> {
-  const hdrs = await headers();
-  return rateLimit(`${bucket}:${getClientIp(hdrs)}`, limit, windowMs);
+  let ip = "unknown";
+  try {
+    const hdrs = await headers();
+    ip = getClientIp(hdrs);
+  } catch {
+    // Called outside a request scope (e.g. tests / background jobs) —
+    // rate limiting is not applicable, but keep the call site working.
+    ip = "unknown";
+  }
+  return rateLimit(`${bucket}:${ip}`, limit, windowMs);
 }

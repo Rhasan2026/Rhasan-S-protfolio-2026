@@ -4,7 +4,7 @@ import BentoCapabilities from "@/components/home/BentoCapabilities";
 import CaseStudies from "@/components/home/CaseStudies";
 import ArchitectureSection from "@/components/home/ArchitectureSection";
 import FounderSpotlight from "@/components/home/FounderSpotlight";
-import DeliveryPipelineFlow from "@/components/flow/DeliveryPipelineFlow";
+import DeliveryPipeline from "@/components/flow/DeliveryPipeline";
 import { ScrollFadeScale, SectionShell } from "@/components/dynamic/DynamicLayouts";
 
 export const metadata: Metadata = {
@@ -45,9 +45,9 @@ export default function HomePage() {
           </>
         }
       >
-        <DeliveryPipelineFlow />
+        <DeliveryPipeline />
         <p className="mt-3 text-center font-mono text-[11px] text-muted">
-          INTERACTIVE GRAPH · DRAG NODES · DRAG FROM A DOT TO CONNECT
+          BENTO PIPELINE · THREE PARALLEL TRACKS · ONE HARDENED LAUNCH
         </p>
       </SectionShell>
 

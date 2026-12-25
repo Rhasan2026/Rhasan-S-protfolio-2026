@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/dynamic/DynamicLayouts";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import AiImageGenerator from "@/components/tools/AiImageGenerator";
 import EbookVault from "@/components/tools/EbookVault";
 import ImageCompressor from "@/components/tools/ImageCompressor";
-import ToolsNetworkFlow from "@/components/flow/ToolsNetworkFlow";
+import ToolsNetworkBento from "@/components/flow/ToolsNetworkBento";
 import { Sparkles, BookOpen, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -64,7 +64,7 @@ export default function FreeToolsPage() {
           </p>
         </Reveal>
         <Reveal delay={0.25} className="mt-10">
-          <ToolsNetworkFlow />
+          <ToolsNetworkBento />
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mt-3 text-center font-mono text-[11px] text-muted">

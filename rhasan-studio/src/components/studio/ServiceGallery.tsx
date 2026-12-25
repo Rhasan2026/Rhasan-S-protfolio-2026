@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import BeforeAfterSlider from "./BeforeAfterSlider";
-import { Layers, Sparkles, Shirt, Gem } from "lucide-react";
+import { Layers, Shirt, Gem, Palette } from "lucide-react";
 
 const CATEGORIES = [
   {
@@ -10,9 +10,9 @@ const CATEGORIES = [
     label: "E-commerce",
     icon: Layers,
     desc: "Clean hand-drawn clipping path with pristine white background.",
-    beforeImg: "/images/studio-before.jpg",
-    afterImg: "/images/studio-after.jpg",
-    beforeLabel: "RAW PHOTO",
+    beforeImg: "/images/trench-before.jpg",
+    afterImg: "/images/trench-after.jpg",
+    beforeLabel: "MANNEQUIN SHOT",
     afterLabel: "CLIPPED & CLEAN",
   },
   {
@@ -20,30 +20,30 @@ const CATEGORIES = [
     label: "Apparel / Ghost",
     icon: Shirt,
     desc: "Seamless neck joint and hollow mannequin removal for fashion catalogs.",
-    beforeImg: "/images/studio-before.jpg", // dynamic fallback
-    afterImg: "/images/studio-after.jpg",
-    beforeLabel: "MANNEQUIN",
-    afterLabel: "GHOST NECK JOINT",
+    beforeImg: "/images/boots-before.jpg",
+    afterImg: "/images/boots-after.jpg",
+    beforeLabel: "WORKBENCH RAW",
+    afterLabel: "STUDIO CLEAN",
   },
   {
     id: "jewelry",
     label: "Jewelry Masking",
     icon: Gem,
     desc: "Precision alpha masking for complex reflections, diamonds, and fine chains.",
-    beforeImg: "/images/studio-before.jpg",
-    afterImg: "/images/studio-after.jpg",
-    beforeLabel: "UNTOUCHED RAW",
-    afterLabel: "HIGH-END RETOUCHED",
+    beforeImg: "/images/earring-before.jpg",
+    afterImg: "/images/earring-after.jpg",
+    beforeLabel: "PLAIN BACKDROP",
+    afterLabel: "STYLED SCENE",
   },
   {
     id: "tech",
     label: "Tech & Products",
-    icon: Sparkles,
+    icon: Palette,
     desc: "Multi-layer color balance, dust cleanup, and custom drop shadow creation.",
-    beforeImg: "/images/studio-before.jpg",
-    afterImg: "/images/studio-after.jpg",
+    beforeImg: "/images/espresso-before.jpg",
+    afterImg: "/images/espresso-after.jpg",
     beforeLabel: "STUDIO SHOT",
-    afterLabel: "MARKETPLACE READY",
+    afterLabel: "COLOR CORRECTED",
   },
 ];
 
@@ -68,7 +68,7 @@ export default function ServiceGallery() {
               className={`flex items-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs font-semibold transition-all duration-200 ${
                 isActive
                   ? "bg-accent text-obsidian shadow-[0_0_20px_-3px_rgba(6,182,212,0.5)]"
-                  : "text-secondary hover:bg-white/5 hover:text-primary"
+                  : "text-secondary hover:bg-foreground/5 hover:text-primary"
               }`}
             >
               <Icon size={15} strokeWidth={2} />

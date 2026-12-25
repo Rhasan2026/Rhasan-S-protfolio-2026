@@ -3,7 +3,7 @@
 import { useRef, useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import { MoveHorizontal } from "lucide-react";
-import { springDivider } from "@/components/motion";
+import { springDivider } from "@/components/dynamic/DynamicLayouts";
 
 interface BeforeAfterSliderProps {
   beforeImg: string;

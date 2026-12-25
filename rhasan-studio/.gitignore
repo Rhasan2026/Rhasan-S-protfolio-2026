@@ -46,3 +46,10 @@ next-env.d.ts
 
 # Lead-capture PII — never commit (Security pipeline finding)
 data/*.json
+
+# Local SQLite database — QA only; production uses Supabase/PostgreSQL
+# (prisma/migrations/ and its migration_lock.toml ARE committed — they are source, not data)
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-wal
+prisma/*.db-shm

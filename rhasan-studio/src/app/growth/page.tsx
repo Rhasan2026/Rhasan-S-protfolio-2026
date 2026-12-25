@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/dynamic/DynamicLayouts";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import { SeoGrowthIcon } from "@/components/brand/ServiceIcons";
 import { Check, ArrowUpRight, Gauge, Bot, MessageSquareQuote } from "lucide-react";
-import SearchVisibilityFlow from "@/components/flow/SearchVisibilityFlow";
+import SearchVisibilityBento from "@/components/flow/SearchVisibilityBento";
 
 export const metadata: Metadata = {
   title: "SEO, GEO & AEO Search Dominance — from $299",
@@ -155,7 +155,7 @@ export default function GrowthPage() {
           </p>
         </Reveal>
         <Reveal delay={0.25} className="mt-10">
-          <SearchVisibilityFlow />
+          <SearchVisibilityBento />
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mt-3 text-center font-mono text-[11px] text-muted">

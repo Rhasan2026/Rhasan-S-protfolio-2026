@@ -141,7 +141,7 @@ function SystemPreviewTabs() {
               {isActive && (
                 <motion.span
                   layoutId="heroActiveTabPill"
-                  className="absolute inset-0 rounded-xl bg-white/[0.08] ring-1 ring-white/10"
+                  className="absolute inset-0 rounded-xl bg-foreground/[0.08] ring-1 ring-foreground/10"
                   transition={{ type: "spring", stiffness: 350, damping: 30 }}
                 />
               )}

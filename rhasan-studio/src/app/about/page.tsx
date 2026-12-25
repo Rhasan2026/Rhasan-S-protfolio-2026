@@ -9,8 +9,8 @@ import {
   Clock,
 } from "lucide-react";
 import { GithubIcon, FacebookIcon } from "@/components/brand/BrandIcons";
-import { Reveal, WordReveal } from "@/components/motion/Reveal";
-import SkillsGraphFlow from "@/components/flow/SkillsGraphFlow";
+import { Reveal, WordReveal } from "@/components/dynamic/DynamicLayouts";
+import AboutCapabilityGrid from "@/components/flow/AboutCapabilityGrid";
 
 export const metadata: Metadata = {
   title: "About Rakibul Hasan (Rhasan@dev) — Founder & Lead Architect",
@@ -250,12 +250,7 @@ export default function AboutPage() {
 
         {/* Founder capability graph — n8n-style node map */}
         <Reveal delay={0.15} className="mt-8">
-          <SkillsGraphFlow />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="mt-3 text-center font-mono text-[11px] text-muted">
-            INTERACTIVE CAPABILITY MAP · DRAG NODES · WIRE YOUR OWN PATHS
-          </p>
+          <AboutCapabilityGrid />
         </Reveal>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2">

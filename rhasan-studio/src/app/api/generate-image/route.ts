@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import ZAI from "z-ai-web-dev-sdk";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { headers } from "next/headers";
 
@@ -25,8 +24,8 @@ const STYLE_SUFFIX: Record<string, string> = {
 
 /**
  * Free AI image generation endpoint (multi-model gateway).
- * Uses the configured provider via environment when available and falls back
- * to the built-in sandbox gateway so the tool always works in preview.
+ * Calls a provider-agnostic, OpenAI-compatible image endpoint configured
+ * through IMAGE_API_URL / IMAGE_API_KEY (see generateImage above).
  *
  * Abuse guard: 6 generations per 5 minutes per IP — this endpoint proxies a
  * paid API, so per-IP throttling is mandatory (Security Reviewer finding #1).
@@ -65,33 +64,14 @@ export async function POST(req: Request) {
   const size = SIZE_MAP[aspect];
 
   try {
-    const zai = await ZAI.create();
-    // Hard 60s deadline — never let a slow provider hang the request. The
-    // timer is always cleared so fast generations don't leave dangling
-    // timers holding the request context for a full minute.
-    let deadline: ReturnType<typeof setTimeout> | undefined;
-    const timeoutPromise = new Promise<never>((_, reject) => {
-      deadline = setTimeout(() => reject(new Error("Generation timed out.")), 60_000);
+    const imageBase64 = await generateImage(fullPrompt, size);
+    if (!imageBase64) throw new Error("Empty generation response.");
+    return NextResponse.json({
+      ok: true,
+      image: `data:image/png;base64,${imageBase64}`,
+      prompt: fullPrompt,
+      aspect,
     });
-    try {
-      const response = await Promise.race([
-        zai.images.generations.create({
-          prompt: fullPrompt,
-          size: size as Parameters<typeof zai.images.generations.create>[0]["size"],
-        }),
-        timeoutPromise,
-      ]);
-      const imageBase64 = response.data?.[0]?.base64;
-      if (!imageBase64) throw new Error("Empty generation response.");
-      return NextResponse.json({
-        ok: true,
-        image: `data:image/png;base64,${imageBase64}`,
-        prompt: fullPrompt,
-        aspect,
-      });
-    } finally {
-      clearTimeout(deadline);
-    }
   } catch (err) {
     // Log details server-side only — never leak provider internals to clients.
     console.error("[generate-image] generation failed:", err);
@@ -104,4 +84,46 @@ export async function POST(req: Request) {
       { status: 502 }
     );
   }
+}
+
+/**
+ * Image generation via an OpenAI-compatible endpoint.
+ *
+ * Portable by design: the same call works with any provider exposing
+ * `/v1/images/generations` (OpenAI, Azure OpenAI, or a compatible proxy).
+ * Only the base URL and key come from the environment, so switching to a
+ * production provider later is a config change — no code edits.
+ */
+const IMAGE_ENDPOINT = process.env.IMAGE_API_URL ?? "";
+const IMAGE_API_KEY = process.env.IMAGE_API_KEY ?? "";
+
+async function generateImage(prompt: string, size: string): Promise<string | null> {
+  if (!IMAGE_ENDPOINT || !IMAGE_API_KEY) {
+    // No provider configured: fail fast and loudly in logs rather than
+    // silently returning an image (which would have to be fabricated).
+    console.warn("[generate-image] IMAGE_API_URL/IMAGE_API_KEY not configured");
+    return null;
+  }
+
+  const res = await fetch(IMAGE_ENDPOINT, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${IMAGE_API_KEY}`,
+    },
+    body: JSON.stringify({
+      model: process.env.IMAGE_API_MODEL ?? "gpt-image-1",
+      prompt,
+      size,
+      n: 1,
+    }),
+  });
+
+  if (!res.ok) {
+    console.error("[generate-image] provider returned", res.status, await res.text());
+    return null;
+  }
+
+  const data = (await res.json()) as { data?: { b64_json?: string }[] };
+  return data.data?.[0]?.b64_json ?? null;
 }

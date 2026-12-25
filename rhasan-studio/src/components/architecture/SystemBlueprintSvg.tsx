@@ -14,7 +14,7 @@ export default function SystemBlueprintSvg() {
       aria-label="RhasanStudio end-to-end platform architecture: Edge & Presentation, AI SaaS & RAG pipeline, Rust + REA engine, and the data, vector & DevOps layer"
       className="rounded-2xl"
     >
-      <rect width="820" height="340" rx="16" fill="#111114" stroke="rgba(255,255,255,0.08)" />
+      <rect width="820" height="340" rx="16" fill="var(--color-card)" stroke="var(--border-subtle)" />
       {/* Tier 1: Edge & Next.js */}
       <rect x="24" y="24" width="772" height="58" rx="10" fill="#18181B" stroke="#06B6D4" strokeOpacity="0.45" strokeWidth="1.5" />
       <text x="44" y="50" fill="#06B6D4" fontFamily="JetBrains Mono, monospace" fontSize="12" fontWeight="700">01 // EDGE &amp; PRESENTATION</text>

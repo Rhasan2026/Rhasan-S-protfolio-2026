@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/dynamic/DynamicLayouts";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import PricingTiers from "@/components/pricing/PricingTiers";
 import ScopeCalculator from "@/components/pricing/ScopeCalculator";
 import SystemBlueprintSvg from "@/components/architecture/SystemBlueprintSvg";
-import ServiceStackFlow from "@/components/flow/ServiceStackFlow";
+import ServiceStackBento from "@/components/flow/ServiceStackBento";
 import { RustSystemsIcon, ReaEngineIcon, FullStackIcon, RagPipelineIcon } from "@/components/brand/ServiceIcons";
 
 export const metadata: Metadata = {
@@ -85,7 +85,7 @@ export default function ServicesPage() {
           </p>
         </Reveal>
         <Reveal delay={0.25} className="mt-10">
-          <ServiceStackFlow />
+          <ServiceStackBento />
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mt-3 text-center font-mono text-[11px] text-muted">

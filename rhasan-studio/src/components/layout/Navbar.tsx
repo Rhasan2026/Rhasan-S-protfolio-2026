@@ -103,7 +103,7 @@ export default function Navbar() {
                     {active && (
                       <motion.span
                         layoutId="navActivePill"
-                        className="absolute inset-0 rounded-xl bg-white/[0.07] ring-1 ring-white/10"
+                        className="absolute inset-0 rounded-xl bg-foreground/[0.07] ring-1 ring-foreground/10"
                         transition={{ type: "spring", stiffness: 350, damping: 30 }}
                       />
                     )}
@@ -144,7 +144,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-subtle text-primary transition-colors hover:bg-white/[0.06] active:scale-95 md:hidden"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-subtle text-primary transition-colors hover:bg-foreground/[0.06] active:scale-95 md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
@@ -166,14 +166,14 @@ export default function Navbar() {
               transition={{ duration: 0.2 }}
               onClick={() => setOpen(false)}
               aria-label="Close menu"
-              className="fixed inset-0 z-40 cursor-default bg-obsidian/70 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 z-40 cursor-default bg-black/50 backdrop-blur-sm md:hidden"
             />
             <motion.div
               initial={{ opacity: 0, y: -12, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-3 top-[62px] z-50 rounded-2xl border border-border-subtle bg-[#111114]/[0.97] p-3 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.9)] backdrop-blur-2xl md:hidden"
+              className="absolute inset-x-3 top-[62px] z-50 rounded-2xl border border-border-subtle bg-card/[0.97] p-3 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.5)] backdrop-blur-2xl md:hidden"
             >
             <ul className="flex flex-col gap-1">
               {NAV_LINKS.map((link, i) => {
@@ -194,7 +194,7 @@ export default function Navbar() {
                       className={`flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-medium transition-colors ${
                         active
                           ? "bg-accent/10 text-primary ring-1 ring-accent/25"
-                          : "text-secondary hover:bg-white/[0.06] hover:text-primary"
+                          : "text-secondary hover:bg-foreground/[0.06] hover:text-primary"
                       }`}
                     >
                       {link.label}
