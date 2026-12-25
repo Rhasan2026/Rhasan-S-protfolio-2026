@@ -254,7 +254,7 @@ export default function RhasanAuthPage() {
             </div>
           </div>
 
-          <p className={`font-mono text-[11px] ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+          <p className={`font-mono text-[11px] ${isDark ? "text-slate-400" : "text-slate-600"}`}>
             © 2026 RhasanStudio • Secured with OAuth 2.0
           </p>
         </div>
@@ -285,7 +285,7 @@ export default function RhasanAuthPage() {
                     : "bg-white text-slate-900 shadow"
                   : isDark
                   ? "text-slate-400 hover:text-white"
-                  : "text-slate-500 hover:text-slate-900"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               Sign In
@@ -300,7 +300,7 @@ export default function RhasanAuthPage() {
                     : "bg-white text-slate-900 shadow"
                   : isDark
                   ? "text-slate-400 hover:text-white"
-                  : "text-slate-500 hover:text-slate-900"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               Create Account
@@ -404,7 +404,7 @@ export default function RhasanAuthPage() {
           {/* Divider */}
           <div className="my-6 flex items-center gap-3">
             <div className={`h-px flex-1 ${isDark ? "bg-white/10" : "bg-slate-200"}`} />
-            <span className={`font-mono text-[10px] uppercase tracking-widest ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+            <span className={`font-mono text-[10px] uppercase tracking-widest ${isDark ? "text-slate-400" : "text-slate-600"}`}>
               or continue with email
             </span>
             <div className={`h-px flex-1 ${isDark ? "bg-white/10" : "bg-slate-200"}`} />
@@ -424,8 +424,8 @@ export default function RhasanAuthPage() {
                   placeholder="Rakibul Hasan"
                   className={`w-full rounded-xl border px-4 py-2.5 text-sm outline-none transition ${
                     isDark
-                      ? "border-white/15 bg-[#0F172A]/70 text-white placeholder:text-slate-500 focus:border-sky-400"
-                      : "border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:border-teal-600"
+                      ? "border-white/15 bg-[#0F172A]/70 text-white placeholder:text-slate-400 focus:border-sky-400"
+                      : "border-slate-300 bg-white text-slate-900 placeholder:text-slate-500 focus:border-teal-600"
                   }`}
                 />
               </div>
@@ -442,8 +442,8 @@ export default function RhasanAuthPage() {
                 placeholder="you@agency.com"
                 className={`w-full rounded-xl border px-4 py-2.5 text-sm outline-none transition ${
                   isDark
-                    ? "border-white/15 bg-[#0F172A]/70 text-white placeholder:text-slate-500 focus:border-sky-400"
-                    : "border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:border-teal-600"
+                    ? "border-white/15 bg-[#0F172A]/70 text-white placeholder:text-slate-400 focus:border-sky-400"
+                    : "border-slate-300 bg-white text-slate-900 placeholder:text-slate-500 focus:border-teal-600"
                 }`}
               />
             </div>
@@ -473,15 +473,15 @@ export default function RhasanAuthPage() {
                   placeholder="••••••••"
                   className={`w-full rounded-xl border px-4 py-2.5 pr-16 text-sm outline-none transition ${
                     isDark
-                      ? "border-white/15 bg-[#0F172A]/70 text-white placeholder:text-slate-500 focus:border-sky-400"
-                      : "border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:border-teal-600"
+                      ? "border-white/15 bg-[#0F172A]/70 text-white placeholder:text-slate-400 focus:border-sky-400"
+                      : "border-slate-300 bg-white text-slate-900 placeholder:text-slate-500 focus:border-teal-600"
                   }`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
                   className={`absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[11px] font-medium ${
-                    isDark ? "text-slate-400 hover:text-sky-400" : "text-slate-500 hover:text-teal-700"
+                    isDark ? "text-slate-400 hover:text-sky-400" : "text-slate-600 hover:text-teal-700"
                   }`}
                 >
                   {showPassword ? "Hide" : "Show"}

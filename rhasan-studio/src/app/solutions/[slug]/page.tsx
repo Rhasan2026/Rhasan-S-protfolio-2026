@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { SOLUTIONS, getSolution } from "@/lib/solutions";
 import { JsonLd } from "@/components/seo/JsonLd";
+import TrustStrip from "@/components/ui/TrustStrip";
+import FinalCta from "@/components/ui/FinalCta";
 import { Reveal, WordReveal } from "@/components/dynamic/DynamicLayouts";
 
 const SITE = "https://rhasanstudio.com";
@@ -204,6 +206,8 @@ export default function SolutionPage({
   return (
     <Suspense>
       <SolutionContent params={params} />
+      <TrustStrip />
+      <FinalCta />
     </Suspense>
   );
 }

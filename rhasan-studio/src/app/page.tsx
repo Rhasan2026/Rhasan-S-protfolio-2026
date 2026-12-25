@@ -5,6 +5,7 @@ import CaseStudies from "@/components/home/CaseStudies";
 import ArchitectureSection from "@/components/home/ArchitectureSection";
 import FounderSpotlight from "@/components/home/FounderSpotlight";
 import DeliveryPipeline from "@/components/flow/DeliveryPipeline";
+import FinalCta from "@/components/ui/FinalCta";
 import { ScrollFadeScale, SectionShell } from "@/components/dynamic/DynamicLayouts";
 
 export const metadata: Metadata = {
@@ -53,6 +54,7 @@ export default function HomePage() {
 
       <ArchitectureSection />
       <FounderSpotlight />
+      <FinalCta />
     </>
   );
 }

@@ -4,6 +4,8 @@ import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import { SeoGrowthIcon } from "@/components/brand/ServiceIcons";
 import { Check, ArrowUpRight, Gauge, Bot, MessageSquareQuote } from "lucide-react";
 import SearchVisibilityBento from "@/components/flow/SearchVisibilityBento";
+import TrustStrip from "@/components/ui/TrustStrip";
+import FinalCta from "@/components/ui/FinalCta";
 
 export const metadata: Metadata = {
   title: "SEO, GEO & AEO Search Dominance — from $299",
@@ -175,7 +177,7 @@ export default function GrowthPage() {
           {PACKAGES.map((p, i) => (
             <Reveal key={p.name} delay={i * 0.1}>
               <article
-                className={`bento-card relative flex h-full flex-col rounded-2xl p-6 spotlight-card group relative overflow-hidden ${
+                className={`bento-card relative flex h-full flex-col rounded-2xl p-6 spotlight-card group overflow-hidden ${
                   p.featured ? "ring-1 ring-accent/50" : ""
                 }`}
               >
@@ -234,38 +236,9 @@ export default function GrowthPage() {
           ))}
         </div>
       </section>
-      {/* Premium CTA */}
-      <section className="mt-16 text-center">
-        <Reveal>
-          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent mb-4">
-            / Own the search surface
-          </p>
-          <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-primary mb-6">
-            Rank in Google. Get cited by AI.
-          </h3>
-          <p className="text-body mb-8 max-w-2xl mx-auto">
-            SEO, GEO & AEO packages from $299 — answer-engine ready from day one.
-          </p>
-          <a
-            href="/services#quote"
-            className="btn-premium inline-flex items-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-sm font-semibold text-obsidian transition-all duration-300 hover:bg-cyan-400 hover:shadow-lg shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)]"
-          >
-            Start Your Package →
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </a>
-        </Reveal>
-      </section>
+
+      <TrustStrip />
+      <FinalCta />
     </div>
   );
 }

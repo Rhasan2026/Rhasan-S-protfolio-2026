@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import { BLOG_POSTS } from "@/lib/blog";
+import TrustStrip from "@/components/ui/TrustStrip";
+import FinalCta from "@/components/ui/FinalCta";
 import { Reveal } from "@/components/dynamic/DynamicLayouts";
 
 export const metadata: Metadata = {
@@ -61,6 +63,10 @@ export default function BlogIndex() {
           ))}
         </div>
       </section>
+
+      <TrustStrip />
+
+      <FinalCta />
     </div>
   );
 }

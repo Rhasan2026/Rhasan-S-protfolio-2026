@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/dynamic/DynamicLayouts";
-import { Reveal } from "@/components/dynamic/DynamicLayouts";
+import Link from "next/link";
+import { PageHero, Reveal } from "@/components/dynamic/DynamicLayouts";
+import FinalCta from "@/components/ui/FinalCta";
 
 export const metadata: Metadata = {
   title: "HRM & CRM Dashboard — Premium Material Dashboard",
@@ -46,6 +47,25 @@ export default function DashboardPage() {
             revenue analytics, all in one obsidian glass surface.
           </>
         }
+        ctas={
+          <>
+            <Link
+              href="/studio"
+              className="btn-premium inline-flex items-center gap-2"
+            >
+              Get your own dashboard
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-4 w-4">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 rounded-full border border-border-subtle px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-elevated"
+            >
+              Explore the services
+            </Link>
+          </>
+        }
       />
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
@@ -69,8 +89,16 @@ export default function DashboardPage() {
             <div className="bento-card rounded-2xl p-6">
               <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">/ Employees</p>
               <h2 className="mt-2 font-display text-xl font-bold text-primary">Directory & Performance</h2>
-              <div className="mt-4 overflow-x-auto">
+              <div
+                className="mt-4 overflow-x-auto"
+                role="region"
+                aria-label="Employee directory and performance scores"
+                tabIndex={0}
+              >
                 <table className="w-full text-sm">
+                  <caption className="sr-only">
+                    Employee directory with role, department, status and performance score
+                  </caption>
                   <thead>
                     <tr className="border-b border-border-subtle text-left font-mono text-[11px] uppercase tracking-widest text-muted">
                       <th className="py-2">Name</th>
@@ -150,6 +178,8 @@ export default function DashboardPage() {
           </div>
         </Reveal>
       </section>
+
+      <FinalCta />
     </div>
   );
 }

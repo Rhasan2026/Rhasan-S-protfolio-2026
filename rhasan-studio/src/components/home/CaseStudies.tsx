@@ -75,6 +75,7 @@ export default function CaseStudies() {
                   <ExternalLink
                     size={16}
                     strokeWidth={1.75}
+                    aria-hidden="true"
                     className="text-muted transition-colors group-hover:text-primary"
                   />
                 </div>

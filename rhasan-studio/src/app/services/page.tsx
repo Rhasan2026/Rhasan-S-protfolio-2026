@@ -3,6 +3,7 @@ import { PageHero } from "@/components/dynamic/DynamicLayouts";
 import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import PricingTiers from "@/components/pricing/PricingTiers";
 import ScopeCalculator from "@/components/pricing/ScopeCalculator";
+import FinalCta from "@/components/ui/FinalCta";
 import SystemBlueprintSvg from "@/components/architecture/SystemBlueprintSvg";
 import ServiceStackBento from "@/components/flow/ServiceStackBento";
 import { RustSystemsIcon, ReaEngineIcon, FullStackIcon, RagPipelineIcon } from "@/components/brand/ServiceIcons";
@@ -140,40 +141,9 @@ export default function ServicesPage() {
         <Reveal delay={0.2} y={16} blur={8} className="mt-10">
           <ScopeCalculator />
         </Reveal>
-
-        {/* Premium CTA */}
-        <section className="mt-16 text-center">
-          <Reveal>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent mb-4">
-              / Ready to build?
-            </p>
-            <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-primary mb-6">
-              Fixed prices, zero surprises
-            </h3>
-            <p className="text-body mb-8 max-w-2xl mx-auto">
-              From $650 to $20,000 — transparent estimates in 60 seconds.
-            </p>
-            <a
-              href="#quote"
-              className="btn-premium inline-flex items-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-sm font-semibold text-obsidian transition-all duration-300 hover:bg-cyan-400 hover:shadow-lg shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)]"
-            >
-              Start Configuration →
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </a>
-          </Reveal>
-        </section>
       </section>
+
+      <FinalCta />
     </div>
   );
 }

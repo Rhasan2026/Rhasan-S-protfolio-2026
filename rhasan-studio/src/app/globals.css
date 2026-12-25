@@ -7,7 +7,9 @@
   --color-elevated: #18181b;
   --color-primary: #fafafa;
   --color-secondary: #a1a1aa;
-  --color-muted: #52525b;
+  /* #8a8a90 — 5.8:1 on obsidian, 5.65:1 on cards (AA for all text).
+     The old #52525b was 2.57:1 on the page background — unreadable. */
+  --color-muted: #8a8a90;
   --color-accent: #06b6d4;
   --color-accent-indigo: #6366f1;
   --color-accent-rust: #f97316;
@@ -86,6 +88,14 @@ html.sky-light .icon-glass:hover {
 
 html.sky-light .rh-shimmer-bar::after {
   background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.18), transparent);
+}
+
+/* Body-copy utility — 15px/1.6 reading measure for long-form paragraphs
+   (used on /services, /growth, /free-tools). Previously an undefined
+   class that silently no-oped. */
+@utility text-body {
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 @theme inline {

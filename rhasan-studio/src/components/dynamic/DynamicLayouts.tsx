@@ -357,6 +357,7 @@ export function PageHero({
   accentTitle,
   description,
   badges,
+  ctas,
   accent = "accent",
 }: {
   eyebrow: string;
@@ -364,6 +365,7 @@ export function PageHero({
   accentTitle?: string;
   description: ReactNode;
   badges?: ReactNode;
+  ctas?: ReactNode;
   accent?: "accent" | "accent-emerald" | "accent-rust" | "accent-indigo";
 }) {
   const accentText: Record<string, string> = {
@@ -424,6 +426,17 @@ export function PageHero({
             className="mt-6 flex flex-wrap items-center gap-3"
           >
             {badges}
+          </motion.div>
+        )}
+
+        {ctas && (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.68, ease: APPLE_EASE }}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
+            {ctas}
           </motion.div>
         )}
       </Container>

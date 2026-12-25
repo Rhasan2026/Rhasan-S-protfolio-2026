@@ -6,6 +6,7 @@ import { Check, Clock, ShieldCheck } from "lucide-react";
 import ServiceGallery from "@/components/studio/ServiceGallery";
 import StudioEstimator from "@/components/studio/StudioEstimator";
 import FreeTrialForm from "@/components/studio/FreeTrialForm";
+import FinalCta from "@/components/ui/FinalCta";
 import RetouchPipelineBento from "@/components/flow/RetouchPipelineBento";
 
 export const metadata: Metadata = {
@@ -193,6 +194,8 @@ export default function StudioPage() {
           </Reveal>
         </div>
       </section>
+
+      <FinalCta />
     </div>
   );
 }
