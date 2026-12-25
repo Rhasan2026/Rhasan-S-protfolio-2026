@@ -1,62 +1,326 @@
-# rhasan-studio
+<div align="center">
 
-> **"Obsidian Cyber-Minimalist" AI & engineering agency site** — Next.js 16 / React 19 app for full-stack web, Rust, AI SaaS, Three.js experiences, SEO/GEO, and image post-production, led by **Rakibul Hasan (`Rhasan@dev`)**.
+# RhasanStudio
 
-Fixed prices **$650–$20,000**, **$0.25/image** post-production, and a **60-day free maintenance warranty** on web/software tiers.
+**Obsidian Cyber-Minimalist AI & Engineering Agency — web, Rust, AI SaaS, 3D experiences, SEO/GEO and image post-production.**
 
-## Stack (what actually runs)
+Fixed-price builds **$650–$20,000** · Image post-production from **$0.25/image** · **60-day free maintenance warranty**
 
-- **Framework:** Next.js 16 (App Router, Turbopack, Cache Components) + React 19 + TypeScript (strict)
-- **Styling/motion:** Tailwind CSS 4, Framer Motion, Lucide icons
-- **3D & diagrams:** Three.js / React Three Fiber (lazy-loaded sky + neural core), XYFlow pipelines
-- **Data:** Prisma ORM on Supabase PostgreSQL — runtime via transaction pooler (`DATABASE_URL`, port 6543, `pgbouncer=true`), migrations via session pooler (`DIRECT_URL`, port 5432)
-- **Forms:** Server Actions with Zod validation + per-IP rate limiting (`src/lib/actions.ts`, `src/lib/store.ts`)
-- **AI image tool:** `POST /api/generate-image` via the Z-AI SDK, rate-limited (6 / 5 min / IP)
-- **SEO:** metadata/canonicals, JSON-LD (Person/Service/FAQ), `robots.ts`, `sitemap.ts`, 8 programmatic `/solutions/*` pages
-- **Tests:** Vitest + Testing Library — scoped to `src/` in `vitest.config.mts`
+[![CI](https://github.com/Rhasan2026/Rhasan-S-protfolio-2026/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Rhasan2026/Rhasan-S-protfolio-2026/actions/workflows/ci.yml)
+![Next.js](https://img.shields.io/badge/Next.js-16.5.3-000000)
+![React](https://img.shields.io/badge/React-19.3.1-61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6)
+![Prisma](https://img.shields.io/badge/Prisma-6.4-2D3748)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-4169E1)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS-4.3.3-06B6D4)
+
+[Website](https://rhasanstudio.com) · [Services](https://rhasanstudio.com/services) · [Studio](https://rhasanstudio.com/studio) · [Free Tools](https://rhasanstudio.com/free-tools)
+
+</div>
+
+---
+
+## Table of Contents
+
+- [About](#about)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Architecture](#architecture)
+- [Routes](#routes)
+- [Quick Start](#quick-start)
+- [Environment Variables](#environment-variables)
+- [Database](#database)
+- [Authentication & Admin](#authentication--admin)
+- [Available Scripts](#available-scripts)
+- [Testing & QA](#testing--qa)
+- [Security](#security)
+- [Project Structure](#project-structure)
+- [Deployment](#deployment)
+- [Content Management](#content-management)
+- [CI/CD](#cicd)
+- [Flagship Projects](#flagship-projects)
+
+---
+
+## About
+
+**RhasanStudio** is the production website and lead platform of an AI & engineering agency led by **Rakibul Hasan (`Rhasan@dev`)**. It combines a marketing site, interactive tools (scope calculator, AI image generator, image compressor, e-book vault), a visual post-production studio showcase, and an authenticated admin dashboard — backed by Prisma + Supabase PostgreSQL.
+
+Every project ships with a **60-day free maintenance warranty**: bug fixes, uptime monitoring, dependency security patches and minor tweaks after launch.
+
+## Features
+
+- **Marketing site** — home, services, studio, growth, free-tools and about pages with programmatic SEO (per-page metadata, canonicals, OpenGraph, JSON-LD `Person`/`Service`/`FAQPage`)
+- **8 long-tail solution pages** — generated statically from one catalog (`src/lib/solutions.ts`) with their own metadata and Service + FAQ structured data
+- **Interactive delivery diagrams** — XYFlow node graphs for pipelines, skills, tools, search visibility and retouching (6 pipeline views)
+- **3D living sky** — a Three.js night-sky background with aurora seas, meteors and a visitor-facing console; lazy-loaded so it never blocks the first paint, with reduced-motion support
+- **Neural core hero** — React Three Fiber canvas, SSR-safe via `next/dynamic`
+- **Scope calculator & pricing** — persisted draft (localStorage), transparent fixed-price tiers
+- **Free tools**
+  - AI image generator (`/api/generate-image`, rate-limited provider proxy)
+  - Client-side image compressor
+  - E-book vault — gated PDF downloads with download logging
+- **Studio** — draggable before/after clipping-path comparison slider, free-trial request form, estimator
+- **Lead capture** — quote / free-trial / e-book forms validated with Zod, rate-limited, stored in PostgreSQL
+- **Admin dashboard** — authenticated (`/admin`) view of all quotes, trials and downloads
+- **SEO/GEO ready** — sitemap, robots rules for search + AI crawlers, OpenGraph image, FAQ schema
+
+## Tech Stack
+
+| Layer | Technology | Version |
+|---|---|---|
+| Framework | Next.js (App Router, Turbopack, Cache Components) | 16.5.3 |
+| UI | React / React DOM | 19.3.1 |
+| Language | TypeScript (strict) | ^5 |
+| Styling | Tailwind CSS + Turbopack plugin | 4.3.3 |
+| Motion & icons | Framer Motion · Lucide | ^15.0.3 · ^1.94.0 |
+| 3D | three · @react-three/fiber | ^0.187.0 · ^9.8.2 |
+| Diagrams | @xyflow/react | ^13.1.0 |
+| ORM | Prisma (`prisma` + `@prisma/client`) | 6.4.0 |
+| Database | Supabase PostgreSQL 17 (pooled) | — |
+| Validation | Zod | ^4.6.7 |
+| Auth | bcryptjs (password hashing) · jose (JWT sessions) | ^3.0.3 · ^6.3.1 |
+| AI image gateway | z-ai-web-dev-sdk | ^0.0.18 |
+| Testing | Vitest · Testing Library · jsdom | ^5.1.2 · ^16.3.3 · ^31.3.0 |
+| Tooling | ESLint 10 (eslint-config-next) · tsx (seed runner) | ^10 · ^4.23.16 |
+
+## Architecture
+
+```mermaid
+graph TD
+    Visitor((Visitor)) -->|HTTPS| Next["Next.js 16<br/>App Router · Proxy guard"]
+    Admin((Admin)) -->|/admin/login| Next
+    Next -->|Server Actions + Prisma| DB[("Supabase PostgreSQL 17")]
+    Next -->|runtime queries<br/>transaction pooler :6543| DB
+    Next -->|migrations only<br/>session pooler :5432| DB
+    Next -->|POST /api/generate-image<br/>rate-limited| AI["Z-AI image gateway"]
+    Visitor -->|client-side| Tools["Image compressor · localStorage drafts"]
+    Next --> SEO["Static SEO:<br/>metadata · JSON-LD · sitemap · robots"]
+```
+
+Runtime queries use `DATABASE_URL` (transaction-mode pooler, `pgbouncer=true`); migrations use `DIRECT_URL` (session-mode pooler), which the transaction pooler cannot run.
 
 ## Routes
 
-`/` · `/services` · `/studio` · `/growth` · `/free-tools` · `/about` · `/solutions/[slug]` (8 slugs) · `/api/health` · `/api/generate-image` · `/admin` (auth-guarded)
+| Route | Description |
+|---|---|
+| `/` | Home — hero, capabilities bento, case studies, pipeline flow, founder spotlight |
+| `/about` | About the founder and agency |
+| `/services` | Services and pricing tiers |
+| `/studio` | Visual post-production studio (before/after, estimator, free trial) |
+| `/growth` | SEO/GEO/AEO growth offering |
+| `/free-tools` | AI image generator, compressor, e-book vault |
+| `/solutions/[slug]` | 8 programmatic landing pages (see `src/lib/solutions.ts`) |
+| `/admin/login` | Admin sign-in (noindex) |
+| `/admin` | Admin dashboard — quotes, trials, downloads (auth-guarded) |
+| `/api/health` | Public health check (pings the database, never cached) |
+| `/api/generate-image` | `POST` AI image generation (Zod-validated, rate-limited) |
+| `/sitemap.xml` · `/robots.txt` · `/opengraph-image` | Generated SEO files |
 
-## Admin authentication
+## Quick Start
 
-Single-admin login at `/admin/login` protects the dashboard (latest quotes, trials, downloads). Credentials live in env only: `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` (bcrypt, cost 12), `SESSION_SECRET` (≥32 chars) — see `.env.example`. Rotate the password anytime with `node scripts/hash-admin-password.mjs '<new-password>'` (bcrypt cost 12, fresh random salt per hash, max 72 bytes) and update `ADMIN_PASSWORD_HASH`. Rotating `SESSION_SECRET` invalidates all existing admin sessions. Login is rate-limited (5 attempts / 10 min / IP) with a generic error; sessions are HS256 JWTs in an httpOnly cookie (7 days), enforced by `src/proxy.ts` plus server-side `requireAdmin()` checks.
-
-## Quick start
+**Prerequisites:** Node.js 22+ (matches CI), npm, and a Supabase project (or any PostgreSQL database).
 
 ```bash
-cp .env.example .env     # fill in your Supabase pooler URLs + password
-npm install              # postinstall runs `prisma generate`
-npx prisma migrate dev   # applies migrations via DIRECT_URL
-npm run dev              # http://localhost:3000
+# 1. Configure environment
+cp .env.example .env
+#    Fill in DATABASE_URL + DIRECT_URL (Supabase pooler URLs),
+#    ADMIN_EMAIL, ADMIN_PASSWORD_HASH, SESSION_SECRET — see below.
+
+# 2. Install dependencies (postinstall runs `prisma generate`)
+npm install
+
+# 3. Apply database migrations
+npx prisma migrate dev
+
+# 4. (Optional) Seed the catalog tables
+npm run db:seed
+
+# 5. Start development server
+npm run dev            # http://localhost:3000
 ```
 
-Never commit `.env`. For throwaway SQLite-only QA, flip the datasource provider in `prisma/schema.prisma` back to `"sqlite"` with `DATABASE_URL="file:./dev.db"` (and drop `directUrl`).
+> The real `.env` is gitignored and must never be committed. Only `.env.example` (placeholders) belongs in git.
 
-## Scripts
+## Environment Variables
 
-| Command | What it does |
+| Variable | Required | Description |
+|---|---|---|
+| `DATABASE_URL` | Yes | PostgreSQL via the **transaction-mode pooler** (port 6543, `?pgbouncer=true`) — used by the running app |
+| `DIRECT_URL` | Yes | PostgreSQL via the **session-mode pooler** (port 5432) — used by Prisma migrations |
+| `ADMIN_EMAIL` | Yes (for `/admin`) | The single admin login email |
+| `ADMIN_PASSWORD_HASH` | Yes (for `/admin`) | bcrypt hash (cost 12) of the admin password — generate with the helper below |
+| `SESSION_SECRET` | Yes (for `/admin`) | JWT signing secret, minimum 32 characters |
+
+Generate the admin password hash and a session secret:
+
+```bash
+node scripts/hash-admin-password.mjs '<your-password>'
+openssl rand -base64 48    # SESSION_SECRET
+```
+
+## Database
+
+Prisma schema (`prisma/schema.prisma`) over Supabase PostgreSQL. **Row Level Security is enabled on every public table**; the app connects as the `postgres` role (BYPASSRLS via Prisma), while anon/Data-API access gets zero rows.
+
+| Table | Purpose |
 |---|---|
-| `npm run dev` / `npm run build` / `npm start` | Next.js dev / production build / serve |
-| `npm run lint` | ESLint (app source only) |
-| `npx tsc --noEmit` | Type check |
-| `npx vitest run` | Unit/component tests in `src/` |
-| `npm run prisma:migrate` / `prisma:studio` | DB migrations / Prisma Studio |
-| `npm run db:seed` | Seed catalog tables (`Solution`, `Ebook`) from `src/lib` data — idempotent upserts by slug; never touches lead/download tables |
+| `ProjectQuote` | Scope-calculator submissions (name, contact, tier, modules, budget, brief) |
+| `FreeTrialImage` | Studio free-trial requests (category, sample link, instructions) |
+| `EbookDownload` | E-book download log (email, slug, timestamp) |
+| `Solution` | Seeded catalog mirroring `src/lib/solutions.ts` (8 rows) |
+| `Ebook` | Seeded catalog mirroring `src/lib/ebooks.ts` (3 rows) |
 
-CI (`.github/workflows/ci.yml`) runs lint → types → tests → build on every push/PR.
+Indexes cover `email`, `status`, `createdAt` (and `ebookSlug`/`downloadedAt`) on the transactional tables; catalog slugs are unique.
 
-## Project structure
+**Migrations** (`prisma/migrations/`): `init` (tables) → `enable_rls` → `full_database` (catalog tables + indexes). Manage with:
 
-- `src/app/` — routes, layouts, API handlers, `robots.ts`/`sitemap.ts`
-- `src/components/` — layout, home, flow diagrams, studio tools, SEO, background
-- `src/lib/` — server actions, Prisma store, rate limiter, solutions data
-- `prisma/` — schema + migrations (SQLite local / Postgres prod)
-- `scripts/` — Python/Shell helpers for eBook and before/after asset generation
+```bash
+npm run prisma:migrate     # prisma migrate dev
+npx prisma migrate status  # verify sync (uses DIRECT_URL)
+npm run prisma:studio      # browse data locally
+npm run db:seed            # seed catalog tables (idempotent)
+```
 
-## Flagship projects
+**Seeding is catalog-only and idempotent** (upserts by slug): it mirrors `SOLUTIONS` and `EBOOKS` into the database and reports transactional counts without ever inserting fake leads, trials or downloads.
+
+## Authentication & Admin
+
+Single-admin authentication guarding `/admin` — there is intentionally **no public sign-up**.
+
+- **Login:** `/admin/login` → server action (`src/lib/auth-actions.ts`) → bcrypt verify → HS256 JWT (jose) in an **httpOnly, SameSite=Lax** cookie (Secure in production, 7-day expiry)
+- **Guard:** `src/proxy.ts` redirects unauthenticated `/admin/*` to login; pages re-verify server-side via `requireAdmin()` (`src/lib/auth.ts`)
+- **Brute-force protection:** 5 attempts / 10 minutes / IP, one generic error message, timing-equalized credential check, failed attempts logged (never the password)
+- **Dashboard:** latest quotes, free trials and downloads with counts, plus logout
+- **Rotate credentials:** regenerate `ADMIN_PASSWORD_HASH` with `scripts/hash-admin-password.mjs` (max 72 bytes); rotating `SESSION_SECRET` invalidates all existing sessions
+
+## Available Scripts
+
+| Script | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint (app source in `src/`) |
+| `npm run prisma:generate` | Generate the Prisma client (also runs on `npm install`) |
+| `npm run prisma:migrate` | Create/apply migrations (`prisma migrate dev`, via `DIRECT_URL`) |
+| `npm run prisma:studio` | Open Prisma Studio |
+| `npm run db:seed` | Seed catalog tables from code data (idempotent) |
+
+Test commands (not npm scripts): `npx tsc --noEmit` · `npx vitest run`
+
+## Testing & QA
+
+**35 tests across 7 files** (`src/**/*.test.*`), covering:
+
+- `src/lib/auth.test.ts` — session round-trip, tamper/wrong-secret/expiry rejection, credential accept/reject, unconfigured fail-closed
+- `src/lib/actions.test.ts` — Zod validation of quote/trial forms (incl. https-only sample-link guard)
+- `src/lib/rate-limit.test.ts` — sliding window + spoof-resistant client-IP derivation
+- `src/lib/store.test.ts` — Prisma mapping (JSON-encoded modules) and capacity guard
+- `src/app/api/health/route.test.ts` — 200 / 503(ping failure) contract
+- `src/app/api/generate-image/route.test.ts` — 400 validation, data-URL success, no provider-error leakage
+- `src/components/seo/JsonLdSchema.test.tsx` — Person schema fields
+
+Run locally:
+
+```bash
+npx tsc --noEmit   # type check
+npm run lint       # ESLint
+npx vitest run     # unit/component tests
+npm run build      # production build
+```
+
+## Security
+
+- **Passwords:** bcrypt cost 12 with a fresh random salt per hash; plaintext is never stored or logged
+- **Sessions:** HS256 JWTs via WebCrypto keys, httpOnly cookie, `Secure` in production, 7-day expiry, fail-closed without `SESSION_SECRET`
+- **Transport/headers:** CSP, `X-Frame-Options: DENY`, `nosniff`, strict Referrer-Policy, Permissions-Policy, **HSTS** (1 year, subdomains), and `Cache-Control: no-store` on `/admin/*` (`next.config.ts`)
+- **Input:** Zod validation on every server action and API route; Prisma parameterized queries only; sample links restricted to `https://`
+- **Rate limiting:** login 5/10 min, form submissions 8/10 min, image generation 6/5 min per IP (rightmost proxy hop, spoof-resistant)
+- **Errors:** generic client messages; provider/internal details logged server-side only
+- **Structured data:** JSON-LD serialized with `<`/`>` escaping (no `</script>` breakout)
+- **Secrets:** environment-only, `.env` gitignored, placeholders in `.env.example`, credential-file patterns blocked in `.gitignore`
+
+## Project Structure
+
+```
+rhasan-studio/
+├── .github/workflows/ci.yml   # lint → types → tests → build
+├── prisma/
+│   ├── schema.prisma          # 5 models (3 transactional + 2 catalog)
+│   ├── migrations/            # init → enable_rls → full_database
+│   └── seed.ts                # idempotent catalog seed (tsx)
+├── public/
+│   ├── ebooks/                # downloadable PDFs
+│   └── images/                # studio/founder imagery
+├── scripts/
+│   ├── hash-admin-password.mjs
+│   ├── make_ebooks.py         # e-book generation
+│   ├── make_before_after.py   # before/after asset generation
+│   └── visual_qa*.sh          # visual QA helpers
+├── src/
+│   ├── app/                   # routes (pages, api, admin, sitemap, robots)
+│   │   ├── admin/             # login + dashboard
+│   │   ├── api/               # health · generate-image
+│   │   └── solutions/[slug]/  # programmatic SEO pages
+│   ├── components/
+│   │   ├── admin/             # login form
+│   │   ├── architecture/      # system blueprint SVG
+│   │   ├── background/        # 3D sky + sky console
+│   │   ├── brand/             # logo + icons
+│   │   ├── dynamic/           # shared motion/layout primitives
+│   │   ├── flow/              # XYFlow pipeline diagrams (6 views + shared canvas)
+│   │   ├── home/              # hero, bento, case studies, founder
+│   │   ├── layout/            # navbar, footer, scroll progress
+│   │   ├── motion/            # reveal animations
+│   │   ├── pricing/           # tiers + scope calculator
+│   │   ├── seo/               # JSON-LD components
+│   │   ├── studio/            # before/after slider, estimator, trial form
+│   │   ├── three/             # neural-core canvas
+│   │   └── tools/             # AI generator, compressor, e-book vault
+│   ├── lib/
+│   │   ├── actions.ts         # quote/trial/ebook server actions
+│   │   ├── auth.ts            # admin credentials + session guard
+│   │   ├── auth-actions.ts    # login/logout actions
+│   │   ├── session.ts         # JWT sign/verify (jose)
+│   │   ├── store.ts           # Prisma data access
+│   │   ├── prisma.ts          # PrismaClient singleton
+│   │   ├── rate-limit.ts      # sliding-window limiter + client IP
+│   │   ├── solutions.ts       # 8-entry SEO catalog (seed source)
+│   │   └── ebooks.ts          # e-book catalog (seed source)
+│   └── proxy.ts               # /admin route guard (Next 16 Proxy)
+└── package.json
+```
+
+## Deployment
+
+1. Set all variables from [.env.example](.env.example) in your host (never commit the real `.env`).
+2. `npm install` — the `postinstall` hook runs `prisma generate`.
+3. Apply migrations: `npx prisma migrate deploy` (uses `DIRECT_URL`).
+4. Optionally seed the catalog: `npm run db:seed`.
+5. `npm run build && npm run start` (or deploy to any Node.js 22+ host / serverless platform — data lives in external PostgreSQL, so instances are stateless apart from in-memory rate-limit buckets).
+
+## Content Management
+
+Pages render statically from code catalogs. To change content:
+
+1. Edit `src/lib/solutions.ts` (solutions) or `src/lib/ebooks.ts` (e-books).
+2. Re-run `npm run db:seed` to mirror the change into the `Solution`/`Ebook` tables (upserts by slug; reorder by editing array order).
+
+## CI/CD
+
+`.github/workflows/ci.yml` runs on every push and pull request (Node 22): `npm ci` → lint → `tsc --noEmit` → Vitest → production build. The build needs no secrets, since it never connects to the database at build time.
+
+## Flagship Projects
 
 1. **[OllamoMUI](https://ollamomui.vercel.app/)** — free local LLM proxy (OpenAI/Anthropic/Groq/DeepSeek support)
 2. **[GradBridge](https://grad-bridge-beta.vercel.app/)** — AI agent workspace for CS graduates
 3. **ClippingBD Pipeline** — enterprise e-commerce visual post-production workflow
+
+---
+
+<div align="center">
+
+Built with **Next.js 16 · React 19 · Prisma 6 · Supabase PostgreSQL**
+
+</div>
