@@ -1,0 +1,46 @@
+// ── RhasanStudio data models (Prisma) ─────────────────────────────────────
+// Local QA: SQLite. Production: flip provider to "postgresql" and point
+// DATABASE_URL/DIRECT_URL at Supabase (or any Postgres). Models map 1:1 to
+// the previous file-backed store, so the swap is datasource-only.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ProjectQuote {
+  id              String   @id @default(cuid())
+  clientName      String
+  email           String
+  whatsapp        String?
+  serviceTier     String
+  // JSON-encoded string[] (SQLite has no array type) — see src/lib/store.ts.
+  selectedModules String
+  estimatedBudget Int
+  timelineWeeks   Int
+  projectBrief    String
+  status          String   @default("NEW")
+  createdAt       DateTime @default(now())
+}
+
+model FreeTrialImage {
+  id              String   @id @default(cuid())
+  clientName      String
+  email           String
+  serviceCategory String
+  sampleLink      String?
+  instructions    String
+  status          String   @default("PENDING")
+  createdAt       DateTime @default(now())
+}
+
+model EbookDownload {
+  id           String   @id @default(cuid())
+  email        String
+  ebookSlug    String
+  downloadedAt DateTime @default(now())
+}
