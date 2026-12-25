@@ -36,9 +36,9 @@ export const organization = {
   },
   geo: {
     "@type": "GeoCoordinates",
-    // Chirirbandar, Dinajpur (town center, per Wikipedia/Wikidata).
-    latitude: 25.6625,
-    longitude: 88.7833,
+    // Business pin: DevVortex Global (Bangladesh), Chirirbandar, Dinajpur.
+    latitude: 25.64583,
+    longitude: 88.77866,
   },
   hasMap: "https://www.google.com/maps/search/?api=1&query=Chirirbandar%2C%20Dinajpur%2C%20Bangladesh",
   areaServed: "Worldwide",

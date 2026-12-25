@@ -277,7 +277,7 @@ export default function AboutPage() {
                   <span>
                     <span className="font-semibold text-primary">Remote-first, worldwide clients</span>
                     <br />
-                    Coordinates: <span className="font-mono text-[13px]">25.6625° N, 88.7833° E</span>
+                    Coordinates: <span className="font-mono text-[13px]">25.6458° N, 88.7787° E</span>
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
@@ -312,9 +312,9 @@ export default function AboutPage() {
           <Reveal delay={0.15}>
             <iframe
               title="Map of Chirirbandar, Dinajpur, Bangladesh"
-              src="https://maps.google.com/maps?q=Chirirbandar%2C%20Dinajpur%2C%20Bangladesh&t=&z=13&ie=UTF8&iwloc=&output=embed"
+              src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d813.721888899462!2d88.77865804722578!3d25.645829932592246!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39fb555edeb749bf%3A0xfb095bfd38ad51a7!2sDevVortex%20Global%20(Bangladesh)!5e1!3m2!1sen!2sbd!4v1798209193317!5m2!1sen!2sbd"
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
               className="h-full min-h-[320px] w-full rounded-2xl border border-border-subtle"
             />

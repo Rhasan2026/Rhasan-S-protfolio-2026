@@ -18,8 +18,8 @@ describe("Person JSON-LD Schema", () => {
   test("organization has geo coordinates + Google Maps link (local visibility)", () => {
     expect(organization.geo).toEqual({
       "@type": "GeoCoordinates",
-      latitude: 25.6625,
-      longitude: 88.7833,
+      latitude: 25.64583,
+      longitude: 88.77866,
     });
     expect(organization.hasMap).toContain("google.com/maps");
     expect(organization.hasMap).toContain("Chirirbandar");
