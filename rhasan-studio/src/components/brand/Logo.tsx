@@ -43,13 +43,13 @@ export function LogoMark({ size = 36 }: { size?: number }) {
       {/* Geometric R + H Architectural Monogram */}
       <path
         d="M14 14H22.5C25.2614 14 27.5 16.2386 27.5 19C27.5 21.7614 25.2614 24 22.5 24H14V14Z"
-        stroke="#FAFAFA"
+        stroke="currentColor"
         strokeWidth="2.2"
         strokeLinejoin="round"
       />
       <path
         d="M14 14V30M21.5 24L27.5 30M30 14V30M24 22H30"
-        stroke="#FAFAFA"
+        stroke="currentColor"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"

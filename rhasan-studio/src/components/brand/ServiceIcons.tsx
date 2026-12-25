@@ -31,7 +31,7 @@ export function RustSystemsIcon({ size, ...props }: IconProps) {
       />
       <path
         d="M9.5 15V9H13C14.1 9 15 9.9 15 11C15 12.1 14.1 13 13 13H9.5M13 13L15 15"
-        stroke="#FAFAFA"
+        stroke="currentColor"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -74,7 +74,7 @@ export function FullStackIcon({ size, ...props }: IconProps) {
       <rect x="2" y="14" width="20" height="7" rx="2" fill="#6366F1" fillOpacity="0.15" stroke="#6366F1" strokeWidth="1.75" />
       <circle cx="6" cy="6.5" r="1" fill="#06B6D4" />
       <circle cx="6" cy="17.5" r="1" fill="#10B981" />
-      <path d="M10 6.5H18M10 17.5H18" stroke="#FAFAFA" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M10 6.5H18M10 17.5H18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
@@ -147,7 +147,7 @@ export function StudioIcon({ size, ...props }: IconProps) {
       />
       <path
         d="M18 13L16.5 5.5L2 2L5.5 16.5L13 18L18 13Z"
-        stroke="#FAFAFA"
+        stroke="currentColor"
         strokeWidth="1.75"
         strokeLinejoin="round"
       />

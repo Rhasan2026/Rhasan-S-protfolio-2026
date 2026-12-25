@@ -76,7 +76,7 @@ export default function SiteBackground() {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(11,18,34,0.62) 0%, rgba(11,18,34,0.40) 42%, rgba(11,18,34,0.65) 100%)",
+                "linear-gradient(180deg, rgba(224,242,254,0.20) 0%, rgba(224,242,254,0.06) 42%, rgba(203,230,246,0.16) 100%)",
             }}
           />
         )}
