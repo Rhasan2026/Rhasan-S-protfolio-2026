@@ -51,7 +51,19 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
           },
+          // Force HTTPS for a year (browsers ignore this over plain http,
+          // e.g. localhost dev). No `preload`: that directive is a one-way
+          // commitment and should only be added deliberately for the domain.
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000; includeSubDomains",
+          },
         ],
+      },
+      {
+        // Authenticated pages must never sit in a shared/browser cache.
+        source: "/admin/:path*",
+        headers: [{ key: "Cache-Control", value: "no-store" }],
       },
     ];
   },
