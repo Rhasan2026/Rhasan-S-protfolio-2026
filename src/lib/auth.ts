@@ -7,6 +7,7 @@ import {
   verifySessionToken,
   type SessionPayload,
 } from "@/lib/session";
+import { getEnv } from "@/lib/env";
 
 /**
  * Single-admin authentication backed by environment variables:
@@ -19,9 +20,11 @@ import {
  * submissions) which has no other access control.
  */
 
-export function isAdminConfigured(): boolean {
+export async function isAdminConfigured(): Promise<boolean> {
   return Boolean(
-    process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD_HASH && hasSessionSecret(),
+    (await getEnv("ADMIN_EMAIL")) &&
+      (await getEnv("ADMIN_PASSWORD_HASH")) &&
+      (await hasSessionSecret()),
   );
 }
 
@@ -42,9 +45,9 @@ function getDummyHash(): string {
  * and wrong-password (callers must show one generic error — no enumeration).
  */
 export async function verifyAdminCredentials(email: string, password: string): Promise<boolean> {
-  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  const adminHash = process.env.ADMIN_PASSWORD_HASH;
-  if (!adminEmail || !adminHash || !hasSessionSecret()) return false;
+  const adminEmail = (await getEnv("ADMIN_EMAIL"))?.trim().toLowerCase();
+  const adminHash = await getEnv("ADMIN_PASSWORD_HASH");
+  if (!adminEmail || !adminHash || !(await hasSessionSecret())) return false;
 
   const emailMatches = email.trim().toLowerCase() === adminEmail;
   try {

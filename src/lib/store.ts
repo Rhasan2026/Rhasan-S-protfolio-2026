@@ -4,7 +4,7 @@
 // prisma/schema.prisma. Replaces the previous JSON-file store, which lost
 // leads on ephemeral / serverless filesystems. Models mirror the schema 1:1.
 
-import { prisma } from "@/lib/prisma";
+import { getPrisma } from "@/lib/prisma";
 
 export type ProjectQuoteInput = {
   clientName: string;
@@ -52,8 +52,9 @@ function assertCapacity(count: number) {
 
 export const store = {
   async saveProjectQuote(input: ProjectQuoteInput) {
-    assertCapacity(await prisma.projectQuote.count());
-    return prisma.projectQuote.create({
+    const db = await getPrisma();
+    assertCapacity(await db.projectQuote.count());
+    return db.projectQuote.create({
       data: {
         clientName: input.clientName,
         email: input.email,
@@ -70,8 +71,9 @@ export const store = {
   },
 
   async saveFreeTrial(input: FreeTrialInput) {
-    assertCapacity(await prisma.freeTrialImage.count());
-    return prisma.freeTrialImage.create({
+    const db = await getPrisma();
+    assertCapacity(await db.freeTrialImage.count());
+    return db.freeTrialImage.create({
       data: {
         clientName: input.clientName,
         email: input.email,
@@ -84,8 +86,9 @@ export const store = {
   },
 
   async saveEbookDownload(input: EbookDownloadInput) {
-    assertCapacity(await prisma.ebookDownload.count());
-    return prisma.ebookDownload.create({
+    const db = await getPrisma();
+    assertCapacity(await db.ebookDownload.count());
+    return db.ebookDownload.create({
       data: { email: input.email, ebookSlug: input.ebookSlug },
     });
   },

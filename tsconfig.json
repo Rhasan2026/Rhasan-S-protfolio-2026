@@ -23,6 +23,7 @@
     }
   },
   "include": [
+    ".cloudflare/types/**/*.d.ts",
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",

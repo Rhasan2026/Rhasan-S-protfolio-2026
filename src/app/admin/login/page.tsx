@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 
 export default async function AdminLoginPage() {
   if (await getSession()) redirect("/admin");
+  const configured = await isAdminConfigured();
 
   return (
     <div className="mx-auto w-full max-w-md px-4 py-16 sm:px-6">
@@ -17,7 +18,7 @@ export default async function AdminLoginPage() {
       <p className="mb-8 text-sm text-muted">
         Sign in to view project quotes, free-trial requests and e-book downloads.
       </p>
-      {isAdminConfigured() ? (
+      {configured ? (
         <LoginForm />
       ) : (
         <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">

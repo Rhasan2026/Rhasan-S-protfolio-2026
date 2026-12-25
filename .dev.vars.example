@@ -1,0 +1,7 @@
+# Copy to .dev.vars for LOCAL Worker preview only (`npm run start:vinext`).
+# Never commit real values — deployed Workers get secrets via `cf` instead.
+ADMIN_EMAIL="admin@example.com"
+ADMIN_PASSWORD_HASH=""
+SESSION_SECRET=""
+# Local Hyperdrive connection string is passed as a process env var, e.g.:
+# CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE="postgresql://postgres.[project-ref]:[YOUR-PASSWORD]@[session-pooler-host]:5432/postgres?sslmode=require"

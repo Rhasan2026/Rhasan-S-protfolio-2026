@@ -15,6 +15,9 @@ const eslintConfig = defineConfig([
     // Tooling worktrees and raw uploaded assets are not app source —
     // linting their stale copies made `npm run lint` fail on non-src files.
     ".claude/**",
+    ".cloudflare/**",
+    "dist/**",
+    ".vinext/**",
     "upload/**",
     "download/**",
     "tool-results/**",

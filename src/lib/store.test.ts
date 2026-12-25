@@ -10,11 +10,11 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/lib/prisma", () => ({
-  prisma: {
+  getPrisma: async () => ({
     projectQuote: { create: mocks.projectQuoteCreate, count: mocks.projectQuoteCount },
-    freeTrial: { create: mocks.freeTrialCreate, count: mocks.freeTrialCount },
+    freeTrialImage: { create: mocks.freeTrialCreate, count: mocks.freeTrialCount },
     ebookDownload: { create: mocks.ebookDownloadCreate, count: mocks.ebookDownloadCount },
-  },
+  }),
 }));
 
 import { store } from "@/lib/store";

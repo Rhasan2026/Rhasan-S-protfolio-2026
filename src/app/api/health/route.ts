@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { connection } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { getPrisma } from "@/lib/prisma";
 
 /**
  * Public uptime/health endpoint backing the 60-day maintenance warranty's
@@ -17,9 +17,16 @@ export async function GET() {
 
   let dataStore: "ok" | "degraded" = "ok";
   try {
-    await prisma.$queryRaw`SELECT 1`;
-  } catch {
+    await (await getPrisma()).$queryRaw`SELECT 1`;
+  } catch (err) {
     dataStore = "degraded";
+    // Server-side diagnostics only (never in the response). Redact any
+    // connection URL a driver error might echo back.
+    const detail = err instanceof Error ? err.message : String(err);
+    console.error(
+      "[health] database ping failed:",
+      detail.replace(/postgres(?:ql)?:\/\/[^\s"'\\]+/g, "[redacted-url]").slice(0, 300),
+    );
   }
 
   const body = {

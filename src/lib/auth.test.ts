@@ -65,7 +65,7 @@ describe("admin credentials", () => {
   it("rejects everything when admin env is not configured", async () => {
     delete process.env.ADMIN_EMAIL;
     delete process.env.ADMIN_PASSWORD_HASH;
-    expect(isAdminConfigured()).toBe(false);
+    expect(await isAdminConfigured()).toBe(false);
     await expect(verifyAdminCredentials(EMAIL, PASSWORD)).resolves.toBe(false);
   });
 });

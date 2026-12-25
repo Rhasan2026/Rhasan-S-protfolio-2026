@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { prisma } from "@/lib/prisma";
+import { getPrisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { logoutAction } from "@/lib/auth-actions";
 
@@ -27,13 +27,14 @@ const td = "px-3 py-2 align-top";
 export default async function AdminPage() {
   const session = await requireAdmin();
 
+  const db = await getPrisma();
   const [quotes, trials, downloads, quoteCount, trialCount, downloadCount] = await Promise.all([
-    prisma.projectQuote.findMany({ orderBy: { createdAt: "desc" }, take: 20 }),
-    prisma.freeTrialImage.findMany({ orderBy: { createdAt: "desc" }, take: 20 }),
-    prisma.ebookDownload.findMany({ orderBy: { downloadedAt: "desc" }, take: 20 }),
-    prisma.projectQuote.count(),
-    prisma.freeTrialImage.count(),
-    prisma.ebookDownload.count(),
+    db.projectQuote.findMany({ orderBy: { createdAt: "desc" }, take: 20 }),
+    db.freeTrialImage.findMany({ orderBy: { createdAt: "desc" }, take: 20 }),
+    db.ebookDownload.findMany({ orderBy: { downloadedAt: "desc" }, take: 20 }),
+    db.projectQuote.count(),
+    db.freeTrialImage.count(),
+    db.ebookDownload.count(),
   ]);
 
   return (

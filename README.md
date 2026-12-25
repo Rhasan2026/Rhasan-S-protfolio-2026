@@ -294,11 +294,24 @@ rhasan-studio/
 
 ## Deployment
 
+### Cloudflare Workers (live)
+
+Production runs on **Cloudflare Workers** via [vinext](https://github.com/cloudflare/vinext) (the existing Next.js app builds alongside it unchanged): **https://rhasan-studio.rakibul-kimi-batch.workers.dev**
+
+- **Config:** `cloudflare.config.ts` (Worker `rhasan-studio`, static-assets cache, Cloudflare Images, Hyperdrive binding) + `vite.config.ts` (vinext + Cloudflare plugins). Build output under `.cloudflare/` is gitignored.
+- **Database:** Prisma runs on the pg driver adapter fed by the **Hyperdrive** binding (`HYPERDRIVE`), which pools the Supabase origin (session pooler). The client is generated with `engineType = "library"` + `driverAdapters` preview so it executes in workerd (see `src/lib/prisma.ts`).
+- **Secrets** (values live in `.env`, never in git): declared with `bindings.secret()` in the config and uploaded once:
+  `cf workers secrets update ADMIN_EMAIL --worker rhasan-studio --text <value>` (same for `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, `DATABASE_URL`)
+- **Deploy:** `npm run deploy:vinext` (requires `cf auth login` or `CLOUDFLARE_API_TOKEN`)
+- **Local Worker preview:** `npm run build:vinext && npm run start:vinext`, with `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` set to your session-pooler URL (`?sslmode=require`) so the local Hyperdrive binding can reach the database. Copy `.dev.vars.example` to `.dev.vars` for local secret values. (In vinext dev/preview the admin login may report “not configured” — test auth locally with `npm run dev` (Next.js), which reads `.env` directly; deployed secrets are authoritative.)
+
+### Node.js (alternative)
+
 1. Set all variables from [.env.example](.env.example) in your host (never commit the real `.env`).
 2. `npm install` — the `postinstall` hook runs `prisma generate`.
 3. Apply migrations: `npx prisma migrate deploy` (uses `DIRECT_URL`).
 4. Optionally seed the catalog: `npm run db:seed`.
-5. `npm run build && npm run start` (or deploy to any Node.js 22+ host / serverless platform — data lives in external PostgreSQL, so instances are stateless apart from in-memory rate-limit buckets).
+5. `npm run build && npm run start` on any Node.js 22+ host — instances are stateless apart from in-memory rate-limit buckets.
 
 ## Content Management
 

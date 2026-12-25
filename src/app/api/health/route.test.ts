@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const mocks = vi.hoisted(() => ({ queryRaw: vi.fn() }));
 
 vi.mock("@/lib/prisma", () => ({
-  prisma: { $queryRaw: mocks.queryRaw },
+  getPrisma: async () => ({ $queryRaw: mocks.queryRaw }),
 }));
 
 vi.mock("next/server", () => ({

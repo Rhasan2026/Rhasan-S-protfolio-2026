@@ -6,7 +6,12 @@
 // to "sqlite", point DATABASE_URL at file:./dev.db, and drop directUrl.
 
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+  // Library (WASM) engine instead of the binary engine: required so the
+  // driver adapter (pg/Hyperdrive) runs inside Cloudflare Workers, where
+  // binary engine loading (eval/native addons) is unavailable.
+  engineType      = "library"
 }
 
 datasource db {
