@@ -7,6 +7,9 @@ import {
   MapPin,
   BadgeCheck,
   Clock,
+  Globe,
+  MessageCircle,
+  ExternalLink,
 } from "lucide-react";
 import { GithubIcon, FacebookIcon } from "@/components/brand/BrandIcons";
 import { Reveal, WordReveal } from "@/components/motion/Reveal";
@@ -245,6 +248,78 @@ export default function AboutPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* Location */}
+      <section id="location" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-16 sm:px-6">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / Location
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            Based in Chirirbandar, Dinajpur — working worldwide.
+          </h2>
+        </Reveal>
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <Reveal>
+            <div className="bento-card h-full rounded-2xl p-6">
+              <ul className="space-y-4 text-[14px] leading-relaxed text-secondary">
+                <li className="flex items-start gap-3">
+                  <MapPin size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-accent" />
+                  <span>
+                    <span className="font-semibold text-primary">Dhaka &amp; Chirirbandar, Dinajpur 5240</span>
+                    <br />
+                    Rangpur Division, Bangladesh
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Globe size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-accent" />
+                  <span>
+                    <span className="font-semibold text-primary">Remote-first, worldwide clients</span>
+                    <br />
+                    Coordinates: <span className="font-mono text-[13px]">25.6625° N, 88.7833° E</span>
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Clock size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-accent" />
+                  <span>
+                    <span className="font-semibold text-primary">Bangladesh Standard Time (UTC+6)</span>
+                    <br />
+                    Project updates and handovers sync to your timezone.
+                  </span>
+                </li>
+              </ul>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Chirirbandar%2C%20Dinajpur%2C%20Bangladesh"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-[13px] font-semibold text-obsidian transition-colors hover:bg-cyan-400"
+                >
+                  Open in Google Maps <ExternalLink size={15} strokeWidth={2} />
+                </a>
+                <a
+                  href="https://wa.me/8801774471120"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-border-subtle px-4 py-2.5 text-[13px] font-semibold transition-colors hover:border-accent"
+                >
+                  <MessageCircle size={15} strokeWidth={2} /> Chat on WhatsApp
+                </a>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <iframe
+              title="Map of Chirirbandar, Dinajpur, Bangladesh"
+              src="https://maps.google.com/maps?q=Chirirbandar%2C%20Dinajpur%2C%20Bangladesh&t=&z=13&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+              className="h-full min-h-[320px] w-full rounded-2xl border border-border-subtle"
+            />
+          </Reveal>
+        </div>
       </section>
 
       {/* Skills matrix */}
