@@ -10,7 +10,7 @@ import { ScrollFadeScale, SectionShell } from "@/components/dynamic/DynamicLayou
 export const metadata: Metadata = {
   title: "RhasanStudio — Full-Stack Web, Rust & AI SaaS Engineering + Visual Studio",
   description:
-    "Production-grade web apps, Rust & REA real-time systems, AI/RAG SaaS, Three.js 3D experiences, SEO/GEO/AEO and $0.25/image post-production. Fixed prices $650–$20,000 with a 60-day free maintenance warranty.",
+    "Production-grade web apps, Rust & REACT real-time systems, AI/RAG SaaS, Three.js 3D experiences, SEO/GEO/AEO and $0.25/image post-production. Fixed prices $650–$20,000 with a 60-day free maintenance warranty.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "RhasanStudio — From Pixel-Perfect Visuals to Production AI, Rust & REA Systems",
