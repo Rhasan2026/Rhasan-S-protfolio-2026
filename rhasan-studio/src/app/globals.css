@@ -25,6 +25,65 @@
   --border-subtle: rgba(255, 255, 255, 0.08);
 }
 
+/* ── Daybreak light theme (html.sky-light) ───────────────────────
+   The navbar toggle and the SkyConsole are two faces of one switch:
+   dark = Obsidian Midnight, light = Calm Sky & Gradient Seas.
+   Flipping it swaps the 3D sky AND every surface token below, so the
+   whole site re-themes in a single motion. */
+html.sky-light {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --border-subtle: rgba(15, 23, 42, 0.12);
+  --color-obsidian: #f8fafc;
+  --color-card: #ffffff;
+  --color-elevated: #f1f5f9;
+  --color-primary: #0f172a;
+  --color-secondary: #334155;
+  --color-muted: #64748b;
+  --color-accent: #0891b2;
+  --color-accent-indigo: #4f46e5;
+  --color-accent-rust: #ea580c;
+  --color-accent-emerald: #059669;
+}
+
+html.sky-light body {
+  background:
+    radial-gradient(ellipse 120% 90% at 50% -10%, rgba(125, 211, 252, 0.55) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 70% at 85% 110%, rgba(129, 140, 248, 0.45) 0%, transparent 55%),
+    var(--background);
+}
+
+html.sky-light .glass-surface {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+
+html.sky-light .bento-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(241, 245, 249, 0.95) 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+html.sky-light .bento-card:hover {
+  border-color: rgba(6, 182, 212, 0.55);
+  box-shadow: 0 0 32px -8px rgba(6, 182, 212, 0.28);
+}
+
+html.sky-light .footer-watermark {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.10) 0%, rgba(6, 182, 212, 0.06) 55%, transparent 100%);
+}
+
+html.sky-light .icon-glass {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(15, 23, 42, 0.04);
+}
+
+html.sky-light .icon-glass:hover {
+  border-color: rgba(6, 182, 212, 0.55);
+  background: rgba(6, 182, 212, 0.12);
+  box-shadow: 0 0 22px -6px rgba(6, 182, 212, 0.5);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -170,57 +229,6 @@ body {
 
 .animate-float-slow {
   animation: float-slow 6s ease-in-out infinite;
-}
-
-/* ── React Flow (xyflow) obsidian theme ───────────────────── */
-.flow-canvas .react-flow__attribution {
-  background: transparent;
-  color: #52525b;
-}
-.flow-canvas .react-flow__edge-path {
-  stroke: rgba(6, 182, 212, 0.5);
-  stroke-width: 1.5;
-}
-.flow-canvas .react-flow__edge.animated .react-flow__edge-path {
-  stroke-dasharray: 5 5;
-  animation: flow-dash 0.9s linear infinite;
-}
-.flow-canvas .react-flow__edge.selected .react-flow__edge-path,
-.flow-canvas .react-flow__edge:hover .react-flow__edge-path {
-  stroke: #06b6d4;
-  stroke-width: 2;
-}
-.flow-canvas .react-flow__handle {
-  border-radius: 9999px;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.flow-canvas .react-flow__handle:hover {
-  transform: scale(1.35);
-  box-shadow: 0 0 0 6px rgba(6, 182, 212, 0.18);
-}
-.flow-canvas .react-flow__handle-connecting {
-  box-shadow: 0 0 0 7px rgba(6, 182, 212, 0.3);
-}
-.flow-canvas .react-flow__node {
-  font-family: var(--font-sans);
-  cursor: grab;
-}
-.flow-canvas .react-flow__node:active {
-  cursor: grabbing;
-}
-.flow-canvas .react-flow__node.dragging {
-  cursor: grabbing;
-}
-.flow-canvas .react-flow__pane {
-  cursor: default;
-}
-
-@keyframes flow-dash {
-  to {
-    stroke-dashoffset: -10;
-  }
 }
 
 /* ══ Premium atmosphere & dynamic skeleton layer ══════════════ */

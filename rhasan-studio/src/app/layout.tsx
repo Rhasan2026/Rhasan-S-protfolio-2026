@@ -87,13 +87,20 @@ export default function RootLayout({
       lang="en"
       className={`${jakarta.variable} ${inter.variable} ${jetbrains.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('rhasan-sky-settings');if(t){var s=JSON.parse(t);if(s&&s.theme==='light'){document.documentElement.classList.add('sky-light');}}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="relative flex min-h-full flex-col">
         {/* Living 3D sky behind every page — stars, aurora seas, meteors */}
         <SiteBackground />
         <ScrollProgress />
         <JsonLdSchema />
         <Navbar />
-        <main className="relative z-10 flex-1 pt-24 lg:pt-28">{children}</main>
+        <main className="relative z-10 flex-1 pt-16 lg:pt-20">{children}</main>
         <div className="relative z-10">
           <Footer />
         </div>
