@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, ChevronDown, MessageCircle } from "lucide-react";
 import { FAQ_ITEMS } from "@/components/seo/JsonLdSchema";
+import { WHATSAPP_URL } from "@/lib/site";
 
 /**
  * Visible FAQ + conversion CTA band (AEO/CRO).
  * Questions mirror the FAQPage structured data emitted site-wide from
- * FAQ_ITEMS (src/components/seo/JsonLdSchema.tsx) — Google requires FAQ
+ * FAQ_ITEMS (src/components/seo/JsonLdSchema.tsx): Google requires FAQ
  * rich results to match visible content, so both read the same source.
  * Native <details> accordions: accessible, no client JS needed.
  */
@@ -20,7 +21,7 @@ export default function FaqSection() {
       </h2>
       <p className="mt-3 max-w-2xl text-secondary">
         Straight answers on pricing, code ownership, turnaround and where we&apos;re
-        based — before you spend a minute on a sales call.
+        based, before you spend a minute on a sales call.
       </p>
 
       <div className="mt-8 space-y-3">
@@ -45,7 +46,7 @@ export default function FaqSection() {
       <div className="mt-10 rounded-2xl border border-border-subtle bg-elevated/60 p-6 text-center sm:p-8">
         <h3 className="text-xl font-bold">Ready to start your project?</h3>
         <p className="mx-auto mt-2 max-w-xl text-sm text-secondary">
-          Tell us what you&apos;re building and get a fixed-price estimate — or test the
+          Tell us what you&apos;re building and get a fixed-price estimate, or test the
           studio with 3 images edited free, no payment required.
         </p>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
@@ -56,7 +57,7 @@ export default function FaqSection() {
             Get a free quote <ArrowRight size={16} strokeWidth={2.25} />
           </Link>
           <a
-            href="https://wa.me/8801774471120"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-xl border border-border-subtle px-5 py-2.5 text-sm font-semibold transition-colors hover:border-accent"

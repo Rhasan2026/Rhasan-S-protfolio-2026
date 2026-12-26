@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/dynamic/DynamicLayouts";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import { StudioIcon } from "@/components/brand/ServiceIcons";
 import { Check, Clock, ShieldCheck } from "lucide-react";
 import ServiceGallery from "@/components/studio/ServiceGallery";
@@ -9,12 +9,12 @@ import FreeTrialForm from "@/components/studio/FreeTrialForm";
 import RetouchPipelineFlow from "@/components/flow/RetouchPipelineFlow";
 
 export const metadata: Metadata = {
-  title: "Pro Image Post-Production Studio — $0.25/image + Free Trial",
+  title: "Pro Image Post-Production Studio | $0.25/image + Free Trial",
   description:
-    "Hand-drawn clipping paths from $0.25/image, multi-layer color correction $0.50, ghost mannequin $0.85 and high-end jewelry masking $1.50. Get 3 images edited free in 6 hours — e-commerce retouching at studio scale.",
+    "Hand-drawn clipping paths from $0.25/image, multi-layer color correction $0.50, ghost mannequin $0.85 and high-end jewelry masking $1.50. Get 3 images edited free in 6 hours, e-commerce retouching at studio scale.",
   alternates: { canonical: "/studio" },
   openGraph: {
-    title: "RhasanStudio — Pro Image Post-Production from $0.25/image",
+    title: "RhasanStudio | Pro Image Post-Production from $0.25/image",
     description:
       "Hand-drawn clipping paths, ghost mannequin, jewelry masking. 3 free trial images delivered in 6 hours.",
     url: "/studio",
@@ -27,7 +27,7 @@ const PRICING = [
     price: "$0.25",
     unit: "/ image",
     turnaround: "24h",
-    note: "100% hand-drawn bezier paths — zero auto-select, pixel-perfect edges.",
+    note: "100% hand-drawn bezier paths, zero auto-select, pixel-perfect edges.",
   },
   {
     service: "Multi-Layer Color Correction & Product Retouching",
@@ -54,7 +54,7 @@ const PRICING = [
 
 const GUARANTEES = [
   "Dedicated senior retoucher + QA pass on every file",
-  "Raw file confidentiality — deleted from our storage on request",
+  "Raw file confidentiality, deleted from our storage on request",
   "Free revisions until the marketplace approves",
   "Bulk capacity: 2,000+ images/day at peak season",
 ];
@@ -66,20 +66,20 @@ export default function StudioPage() {
         eyebrow="/ Pro Image Post-Production Studio"
         title="Pixel-perfect visuals,"
         accentTitle="at e-commerce scale."
-        description="The same pipeline behind ClippingBD's enterprise workflow — manual hand-drawn clipping paths, ghost mannequin, and studio retouching, with automated Python FastAPI delivery for catalogs of any size."
+        description="The same pipeline behind ClippingBD's enterprise workflow, manual hand-drawn clipping paths, ghost mannequin, and studio retouching, with automated Python FastAPI delivery for catalogs of any size."
         badges={
           <>
             <span className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3.5 py-2 font-mono text-[12px] text-accent">
               <StudioIcon size={16} /> FROM $0.25 / IMAGE
             </span>
             <span className="flex items-center gap-2 rounded-full border border-accent-emerald/30 bg-accent-emerald/10 px-3.5 py-2 font-mono text-[12px] text-accent-emerald">
-              <Clock size={14} strokeWidth={2} /> FREE TRIAL — 6H DELIVERY
+              <Clock size={14} strokeWidth={2} /> FREE TRIAL, 6H DELIVERY
             </span>
           </>
         }
       />
 
-      {/* Service Gallery — Specialized Mastery */}
+      {/* Service Gallery: Specialized Mastery */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <Reveal>
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
@@ -89,7 +89,7 @@ export default function StudioPage() {
             Every niche. One precision standard.
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
-            From diamond-level jewelry masking to apparel ghost mannequin workflows —
+            From diamond-level jewelry masking to apparel ghost mannequin workflows, 
             switch categories to see the exact before/after our senior retouchers deliver
             for your vertical. Hand-drawn paths. Zero auto-select. Marketplace-ready.
           </p>
@@ -123,7 +123,7 @@ export default function StudioPage() {
         </Reveal>
       </section>
 
-      {/* Live retouch pipeline — n8n-style node graph */}
+      {/* Live retouch pipeline: n8n-style node graph */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <Reveal>
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
@@ -133,7 +133,7 @@ export default function StudioPage() {
             Watch a batch travel the line.
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
-            The cyan pulse shows exactly where your images are right now — from
+            The cyan pulse shows exactly where your images are right now, from
             raw upload to marketplace-ready delivery. Drag nodes to rearrange,
             or wire your own hand-offs between the dots.
           </p>
@@ -158,7 +158,7 @@ export default function StudioPage() {
             Price your catalog in 10 seconds.
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-secondary">
-            Pick a service and set your monthly volume — volume discounts apply
+            Pick a service and set your monthly volume, volume discounts apply
             automatically (5% from 100, 10% from 500, up to 20% from 2,000
             images/month).
           </p>
@@ -184,7 +184,7 @@ export default function StudioPage() {
               ))}
               <li className="flex items-start gap-2.5 text-sm leading-relaxed text-secondary">
                 <ShieldCheck size={17} strokeWidth={1.75} className="mt-0.5 shrink-0 text-accent-emerald" />
-                Volume discounts from 500 images/month — ask for the agency rate card.
+                Volume discounts from 500 images/month, ask for the agency rate card.
               </li>
             </ul>
           </Reveal>

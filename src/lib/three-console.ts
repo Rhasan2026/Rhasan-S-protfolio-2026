@@ -31,7 +31,7 @@ export function installThreeConsoleFilter() {
         typeof message === "string" &&
         FILTERED_MESSAGES.some((m) => message.includes(m))
       ) {
-        return; // benign R3F-internal deprecation — drop it
+        return; // benign R3F-internal deprecation, drop it
       }
       const fn = level === "error" ? console.error : console.warn;
       fn(message, ...rest);

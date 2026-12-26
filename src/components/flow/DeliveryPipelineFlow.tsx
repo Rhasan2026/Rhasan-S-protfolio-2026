@@ -8,7 +8,7 @@ import GlassNode, { type GlassNodeData } from "./GlassNode";
 const nodeTypes: NodeTypes = { glass: GlassNode };
 
 /**
- * HOME — "How a build actually ships."
+ * HOME: "How a build actually ships."
  * The studio delivery pipeline as an n8n-style workflow:
  * one brief in, three parallel engineering tracks, one maintained launch out.
  */
@@ -88,7 +88,7 @@ export default function DeliveryPipelineFlow() {
       initialNodes={initialNodes}
       initialEdges={initialEdges}
       nodeTypes={nodeTypes}
-      ariaLabel="RhasanStudio delivery pipeline — interactive workflow graph. Drag nodes to rearrange, drag between the dots to wire your own stages."
+      ariaLabel="RhasanStudio delivery pipeline, interactive workflow graph. Drag nodes to rearrange, drag between the dots to wire your own stages."
       className="h-[520px] sm:h-[620px]"
     />
   );

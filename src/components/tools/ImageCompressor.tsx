@@ -24,7 +24,7 @@ function fmt(bytes: number) {
 
 /**
  * 100% client-side HTML5 Canvas image compressor & PNG/JPG → WebP converter.
- * Zero server cost — everything runs in your browser.
+ * Zero server cost: everything runs in your browser.
  */
 export default function ImageCompressor() {
   const [items, setItems] = useState<Item[]>([]);
@@ -34,12 +34,12 @@ export default function ImageCompressor() {
   const inputRef = useRef<HTMLInputElement>(null);
   const itemsRef = useRef<Item[]>([]);
 
-  // Keep the ref in sync via effect (no ref access during render).
+ // Keep the ref in sync via effect (no ref access during render).
   useEffect(() => {
     itemsRef.current = items;
   }, [items]);
 
-  // Revoke every remaining blob URL when the tool unmounts (no leaks).
+ // Revoke every remaining blob URL when the tool unmounts (no leaks).
   useEffect(() => {
     return () => {
       itemsRef.current.forEach((i) => URL.revokeObjectURL(i.blobUrl));
@@ -75,7 +75,7 @@ export default function ImageCompressor() {
         });
         bitmap.close?.();
       } catch {
-        // skip unreadable file
+ // skip unreadable file
       }
     }
     setItems((prev) => [...next, ...prev]);
@@ -219,7 +219,7 @@ export default function ImageCompressor() {
         className="group flex items-center justify-between gap-4 rounded-2xl border border-accent/30 bg-accent/[0.06] px-5 py-4 text-sm transition-colors hover:bg-accent/[0.12]"
       >
         <span className="text-secondary">
-          Running an e-commerce store? Get <span className="font-semibold text-primary">3 images professionally edited free</span> — hand-drawn clipping paths included.
+          Running an e-commerce store? Get <span className="font-semibold text-primary">3 images professionally edited free</span>, hand-drawn clipping paths included.
         </span>
         <ArrowRight size={17} strokeWidth={2.2} className="shrink-0 text-accent transition-transform duration-200 group-hover:translate-x-1" />
       </Link>

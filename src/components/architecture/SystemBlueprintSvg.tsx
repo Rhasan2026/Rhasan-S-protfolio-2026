@@ -1,5 +1,5 @@
 /**
- * Clean vector system blueprint for the interactive Architecture showcase.
+ * Clean vector system blueprint for the interactive Architecture diagram.
  * Pure SVG so it stays crisp at any zoom and renders during SSR.
  */
 export default function SystemBlueprintSvg() {

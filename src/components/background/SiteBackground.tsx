@@ -24,13 +24,13 @@ import {
   updateSkySettings,
 } from "@/lib/sky-settings";
 /**
- * SiteBackground — the living, fully interactive atmosphere behind every page.
+ * SiteBackground: the living, fully interactive atmosphere behind every page.
  *
  *  - dual-theme 3D sky: Obsidian Midnight (brand) or Calm Sky & Gradient Sea,
  *  - randomized star density / aurora intensity / flight speed per visit
  *    (the site never looks exactly the same twice),
- *  - a floating SkyConsole so every visitor can tune the sky live —
- *    theme, stars, speed, aurora and parallax — persisted to localStorage,
+ *  - a floating SkyConsole so every visitor can tune the sky live: 
+ *    theme, stars, speed, aurora and parallax: persisted to localStorage,
  *  - mobile-aware star budget + cinematic grain & vignette overlays that
  *    adapt to the active theme.
  *
@@ -38,12 +38,12 @@ import {
  * only the console is interactive.
  */
 export default function SiteBackground() {
-  // The sky settings live in a tiny external store (localStorage-backed)
-  // consumed through useSyncExternalStore: the server renders fixed
-  // defaults, hydration matches perfectly, and saved preferences (or a
-  // fresh randomized atmosphere for first-time visitors) swap in right
-  // after mount — the canvas damps every parameter, so the cross-fade is
-  // buttery.
+ // The sky settings live in a tiny external store (localStorage-backed)
+ // consumed through useSyncExternalStore: the server renders fixed
+ // defaults, hydration matches perfectly, and saved preferences (or a
+ // fresh randomized atmosphere for first-time visitors) swap in right
+ // after mount: the canvas damps every parameter, so the cross-fade is
+ // buttery.
   const settings = useSyncExternalStore(
     subscribeSkySettings,
     getSkySnapshot,
@@ -51,8 +51,8 @@ export default function SiteBackground() {
   );
   const mounted = useMounted();
 
-  // Theme-aware CSS hook — flips gradient text tones & secondary text for
-  // the daybreak sky via `html.sky-light` overrides in globals.css.
+ // Theme-aware CSS hook: flips gradient text tones & secondary text for
+ // the daybreak sky via `html.sky-light` overrides in globals.css.
   useEffect(() => {
     document.documentElement.classList.toggle("sky-light", settings.theme === "light");
   }, [settings.theme]);
@@ -72,13 +72,13 @@ export default function SiteBackground() {
           />
         )}
 
-        {/* Cinematic film grain — softer on the light sky */}
+        {/* Cinematic film grain: softer on the light sky */}
         <div
           className="grain-overlay"
           style={isDark ? undefined : { opacity: 0.03, mixBlendMode: "multiply" }}
         />
 
-        {/* Daybreak veil (light theme) — a dusk-toned translucency that keeps
+        {/* Daybreak veil (light theme): a dusk-toned translucency that keeps
             every obsidian-designed headline, paragraph and card perfectly
             readable while the calm sky, sun bloom and gradient seas glow
             through. The result: a bright "sunrise over the sea" atmosphere
@@ -93,7 +93,7 @@ export default function SiteBackground() {
           />
         )}
 
-        {/* Vignette — keeps edges dark and content centered (midnight),
+        {/* Vignette: keeps edges dark and content centered (midnight),
             a slate frame on the daybreak sky. */}
         <div
           className="absolute inset-0"

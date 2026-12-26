@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/layout/ScrollProgress";
@@ -30,13 +31,13 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rhasanstudio.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "RhasanStudio — Full-Stack Web, Rust & AI SaaS Engineering + Visual Studio",
+    default: "RhasanStudio, Full-Stack Web, Rust & AI SaaS Engineering + Visual Studio",
     template: "%s | RhasanStudio",
   },
   description:
-    "Full-stack developer studio in Chirirbandar, Dinajpur, Bangladesh (Rhasan@dev). Next.js web apps, AI/RAG SaaS, Rust, Three.js, SEO/GEO/AEO and $0.25/image editing from $650 — 60-day warranty.",
+    "Full-stack developer studio in Chirirbandar, Dinajpur, Bangladesh (Rhasan@dev). Next.js web apps, AI/RAG SaaS, Rust, Three.js, SEO/GEO/AEO and $0.25/image editing from $650, 60-day warranty.",
   keywords: [
     "full-stack development agency",
     "Next.js agency",
@@ -69,14 +70,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "RhasanStudio",
-    title: "RhasanStudio — From Pixel-Perfect Visuals to Production AI, Rust & REA Systems",
+    title: "RhasanStudio | From Pixel-Perfect Visuals to Production AI, Rust & REA Systems",
     description:
-      "Full-stack web, Rust high-concurrency backends, AI/RAG SaaS, 3D experiences, SEO/GEO/AEO & high-volume image post-production — backed by a 60-day free maintenance guarantee.",
+      "Full-stack web, Rust high-concurrency backends, AI/RAG SaaS, 3D experiences, SEO/GEO/AEO & high-volume image post-production, backed by a 60-day free maintenance guarantee.",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "RhasanStudio — Web, Rust, AI SaaS & Visual Studio",
+    title: "RhasanStudio | Web, Rust, AI SaaS & Visual Studio",
     description:
       "Fixed-price builds from $650 to $20,000 with 2 months free maintenance.",
   },
@@ -102,7 +103,7 @@ export default function RootLayout({
       className={`${jakarta.variable} ${inter.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col">
-        {/* Living 3D sky behind every page — stars, aurora seas, meteors */}
+        {/* Living 3D sky behind every page: stars, aurora seas, meteors */}
         <SiteBackground />
         <ScrollProgress />
         <JsonLdSchema />

@@ -34,7 +34,7 @@ export default function FreeTrialForm() {
         if (res.ok) {
           setFeedback({
             ok: true,
-            msg: "Trial received — upload instructions are on the way. Your 3 edited images will arrive within 6 hours.",
+            msg: "Trial received, upload instructions are on the way. Your 3 edited images will arrive within 6 hours.",
           });
           setName("");
           setEmail("");
@@ -46,7 +46,7 @@ export default function FreeTrialForm() {
       } catch {
         setFeedback({
           ok: false,
-          msg: "Network error — your trial request could not be sent. Please try again or email us directly.",
+          msg: "Network error, your trial request could not be sent. Please try again or email us directly.",
         });
       }
     });
@@ -58,7 +58,7 @@ export default function FreeTrialForm() {
   return (
     <form onSubmit={onSubmit} className="bento-card rounded-2xl p-6 sm:p-8">
       <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-primary">
-        Test our quality first — 3 images, 100% free.
+        Test our quality first, 3 images, 100% free.
       </h3>
       <p className="mt-2 flex items-center gap-2 text-[13px] text-secondary">
         <Clock size={14} strokeWidth={1.75} className="text-accent" />
@@ -112,7 +112,7 @@ export default function FreeTrialForm() {
       <input
         value={link}
         onChange={(e) => setLink(e.target.value)}
-        placeholder="Sample image link (Drive / WeTransfer — optional)"
+        placeholder="Sample image link (Drive / WeTransfer, optional)"
         aria-label="Sample image link, optional"
         className={`mt-3 ${inputCls}`}
       />
@@ -120,7 +120,7 @@ export default function FreeTrialForm() {
         required
         value={instructions}
         onChange={(e) => setInstructions(e.target.value)}
-        placeholder="Instructions — background color, deadline, marketplace (Amazon / Shopify…)"
+        placeholder="Instructions, background color, deadline, marketplace (Amazon / Shopify…)"
         aria-label="Instructions"
         rows={3}
         className={`mt-3 resize-none ${inputCls}`}

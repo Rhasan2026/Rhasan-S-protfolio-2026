@@ -11,12 +11,12 @@ import {
 } from "@/lib/sky-settings";
 
 /**
- * ThemeToggle — the navbar's light/dark switch.
+ * ThemeToggle: the navbar's light/dark switch.
  *
  * It is a second UI surface for the SAME sky settings store that drives the
  * living 3D background and the SkyConsole: dark = "Obsidian Midnight",
- * light = "Calm Sky & Gradient Seas". Tapping here flips the whole site —
- * canvas, CSS tokens, gradient text and the console's segmented control —
+ * light = "Calm Sky & Gradient Seas". Tapping here flips the whole site: 
+ * canvas, CSS tokens, gradient text and the console's segmented control: 
  * from one atmosphere to the other in a single motion.
  */
 export default function ThemeToggle() {
@@ -26,12 +26,12 @@ export default function ThemeToggle() {
     getServerSkySnapshot,
   ).theme;
 
-  // The SiteBackground applies `html.sky-light` on mount; make sure the
-  // class is present even before the first sky-settings publish lands.
+ // The SiteBackground applies `html.sky-light` on mount; make sure the
+ // class is present even before the first sky-settings publish lands.
   useEffect(() => {
     document.documentElement.classList.toggle("sky-light", theme === "light");
 
-    // Keep the mobile browser chrome in sync with the manual theme toggle.
+ // Keep the mobile browser chrome in sync with the manual theme toggle.
     const meta =
       document.querySelector('meta[name="theme-color"]') ??
       document.createElement("meta");

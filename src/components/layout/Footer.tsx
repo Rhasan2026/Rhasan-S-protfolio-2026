@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
+import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/site";
 import { Mail, MapPin, ShieldCheck } from "lucide-react";
 import { GithubIcon, FacebookIcon } from "@/components/brand/BrandIcons";
 import { SOLUTIONS } from "@/lib/solutions";
@@ -26,7 +27,7 @@ const COMPANY_LINKS = [
 export default function Footer() {
   return (
     <footer className="relative mt-24 overflow-hidden">
-      {/* Aurora hairline — the footer's luminous roofline */}
+      {/* Aurora hairline: the footer's luminous roofline */}
       <div className="hairline-glow absolute inset-x-0 top-0" aria-hidden />
 
       <div className="border-t border-border-subtle bg-card/40">
@@ -36,7 +37,7 @@ export default function Footer() {
             <div>
               <Logo size={34} />
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-secondary">
-                From Pixel-Perfect Visuals to Production AI, Rust &amp; REA Systems —
+                From Pixel-Perfect Visuals to Production AI, Rust &amp; REA Systems, 
                 full-stack engineering and creative post-production for ambitious teams.
               </p>
               <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-accent-emerald/25 bg-accent-emerald/10 px-3 py-1.5 font-mono text-[11px] text-accent-emerald">
@@ -110,13 +111,13 @@ export default function Footer() {
               <ul className="mt-4 space-y-3 text-sm">
                 <li>
                   <a
-                    href="mailto:rbkhan00009@gmail.com"
+                    href={`mailto:${CONTACT_EMAIL}`}
                     className="group flex items-center gap-2.5 text-secondary transition-colors hover:text-accent"
                   >
                     <span className="icon-glass h-8 w-8 shrink-0 rounded-full">
                       <Mail size={14} strokeWidth={1.75} />
                     </span>
-                    rbkhan00009@gmail.com
+                    {CONTACT_EMAIL}
                   </a>
                 </li>
                 <li>
@@ -164,7 +165,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <a
-                    href="https://wa.me/8801774471120"
+                    href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-mono text-[13px] text-accent transition-colors hover:text-cyan-300"
@@ -178,16 +179,15 @@ export default function Footer() {
 
           <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border-subtle pt-6 sm:flex-row">
             <p className="font-mono text-xs text-muted">
-              © 2026 Rhasan@dev (RhasanStudio) — Rakibul Hasan. All rights reserved.
+              © 2026 Rhasan@dev (RhasanStudio), Rakibul Hasan. All rights reserved.
             </p>
-            <p className="flex items-center gap-2 font-mono text-xs text-muted">
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-emerald" />
-              All systems operational · Built with Next.js 16 + Rust
+            <p className="font-mono text-xs text-muted">
+              Built with Next.js 16 + Rust
             </p>
           </div>
         </div>
 
-        {/* Giant watermark — the brand burned into the obsidian floor */}
+        {/* Giant watermark: the brand burned into the obsidian floor */}
         <div
           aria-hidden
           className="footer-watermark pointer-events-none -mb-[0.23em] select-none px-4 text-center font-display text-[15vw] leading-none tracking-[-0.04em] sm:text-[12vw] lg:text-[10.5vw]"

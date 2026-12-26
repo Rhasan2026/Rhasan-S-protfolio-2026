@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import FinalCta from "@/components/ui/FinalCta";
 import { PageHero } from "@/components/dynamic/DynamicLayouts";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import AiImageGenerator from "@/components/tools/AiImageGenerator";
 import EbookVault from "@/components/tools/EbookVault";
 import ImageCompressor from "@/components/tools/ImageCompressor";
@@ -9,14 +9,14 @@ import ToolsNetworkFlow from "@/components/flow/ToolsNetworkFlow";
 import { Sparkles, BookOpen, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Free Tools — AI Image Generator, E-Books & WebP Optimizer",
+  title: "Free Tools | AI Image Generator, E-Books & WebP Optimizer",
   description:
     "Three genuinely free tools: an AI image generator with style presets and instant PNG download, three engineering e-books (Full-Stack + RAG SaaS, SEO/GEO/AEO, Rust & Three.js), and a 100% browser-based image-to-WebP optimizer. No sign-up required.",
   alternates: { canonical: "/free-tools" },
   openGraph: {
-    title: "RhasanStudio Free Tools — AI Image Generator, E-Books & WebP Optimizer",
+    title: "RhasanStudio Free Tools | AI Image Generator, E-Books & WebP Optimizer",
     description:
-      "Free AI image generation, engineering e-books and a browser WebP converter — no sign-up required.",
+      "Free AI image generation, engineering e-books and a browser WebP converter, no sign-up required.",
     url: "/free-tools",
   },
 };
@@ -25,7 +25,7 @@ const SECTIONS = [
   {
     icon: Sparkles,
     label: "Free AI Image Generator",
-    desc: "Prompt it, style it, download the PNG — powered by the same multi-model gateway used in client SaaS builds.",
+    desc: "Prompt it, style it, download the PNG, powered by the same multi-model gateway used in client SaaS builds.",
   },
   {
     icon: BookOpen,
@@ -35,7 +35,7 @@ const SECTIONS = [
   {
     icon: Zap,
     label: "Browser Image Optimizer & WebP Converter",
-    desc: "Batch-compress PNG/JPG to WebP entirely on your device — zero uploads, zero server cost, instant downloads.",
+    desc: "Batch-compress PNG/JPG to WebP entirely on your device, zero uploads, zero server cost, instant downloads.",
   },
 ];
 
@@ -43,13 +43,13 @@ export default function FreeToolsPage() {
   return (
     <div className="bg-dot-grid">
       <PageHero
-        eyebrow="/ Free Tools — No Sign-Up Required"
+        eyebrow="/ Free Tools, No Sign-Up Required"
         title="Useful tools first."
         accentTitle="Pitches second."
-        description="The same engines that power our client platforms — unlocked for free. If they save you time, imagine what a full build would do."
+        description="The same engines that power our client platforms, unlocked for free. If they save you time, imagine what a full build would do."
       />
 
-      {/* Tools network — n8n-style hub-and-spoke graph */}
+      {/* Tools network: n8n-style hub-and-spoke graph */}
       <section className="mx-auto max-w-6xl px-4 pb-4 pt-6 sm:px-6">
         <Reveal>
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
@@ -59,7 +59,7 @@ export default function FreeToolsPage() {
             You&apos;re the hub. <span className="text-gradient-brand">Connect anything.</span>
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
-            The graph below is fully live — drag any node, and drag from one
+            The graph below is fully live, drag any node, and drag from one
             connector dot to another to sketch the automation you&apos;d want
             built around these tools. It works like n8n: you wire it, we ship it.
           </p>

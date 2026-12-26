@@ -1,7 +1,7 @@
 import { Briefcase, CalendarCheck, Cpu, Gauge } from "lucide-react";
 
 /**
- * TrustStrip — compact social-proof band shared by content pages.
+ * TrustStrip: compact social-proof band shared by content pages.
  *
  * Values are identical to the home hero's TRUST_ITEMS so every surface tells
  * the same story: 20+ apps shipped, 26+ AI models integrated, 100/100 Core Web

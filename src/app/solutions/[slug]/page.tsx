@@ -5,10 +5,11 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { SOLUTIONS, getSolution } from "@/lib/solutions";
+import { SITE_URL } from "@/lib/site";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Reveal, WordReveal } from "@/components/motion/Reveal";
+import { Reveal, WordReveal } from "@/components/dynamic/DynamicLayouts";
 
-const SITE = "https://rhasanstudio.com";
+const SITE = SITE_URL;
 
 export function generateStaticParams() {
   return SOLUTIONS.map((s) => ({ slug: s.slug }));
@@ -149,7 +150,7 @@ async function SolutionContent({
         </div>
       </section>
 
-      {/* FAQ — matches the FAQPage JSON-LD above (AEO) */}
+      {/* FAQ: matches the FAQPage JSON-LD above (AEO) */}
       <section className="mx-auto max-w-6xl px-4 pb-4 sm:px-6">
         <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
           / Answers
@@ -170,7 +171,7 @@ async function SolutionContent({
         </div>
       </section>
 
-      {/* Internal links — programmatic SEO mesh */}
+      {/* Internal links: programmatic SEO mesh */}
       <section className="mx-auto max-w-6xl px-4 pb-8 pt-8 sm:px-6">
         <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">
           Explore more solutions
@@ -193,7 +194,7 @@ async function SolutionContent({
 }
 
 /**
- * Route shell — the URL data (params) is consumed inside a Suspense
+ * Route shell: the URL data (params) is consumed inside a Suspense
  * boundary so Next.js can flush the shell instantly during navigation
  * (Next 16 instant-navigation requirement; the content itself is still
  * fully prerendered per generateStaticParams).

@@ -29,7 +29,7 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // A11y: Escape dismisses the mobile drawer.
+ // A11y: Escape dismisses the mobile drawer.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -39,7 +39,7 @@ export default function Navbar() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // Lock body scroll while the mobile drawer is open.
+ // Lock body scroll while the mobile drawer is open.
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -49,8 +49,8 @@ export default function Navbar() {
     };
   }, [open]);
 
-  // Close the drawer whenever the route changes — adjusted during render
-  // (React's recommended pattern; avoids a cascading effect render).
+ // Close the drawer whenever the route changes: adjusted during render
+ // (React's recommended pattern; avoids a cascading effect render).
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
@@ -59,7 +59,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
-      {/* Gradient hairline shell — a 1px aurora outline that intensifies
+      {/* Gradient hairline shell: a 1px aurora outline that intensifies
           once the user scrolls. The nav floats inside it. */}
       <motion.div
         initial={{ y: -24, opacity: 0 }}
@@ -79,7 +79,7 @@ export default function Navbar() {
         >
           <Link
             href="/"
-            aria-label="Rhasan@dev (RhasanStudio) — home"
+            aria-label="Rhasan@dev (RhasanStudio), home"
             className="shrink-0 transition-transform duration-300 hover:scale-[1.04] active:scale-[0.98]"
           >
             <Logo size={32} />
@@ -106,7 +106,7 @@ export default function Navbar() {
                       />
                     )}
                     <span className="relative z-10">{link.label}</span>
-                    {/* Hover glow dot — pops in beneath inactive links */}
+                    {/* Hover glow dot: pops in beneath inactive links */}
                     {!active && (
                       <span
                         aria-hidden
@@ -152,11 +152,11 @@ export default function Navbar() {
         </nav>
       </motion.div>
 
-      {/* Mobile drawer — scrim + glass panel with staggered link entrance */}
+      {/* Mobile drawer: scrim + glass panel with staggered link entrance */}
       <AnimatePresence>
         {open && (
           <>
-            {/* Full-screen scrim — isolates the drawer from page content */}
+            {/* Full-screen scrim: isolates the drawer from page content */}
             <motion.button
               type="button"
               initial={{ opacity: 0 }}

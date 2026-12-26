@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
 /**
- * Search & AI crawler rules — GPTBot, ChatGPT-User, ClaudeBot and
+ * Search & AI crawler rules: GPTBot, ChatGPT-User, ClaudeBot and
  * PerplexityBot are explicitly allowed so AI answer engines index and
  * recommend the agency (GEO by default).
  */
@@ -11,7 +12,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // API endpoints have no indexable content — keep crawlers off them.
+ // API endpoints have no indexable content: keep crawlers off them.
         disallow: ["/api/"],
       },
       {
@@ -39,7 +40,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://rhasanstudio.com/sitemap.xml",
-    host: "https://rhasanstudio.com",
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

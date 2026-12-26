@@ -5,8 +5,9 @@
  */
 
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL, CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/site";
 
-const SITE = "https://rhasanstudio.com";
+const SITE = SITE_URL;
 
 export const organization = {
   "@context": "https://schema.org",
@@ -15,10 +16,10 @@ export const organization = {
   name: "RhasanStudio",
   alternateName: "Rhasan Studio",
   description:
-    "Full-stack web engineering, AI/RAG SaaS, Rust & REA real-time systems, Three.js 3D experiences, SEO/GEO/AEO growth, and high-volume image post-production — from pixel-perfect visuals to production AI.",
+    "Full-stack web engineering, AI/RAG SaaS, Rust & REA real-time systems, Three.js 3D experiences, SEO/GEO/AEO growth, and high-volume image post-production, from pixel-perfect visuals to production AI.",
   url: SITE,
-  email: "rbkhan00009@gmail.com",
-  telephone: "+880-1774-471120",
+  email: CONTACT_EMAIL,
+  telephone: CONTACT_PHONE,
   priceRange: "$0.25 - $20000",
   founder: {
     "@type": "Person",
@@ -36,7 +37,7 @@ export const organization = {
   },
   geo: {
     "@type": "GeoCoordinates",
-    // Business pin: DevVortex Global (Bangladesh), Chirirbandar, Dinajpur.
+ // Business pin: DevVortex Global (Bangladesh), Chirirbandar, Dinajpur.
     latitude: 25.64583,
     longitude: 88.77866,
   },
@@ -86,8 +87,8 @@ export const person = {
   name: "Rakibul Hasan",
   alternateName: "Rhasan@dev",
   jobTitle: "Senior Full-Stack Developer, AI/RAG Systems Architect & Studio Lead",
-  email: "mailto:rbkhan00009@gmail.com",
-  telephone: "+880-1774-471120",
+  email: `mailto:${CONTACT_EMAIL}`,
+  telephone: CONTACT_PHONE,
   image: `${SITE}/images/rakibul-hasan.png`,
   url: `${SITE}/about`,
   worksFor: { "@type": "Organization", name: "RhasanStudio" },
@@ -100,7 +101,7 @@ export const person = {
   },
   alumniOf: {
     "@type": "CollegeOrUniversity",
-    name: "United International University (UIU), Dhaka — BSc in Computer Science & Engineering",
+    name: "United International University (UIU), Dhaka, BSc in Computer Science & Engineering",
   },
   sameAs: [
     "https://github.com/rbkhan007",
@@ -126,7 +127,7 @@ export const person = {
 };
 
 /**
- * FAQ items — single source for the FAQPage structured data below AND the
+ * FAQ items: single source for the FAQPage structured data below AND the
  * visible FAQ section on the home page (src/components/home/FaqSection.tsx).
  * Google requires FAQ rich results to mirror visible content, so the two
  * must never diverge.
@@ -134,7 +135,7 @@ export const person = {
 export const FAQ_ITEMS: { q: string; a: string }[] = [
   {
     q: "What does the 60-day free maintenance warranty include?",
-    a: "Every web and software tier includes 2 full months of free post-launch maintenance: bug fixes, uptime monitoring, dependency security patches, and minor content or styling tweaks — at no extra cost.",
+    a: "Every web and software tier includes 2 full months of free post-launch maintenance: bug fixes, uptime monitoring, dependency security patches, and minor content or styling tweaks, at no extra cost.",
   },
   {
     q: "How much does RhasanStudio charge?",
@@ -142,7 +143,7 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: "Who owns the code after the project is delivered?",
-    a: "You do — 100%. All source code, designs, and infrastructure configuration are handed over in your own Git repositories with full documentation on delivery.",
+    a: "You do, 100%. All source code, designs, and infrastructure configuration are handed over in your own Git repositories with full documentation on delivery.",
   },
   {
     q: "How fast is the turnaround for image post-production?",
@@ -150,11 +151,11 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: "Can I test the studio quality before paying?",
-    a: "Yes — the studio offers 3 images edited completely free within 6 hours via the free trial form, covering hand-drawn clipping paths, ghost mannequin, or retouching.",
+    a: "Yes, the studio offers 3 images edited completely free within 6 hours via the free trial form, covering hand-drawn clipping paths, ghost mannequin, or retouching.",
   },
   {
     q: "Where is RhasanStudio located, and who is Rhasan@dev?",
-    a: "RhasanStudio is led by Rakibul Hasan (Rhasan@dev), a full-stack developer based in Chirirbandar, Dinajpur 5240, Bangladesh. He works directly with clients in Bangladesh and worldwide remotely — no middlemen, no handoffs.",
+    a: "RhasanStudio is led by Rakibul Hasan (Rhasan@dev), a full-stack developer based in Chirirbandar, Dinajpur 5240, Bangladesh. He works directly with clients in Bangladesh and worldwide remotely, no middlemen, no handoffs.",
   },
 ];
 

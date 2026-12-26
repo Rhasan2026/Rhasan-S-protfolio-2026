@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SOLUTIONS } from "@/lib/solutions";
+import { SITE_URL } from "@/lib/site";
 
-const BASE = "https://rhasanstudio.com";
+const BASE = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [

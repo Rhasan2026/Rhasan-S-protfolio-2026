@@ -4,7 +4,7 @@ import { useRef, type MouseEvent } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, CloudCog } from "lucide-react";
-import { fadeUp, staggerContainer, viewportOnce } from "@/components/motion";
+import { fadeUp, staggerContainer, viewportOnce } from "@/components/dynamic/DynamicLayouts";
 import {
   RustSystemsIcon,
   FullStackIcon,
@@ -15,7 +15,7 @@ import {
 } from "@/components/brand/ServiceIcons";
 
 /**
- * Bento card with a mouse-tracking radial spotlight (350px, cyan 12% —
+ * Bento card with a mouse-tracking radial spotlight (350px, cyan 12%: 
  * rust 12% for Rust systems cards).
  */
 function SpotlightCard({
@@ -84,12 +84,12 @@ export default function BentoCapabilities() {
           One team. Six engineering pillars.
         </motion.h2>
         <motion.p variants={fadeUp} className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
-          Every pillar is delivered production-grade — typed end to end, monitored,
+          Every pillar is delivered production-grade, typed end to end, monitored,
           documented and covered by the 60-day free maintenance warranty.
         </motion.p>
 
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {/* Card 1 — 2 col: Full-Stack SaaS */}
+          {/* Card 1: 2 col: Full-Stack SaaS */}
           <SpotlightCard href="/services" className="sm:col-span-2" label="Full-stack SaaS, web apps and portals">
             <div className="flex items-start justify-between gap-4">
               <FullStackIcon size={44} />
@@ -113,7 +113,7 @@ export default function BentoCapabilities() {
             <span className={CARD_LINK}>Explore software tiers →</span>
           </SpotlightCard>
 
-          {/* Card 2 — Rust & FastAPI (rust variant) */}
+          {/* Card 2: Rust & FastAPI (rust variant) */}
           <SpotlightCard href="/services" rust label="Rust and FastAPI high-speed backends">
             <div className="flex items-start justify-between gap-4">
               <RustSystemsIcon size={44} />
@@ -123,7 +123,7 @@ export default function BentoCapabilities() {
               Rust &amp; FastAPI High-Speed Backends
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-secondary">
-              Memory-safe microservices, CLI tools and WebAssembly workers — with
+              Memory-safe microservices, CLI tools and WebAssembly workers, with
               sub-5ms latency under real concurrency.
             </p>
             <span className={`mt-4 inline-flex items-center gap-2 self-start rounded-lg border border-accent-rust/30 bg-accent-rust/10 px-2.5 py-1 font-mono text-[11px] text-accent-rust`}>
@@ -132,7 +132,7 @@ export default function BentoCapabilities() {
             <span className={`${CARD_LINK} group-hover:text-accent-rust`}>Engineer the core →</span>
           </SpotlightCard>
 
-          {/* Card 3 — AI Agents, RAG & Lead-Gen */}
+          {/* Card 3: AI Agents, RAG & Lead-Gen */}
           <SpotlightCard href="/services" label="AI agents, RAG and lead generation SaaS">
             <div className="flex items-start justify-between gap-4">
               <RagPipelineIcon size={44} />
@@ -155,7 +155,7 @@ export default function BentoCapabilities() {
             <span className={CARD_LINK}>Build the pipeline →</span>
           </SpotlightCard>
 
-          {/* Card 4 — Three.js 3D */}
+          {/* Card 4: Three.js 3D */}
           <SpotlightCard href="/services" label="Three.js 3D interactive web experiences">
             <div className="flex items-start justify-between gap-4">
               <ThreeJsIcon size={44} />
@@ -166,7 +166,7 @@ export default function BentoCapabilities() {
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-secondary">
               WebGL product configurators, shader backgrounds and interactive
-              storytelling — at a locked 60fps with Lighthouse 99+.
+              storytelling, at a locked 60fps with Lighthouse 99+.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {["Three.js", "WebGL", "R3F", "60fps"].map((t) => (
@@ -178,7 +178,7 @@ export default function BentoCapabilities() {
             <span className={CARD_LINK}>Enter the third dimension →</span>
           </SpotlightCard>
 
-          {/* Card 5 — DevOps, Domain & Cloud */}
+          {/* Card 5: DevOps, Domain & Cloud */}
           <SpotlightCard href="/services" label="DevOps, domain and cloud setup">
             <div className="flex items-start justify-between gap-4">
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-subtle bg-elevated">
@@ -191,7 +191,7 @@ export default function BentoCapabilities() {
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-secondary">
               Custom domains, Cloudflare DNS/WAF, Docker, Linux VPS and GitHub
-              Actions CI/CD — provisioned and hardened for you.
+              Actions CI/CD, provisioned and hardened for you.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {["Cloudflare", "Docker", "Linux VPS", "CI/CD"].map((t) => (
@@ -203,7 +203,7 @@ export default function BentoCapabilities() {
             <span className={CARD_LINK}>Ship with confidence →</span>
           </SpotlightCard>
 
-          {/* Card 6 — 2 col: SEO/GEO/AEO + Studio */}
+          {/* Card 6: 2 col: SEO/GEO/AEO + Studio */}
           <SpotlightCard href="/growth" className="sm:col-span-2" label="SEO, GEO and AEO plus pro image studio">
             <div className="flex items-start justify-between gap-4">
               <span className="flex gap-3">
@@ -217,7 +217,7 @@ export default function BentoCapabilities() {
               SEO, GEO &amp; AEO + Pro Image Studio
             </h3>
             <p className="mt-2 max-w-lg text-sm leading-relaxed text-secondary">
-              Rank in Google and get cited by ChatGPT, Gemini and Perplexity — then
+              Rank in Google and get cited by ChatGPT, Gemini and Perplexity, then
               convert with high-volume e-commerce retouching at{" "}
               <span className="font-mono text-[12.5px] text-accent">$0.25/image</span>,
               hand-drawn clipping paths included.

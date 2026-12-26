@@ -4,7 +4,7 @@ import { useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { MoveHorizontal } from "lucide-react";
-import { springDivider } from "@/components/motion";
+import { springDivider } from "@/components/dynamic/DynamicLayouts";
 
 /**
  * Draggable Before/After comparison slider with spring physics
@@ -14,8 +14,8 @@ import { springDivider } from "@/components/motion";
 export default function BeforeAfterSlider({
   beforeImg = "/images/studio-before.jpg",
   afterImg = "/images/studio-after.jpg",
-  beforeLabel = "RAW — BEFORE",
-  afterLabel = "CLIPPED — AFTER",
+  beforeLabel = "RAW, BEFORE",
+  afterLabel = "CLIPPED, AFTER",
 }: {
   beforeImg?: string;
   afterImg?: string;
@@ -53,7 +53,7 @@ export default function BeforeAfterSlider({
       onPointerUp={stop}
       onPointerLeave={stop}
       role="slider"
-      aria-label="Before and after comparison slider — drag to inspect the retouch quality"
+      aria-label="Before and after comparison slider, drag to inspect the retouch quality"
       aria-valuenow={Math.round(pos)}
       aria-valuemin={0}
       aria-valuemax={100}

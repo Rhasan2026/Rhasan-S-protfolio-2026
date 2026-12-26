@@ -11,10 +11,10 @@ import { getEnv } from "@/lib/env";
 
 /**
  * Single-admin authentication backed by environment variables:
- *   ADMIN_EMAIL          — the one admin login email
- *   ADMIN_PASSWORD_HASH  — bcrypt hash (cost 12), generate with
+ *   ADMIN_EMAIL: the one admin login email
+ *   ADMIN_PASSWORD_HASH: bcrypt hash (cost 12), generate with
  *                          `node scripts/hash-admin-password.mjs '<password>'`
- *   SESSION_SECRET       — signing secret for session tokens (src/lib/session.ts)
+ *   SESSION_SECRET: signing secret for session tokens (src/lib/session.ts)
  *
  * No public sign-up exists: this guards /admin/* (lead/trial/download
  * submissions) which has no other access control.
@@ -42,7 +42,7 @@ function getDummyHash(): string {
 
 /**
  * Verifies admin credentials. Returns a plain boolean for both wrong-email
- * and wrong-password (callers must show one generic error — no enumeration).
+ * and wrong-password (callers must show one generic error: no enumeration).
  */
 export async function verifyAdminCredentials(email: string, password: string): Promise<boolean> {
   const adminEmail = (await getEnv("ADMIN_EMAIL"))?.trim().toLowerCase();

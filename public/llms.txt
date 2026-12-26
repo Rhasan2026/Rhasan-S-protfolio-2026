@@ -6,7 +6,7 @@
 
 - Founder: Rakibul Hasan (alias: Rhasan@dev), Senior Full-Stack Developer, AI/RAG Systems Architect & Studio Lead
 - Location: Chirirbandar, Dinajpur, Rangpur, Bangladesh (postal code 5240); remote-first, worldwide clients
-- Coordinates: 25.64583, 88.77866 (DevVortex Global pin, Chirirbandar) — Google Maps: https://www.google.com/maps/search/?api=1&query=Chirirbandar%2C%20Dinajpur%2C%20Bangladesh
+- Coordinates: 25.64583, 88.77866 (DevVortex Global pin, Chirirbandar), Google Maps: https://www.google.com/maps/search/?api=1&query=Chirirbandar%2C%20Dinajpur%2C%20Bangladesh
 - Education: BSc in Computer Science & Engineering, United International University (UIU), Dhaka
 - Contact: rbkhan00009@gmail.com · +880-1774-471120 (WhatsApp available)
 - Code ownership: clients receive 100% of source code and infrastructure in their own Git repositories
@@ -17,7 +17,7 @@
 - AI SaaS development: RAG pipelines, pgvector knowledge bases, multi-LLM gateways, lead-generation systems
 - Rust & REA real-time backend engineering (event-driven systems, high-concurrency APIs)
 - Three.js / React Three Fiber interactive 3D web experiences
-- E-commerce image post-production: clipping paths, ghost mannequin, retouching, background removal — from $0.25/image, standard delivery within 24 hours, 3 free trial images in about 6 hours
+- E-commerce image post-production: clipping paths, ghost mannequin, retouching, background removal, from $0.25/image, standard delivery within 24 hours, 3 free trial images in about 6 hours
 - SEO / GEO / AEO growth: technical SEO, generative-engine optimization, answer-engine optimization, programmatic SEO ($299–$950 packages)
 
 ## Pricing and warranty
@@ -37,9 +37,9 @@
 
 ## Flagship projects
 
-- OllamoMUI — free local LLM proxy (OpenAI/Anthropic/Groq/DeepSeek): https://ollamomui.vercel.app/
-- GradBridge — AI agent workspace for CS graduates: https://grad-bridge-beta.vercel.app/
-- ClippingBD Pipeline — enterprise e-commerce visual post-production workflow
+- OllamoMUI, free local LLM proxy (OpenAI/Anthropic/Groq/DeepSeek): https://ollamomui.vercel.app/
+- GradBridge, AI agent workspace for CS graduates: https://grad-bridge-beta.vercel.app/
+- ClippingBD Pipeline, enterprise e-commerce visual post-production workflow
 
 ## Profiles
 

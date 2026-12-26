@@ -8,18 +8,18 @@ import GlassNode, { type GlassNodeData } from "./GlassNode";
 const nodeTypes: NodeTypes = { glass: GlassNode };
 
 /**
- * FREE TOOLS — "Wire the tools into your workflow."
+ * FREE TOOLS: "Wire the tools into your workflow."
  * A hub-and-spoke graph centered on you. Every tool speaks to the
- * platforms it feeds — and you can draw your own wires between any
+ * platforms it feeds: and you can draw your own wires between any
  * dots, n8n-style, to sketch the automation you want us to build.
  */
 const initialNodes: Node<GlassNodeData>[] = [
   {
     id: "you", type: "glass", position: { x: 300, y: 280 },
-    data: { label: "You", sub: "Start here — drag wires between any dots", icon: User, accent: "accent", badge: "HUB", handles: { source: true, target: true } },
+    data: { label: "You", sub: "Start here, drag wires between any dots", icon: User, accent: "accent", badge: "HUB", handles: { source: true, target: true } },
   },
 
-  // Tools (top)
+ // Tools (top)
   {
     id: "tool-gen", type: "glass", position: { x: 40, y: 20 },
     data: { label: "AI Image Generator", sub: "Prompt → styled 1024px PNG", icon: Sparkles, accent: "accent-indigo", handles: { source: true, target: true } },
@@ -33,7 +33,7 @@ const initialNodes: Node<GlassNodeData>[] = [
     data: { label: "WebP Optimizer", sub: "On-device batch compression", icon: Zap, accent: "accent", handles: { source: true, target: true } },
   },
 
-  // Destinations (bottom)
+ // Destinations (bottom)
   {
     id: "dest-store", type: "glass", position: { x: 40, y: 560 },
     data: { label: "E-Commerce Store", sub: "Amazon · Shopify catalogs", icon: Store, accent: "accent", handles: { source: true, target: true } },
@@ -63,7 +63,7 @@ export default function ToolsNetworkFlow() {
       initialNodes={initialNodes}
       initialEdges={initialEdges}
       nodeTypes={nodeTypes}
-      ariaLabel="Free tools network graph — you at the hub, tools above, destinations below. Drag between any connector dots to sketch your own workflow."
+      ariaLabel="Free tools network graph, you at the hub, tools above, destinations below. Drag between any connector dots to sketch your own workflow."
       className="h-[560px] sm:h-[660px]"
     />
   );

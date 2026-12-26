@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
-import { fadeUp, staggerContainer, viewportOnce } from "@/components/motion";
+import { fadeUp, staggerContainer, viewportOnce } from "@/components/dynamic/DynamicLayouts";
 
 const CASES = [
   {
@@ -57,7 +57,7 @@ export default function CaseStudies() {
             Flagship systems, live in production.
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
-            Not mockups — deployed platforms with real users, real latency budgets
+            Not mockups, deployed platforms with real users, real latency budgets
             and real revenue. Visit each one.
           </motion.p>
 

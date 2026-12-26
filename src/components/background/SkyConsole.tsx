@@ -7,13 +7,13 @@ import { Sparkles, Moon, Sun, RotateCcw } from "lucide-react";
 import type { SkySettings, SkyTheme } from "@/lib/sky-settings";
 
 /**
- * SkyConsole — the visitor-facing cockpit for the living background.
+ * SkyConsole: the visitor-facing cockpit for the living background.
  *
  * A floating glass button (bottom-left) that expands into a compact
  * control card: theme switch (Obsidian Midnight / Calm Sky), live
  * sliders for star density, flight speed and aurora intensity, plus a
  * parallax toggle and reset. Every change propagates to the canvas
- * instantly — stars re-tint in place, speeds cross-fade with damping.
+ * instantly: stars re-tint in place, speeds cross-fade with damping.
  */
 export function SkyConsole({
   settings,
@@ -28,9 +28,9 @@ export function SkyConsole({
   const isDark = settings.theme === "dark";
   const pathname = usePathname();
 
-  // Never leave the panel open across navigation — it would obscure
-  // the next page's first screen. Adjusted during render (React's
-  // recommended pattern; no cascading effect).
+ // Never leave the panel open across navigation: it would obscure
+ // the next page's first screen. Adjusted during render (React's
+ // recommended pattern; no cascading effect).
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
@@ -39,7 +39,7 @@ export function SkyConsole({
 
   return (
     <div className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-[max(1.25rem,env(safe-area-inset-left))] z-40">
-      {/* Mobile scrim — dims content while tuning, tap anywhere to dismiss */}
+      {/* Mobile scrim: dims content while tuning, tap anywhere to dismiss */}
       <AnimatePresence>
         {open && (
           <motion.button
@@ -194,7 +194,7 @@ export function SkyConsole({
           strokeWidth={1.9}
           className={isDark ? "text-accent" : "text-accent-rust"}
         />
-        {/* Gentle attention pulse — first 3 seconds only */}
+        {/* Gentle attention pulse: first 3 seconds only */}
         {!open && (
           <span
             aria-hidden

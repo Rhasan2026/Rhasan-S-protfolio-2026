@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
  * route unless a segment defines its own). Rendered once at build time.
  */
 
-export const alt = "RhasanStudio — From Pixel-Perfect Visuals to Production AI, Rust & REA Systems";
+export const alt = "RhasanStudio, From Pixel-Perfect Visuals to Production AI, Rust & REA Systems";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

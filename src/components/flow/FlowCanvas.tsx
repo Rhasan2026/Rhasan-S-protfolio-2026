@@ -17,7 +17,7 @@ import { useEffect } from "react";
 import "@xyflow/react/dist/style.css";
 
 /**
- * RhasanStudio flow canvas — the shared n8n-like graph surface.
+ * RhasanStudio flow canvas: the shared n8n-like graph surface.
  * Nodes are draggable, handles are connectable (drag from a dot to wire
  * nodes together), edges animate. Every page passes its own nodeTypes.
  */
@@ -39,28 +39,28 @@ export default function FlowCanvas({
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
 
-  // Live flows (e.g. the studio pipeline) push new node/edge arrays on
-  // every stage tick — sync WITHOUT wiping visitor work: user-dragged
-  // positions and user-drawn edges always win over incoming defaults.
+ // Live flows (e.g. the studio pipeline) push new node/edge arrays on
+ // every stage tick: sync WITHOUT wiping visitor work: user-dragged
+ // positions and user-drawn edges always win over incoming defaults.
   useEffect(() => {
     setNodes((nds) =>
       initialNodes.map((n) => {
         const prev = nds.find((p) => p.id === n.id);
-        // Keep the visitor's dragged position; take fresh data/accent styling.
+ // Keep the visitor's dragged position; take fresh data/accent styling.
         return prev ? { ...n, position: prev.position, selected: prev.selected } : n;
       })
     );
   }, [initialNodes, setNodes]);
   useEffect(() => {
     setEdges((eds) => {
-      // Keep edges the visitor drew themselves; refresh the built-in ones.
+ // Keep edges the visitor drew themselves; refresh the built-in ones.
       const custom = eds.filter((e) => !initialEdges.some((ie) => ie.id === e.id));
       return [...initialEdges, ...custom];
     });
   }, [initialEdges, setEdges]);
 
   const onConnect: OnConnect = (connection: Connection) => {
-    // n8n-style wiring: the visitor can draw their own connections.
+ // n8n-style wiring: the visitor can draw their own connections.
     setEdges((eds) =>
       addEdge(
         {
@@ -90,7 +90,7 @@ export default function FlowCanvas({
         fitViewOptions={{ padding: 0.18 }}
         minZoom={0.55}
         maxZoom={1.4}
-        // Don't hijack page scrolling — zoom via pinch/buttons only.
+ // Don't hijack page scrolling: zoom via pinch/buttons only.
         zoomOnScroll={false}
         panOnScroll={false}
         zoomOnPinch

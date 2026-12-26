@@ -40,7 +40,7 @@ export function RustSystemsIcon({ size, ...props }: IconProps) {
   );
 }
 
-/** 2. REA — Real-Time Enterprise Architecture & Recommendation Engine Agents */
+/** 2. REA: Real-Time Enterprise Architecture & Recommendation Engine Agents */
 export function ReaEngineIcon({ size, ...props }: IconProps) {
   return (
     <svg {...base(size)} {...props}>

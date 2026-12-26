@@ -28,18 +28,18 @@ const STYLE_SUFFIX: Record<string, string> = {
  * Uses the configured provider via environment when available and falls back
  * to the built-in sandbox gateway so the tool always works in preview.
  *
- * Abuse guard: 6 generations per 5 minutes per IP — this endpoint proxies a
+ * Abuse guard: 6 generations per 5 minutes per IP: this endpoint proxies a
  * paid API, so per-IP throttling is mandatory (Security Reviewer finding #1).
  */
 export async function POST(req: Request) {
-  // Same hardened IP derivation as the server actions (spoof-resistant).
+ // Same hardened IP derivation as the server actions (spoof-resistant).
   const hdrs = await headers();
   const ip = getClientIp(hdrs);
   if (!rateLimit(`generate-image:${ip}`, 6, 5 * 60 * 1000)) {
     return NextResponse.json(
       {
         ok: false,
-        error: "Generation limit reached (6 per 5 minutes) — take a short break, or hire us for unlimited production pipelines.",
+        error: "Generation limit reached (6 per 5 minutes), take a short break, or hire us for unlimited production pipelines.",
       },
       { status: 429, headers: { "Retry-After": "60" } }
     );
@@ -66,9 +66,9 @@ export async function POST(req: Request) {
 
   try {
     const zai = await ZAI.create();
-    // Hard 60s deadline — never let a slow provider hang the request. The
-    // timer is always cleared so fast generations don't leave dangling
-    // timers holding the request context for a full minute.
+ // Hard 60s deadline: never let a slow provider hang the request. The
+ // timer is always cleared so fast generations don't leave dangling
+ // timers holding the request context for a full minute.
     let deadline: ReturnType<typeof setTimeout> | undefined;
     const timeoutPromise = new Promise<never>((_, reject) => {
       deadline = setTimeout(() => reject(new Error("Generation timed out.")), 60_000);
@@ -93,13 +93,13 @@ export async function POST(req: Request) {
       clearTimeout(deadline);
     }
   } catch (err) {
-    // Log details server-side only — never leak provider internals to clients.
+ // Log details server-side only: never leak provider internals to clients.
     console.error("[generate-image] generation failed:", err);
     return NextResponse.json(
       {
         ok: false,
         error:
-          "The generation gateway is busy right now — please try again in a few seconds.",
+          "The generation gateway is busy right now, please try again in a few seconds.",
       },
       { status: 502 }
     );

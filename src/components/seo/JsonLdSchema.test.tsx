@@ -55,7 +55,7 @@ describe("Person JSON-LD Schema", () => {
   test("has alumniOf from existing version", () => {
     expect(person.alumniOf).toEqual({
       "@type": "CollegeOrUniversity",
-      name: "United International University (UIU), Dhaka — BSc in Computer Science & Engineering",
+      name: "United International University (UIU), Dhaka, BSc in Computer Science & Engineering",
     });
   });
 

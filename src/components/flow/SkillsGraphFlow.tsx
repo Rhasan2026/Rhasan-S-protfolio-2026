@@ -8,17 +8,17 @@ import GlassNode, { type GlassNodeData } from "./GlassNode";
 const nodeTypes: NodeTypes = { glass: GlassNode };
 
 /**
- * ABOUT — the architect's capability map.
+ * ABOUT: the architect's capability map.
  * One founder node at the center; four engineering clusters orbit it,
  * each wired to the concrete technologies inside it.
  */
 const initialNodes: Node<GlassNodeData>[] = [
   {
     id: "founder", type: "glass", position: { x: 300, y: 280 },
-    data: { label: "Rakibul Hasan", sub: "@Rhasan@dev — Founder & Lead Architect", icon: User, accent: "accent", badge: "CORE", handles: { source: true, target: true } },
+    data: { label: "Rakibul Hasan", sub: "@Rhasan@dev, Founder & Lead Architect", icon: User, accent: "accent", badge: "CORE", handles: { source: true, target: true } },
   },
 
-  // Cluster heads
+ // Cluster heads
   {
     id: "cl-fe", type: "glass", position: { x: 40, y: 60 },
     data: { label: "Frontend & 3D", icon: MonitorSmartphone, accent: "accent", handles: { source: true, target: true } },
@@ -36,7 +36,7 @@ const initialNodes: Node<GlassNodeData>[] = [
     data: { label: "DevOps & Search", icon: CloudCog, accent: "accent-emerald", handles: { source: true, target: true } },
   },
 
-  // Leaf technologies
+ // Leaf technologies
   {
     id: "fe-next", type: "glass", position: { x: 0, y: 700 },
     data: { label: "Next.js 16", chip: "React 19", accent: "muted", handles: { target: true, source: true } },
@@ -92,7 +92,7 @@ export default function SkillsGraphFlow() {
       initialNodes={initialNodes}
       initialEdges={initialEdges}
       nodeTypes={nodeTypes}
-      ariaLabel="Founder capability graph — Rakibul Hasan at the center, four engineering clusters wired to the concrete technologies. Drag nodes and wires to explore."
+      ariaLabel="Founder capability graph, Rakibul Hasan at the center, four engineering clusters wired to the concrete technologies. Drag nodes and wires to explore."
       className="h-[560px] sm:h-[680px]"
     />
   );

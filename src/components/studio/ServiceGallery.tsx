@@ -19,7 +19,7 @@ const CATEGORIES = [
     id: "apparel",
     label: "Apparel / Ghost",
     icon: Shirt,
-    desc: "Seamless neck joint and hollow mannequin removal for fashion catalogs.",
+    desc: "Clean neck joint and hollow mannequin removal for fashion catalogs.",
     beforeImg: "/images/studio-before.jpg", // dynamic fallback
     afterImg: "/images/studio-after.jpg",
     beforeLabel: "MANNEQUIN",

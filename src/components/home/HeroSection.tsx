@@ -121,7 +121,7 @@ function SystemPreviewTabs() {
               aria-controls="system-tab-panel"
               tabIndex={isActive ? 0 : -1}
               onKeyDown={(e) => {
-                // ARIA tabs pattern: arrows move + activate, Home/End jump.
+ // ARIA tabs pattern: arrows move + activate, Home/End jump.
                 const idx = TABS.findIndex((x) => x.id === active);
                 let next = idx;
                 if (e.key === "ArrowRight") next = (idx + 1) % TABS.length;
@@ -166,7 +166,7 @@ function SystemPreviewTabs() {
           <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
           <span className="ml-2 font-mono text-[11px] text-muted">
-            {tab.id === "rust" ? "rea-core — zsh" : "rhasan-platform — terminal"}
+            {tab.id === "rust" ? "rea-core, zsh" : "rhasan-platform, terminal"}
           </span>
         </div>
         <AnimatePresence mode="wait">
@@ -252,8 +252,8 @@ export default function HeroSection() {
             From domain &amp; Cloudflare setup to Next.js, Prisma PostgreSQL, RAG
             pipelines and full SEO/GEO/AEO. Fixed-price builds from{" "}
             <span className="font-mono text-[13.5px] text-primary">$650 to $20,000</span>{" "}
-            with <span className="font-semibold text-primary">2 months free maintenance</span>{" "}
-            — and e-commerce post-production from{" "}
+            with <span className="font-semibold text-primary">2 months free maintenance</span>,{" "}
+            and e-commerce post-production from{" "}
             <span className="font-mono text-[13.5px] text-accent">$0.25/image</span>.
           </motion.p>
 
@@ -269,7 +269,7 @@ export default function HeroSection() {
               href="/studio"
               className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-elevated px-5 py-3 text-sm font-semibold text-primary transition-colors duration-200 hover:border-accent/50 hover:text-accent"
             >
-              Try the Studio — 3 Free Images
+              Try the Studio, 3 Free Images
               <ArrowUpRight size={16} strokeWidth={2.2} />
             </a>
           </motion.div>

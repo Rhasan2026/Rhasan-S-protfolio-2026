@@ -33,7 +33,7 @@ export async function loginAction(input: {
     if (!allowed) {
       return {
         ok: false,
-        error: "Too many login attempts — please wait a few minutes and try again.",
+        error: "Too many login attempts, please wait a few minutes and try again.",
       };
     }
 
@@ -42,7 +42,7 @@ export async function loginAction(input: {
 
     const ok = await verifyAdminCredentials(parsed.data.email, parsed.data.password);
     if (!ok) {
-      // Security event log — never log the password or submitted email.
+ // Security event log: never log the password or submitted email.
       console.warn("[auth] failed login attempt", new Date().toISOString());
       return { ok: false, error: GENERIC_ERROR };
     }

@@ -9,6 +9,7 @@ import {
   FileText,
   Clock,
   ShieldCheck,
+  X,
   CheckCircle2
 } from "lucide-react";
 
@@ -274,10 +275,12 @@ export default function StudioEstimator() {
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => setShowExportUI(false)}
+                aria-label="Close export panel"
                 className="rounded-lg p-2 text-muted hover:bg-white/5 hover:text-primary"
               >
-                ✕
+                <X size={18} />
               </button>
             </div>
 

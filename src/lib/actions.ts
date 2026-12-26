@@ -2,6 +2,8 @@
 
 import { z } from "zod";
 import { store } from "@/lib/store";
+import { CONTACT_EMAIL } from "@/lib/site";
+import { EBOOKS } from "@/lib/ebooks";
 import { rateLimitByIp } from "@/lib/rate-limit";
 
 export type ActionResult<T = undefined> =
@@ -13,10 +15,10 @@ async function guard(bucket: string): Promise<string | null> {
   const allowed = await rateLimitByIp(`actions:${bucket}`, 8, 10 * 60 * 1000);
   return allowed
     ? null
-    : "Too many submissions from your network — please try again later or contact us directly by email.";
+    : "Too many submissions from your network, please try again later or contact us directly by email.";
 }
 
-/* ── Quote calculator ──────────────────────────────────────────────────── */
+/* Quote calculator */
 
 const quoteSchema = z.object({
   clientName: z.string().min(2, "Please enter your name.").max(120),
@@ -70,13 +72,13 @@ export async function submitProjectQuote(
     return { ok: true };
   } catch (err) {
     if (err instanceof Error && err.name === "StoreFullError") {
-      return { ok: false, error: "We are at capacity for new quote requests right now — please email us directly at rbkhan00009@gmail.com." };
+      return { ok: false, error: `We are at capacity for new quote requests right now, please email us directly at ${CONTACT_EMAIL}.` };
     }
     return { ok: false, error: "Something went wrong while saving your quote. Please retry." };
   }
 }
 
-/* ── Studio free trial ──────────────────────────────────────────────────── */
+/* Studio free trial */
 
 const trialSchema = z.object({
   clientName: z.string().min(2, "Please enter your name.").max(120),
@@ -87,8 +89,8 @@ const trialSchema = z.object({
   serviceCategory: z.enum(["CLIPPING_PATH", "GHOST_MANNEQUIN", "RETOUCHING"], {
     message: "Pick a service category.",
   }),
-  // http(s) only — never accept javascript:/data:/file: schemes that an admin
-  // dashboard might later render as a link (stored-XSS surface).
+ // http(s) only: never accept javascript:/data:/file: schemes that an admin
+ // dashboard might later render as a link (stored-XSS surface).
   sampleLink: z
     .string()
     .max(500)
@@ -130,19 +132,16 @@ export async function submitFreeTrialImage(
     return { ok: true };
   } catch (err) {
     if (err instanceof Error && err.name === "StoreFullError") {
-      return { ok: false, error: "Trial slots are full right now — please email us directly at rbkhan00009@gmail.com." };
+      return { ok: false, error: `Trial slots are full right now, please email us directly at ${CONTACT_EMAIL}.` };
     }
     return { ok: false, error: "Could not submit your trial request. Please retry." };
   }
 }
 
-/* ── E-book download logging ────────────────────────────────────────────── */
+/* E-book download logging */
 
-const EBOOK_SLUGS = [
-  "fullstack-rag-saas-playbook",
-  "seo-geo-aeo-dominance",
-  "rust-threejs-web-engineering",
-] as const;
+// Single source: catalog lives in src/lib/ebooks.ts (UI + seed share it).
+const EBOOK_SLUGS = EBOOKS.map((e) => e.slug) as unknown as readonly [string, ...string[]];
 
 const ebookSchema = z.object({
   email: z.string().email("Please enter a valid email address.").max(254),
@@ -164,7 +163,7 @@ export async function logEbookDownload(data: {
     return { ok: true };
   } catch (err) {
     if (err instanceof Error && err.name === "StoreFullError") {
-      // Never block the download itself on telemetry capacity.
+ // Never block the download itself on telemetry capacity.
       return { ok: true };
     }
     return { ok: false, error: "Could not log the download. Please retry." };

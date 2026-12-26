@@ -1,5 +1,5 @@
 /**
- * E-book catalog — single source of truth.
+ * E-book catalog: single source of truth.
  * Consumed by the EbookVault UI (src/components/tools/EbookVault.tsx) and
  * mirrored into the `Ebook` table by prisma/seed.ts. The slugs must stay in
  * sync with EBOOK_SLUGS in src/lib/actions.ts (download logging enum).

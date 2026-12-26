@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import FinalCta from "@/components/ui/FinalCta";
 import { PageHero } from "@/components/dynamic/DynamicLayouts";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import { SeoGrowthIcon } from "@/components/brand/ServiceIcons";
 import { Check, ArrowUpRight, Gauge, Bot, MessageSquareQuote } from "lucide-react";
 import SearchVisibilityFlow from "@/components/flow/SearchVisibilityFlow";
 
 export const metadata: Metadata = {
-  title: "SEO, GEO & AEO Search Dominance — from $299",
+  title: "SEO, GEO & AEO Search Dominance | from $299",
   description:
     "Three-layer search visibility: technical & programmatic SEO (99+ Core Web Vitals), Generative Engine Optimization to get cited by ChatGPT, Gemini & Perplexity, and Answer Engine Optimization with FAQ/HowTo JSON-LD. Packages from $299 to $950.",
   alternates: { canonical: "/growth" },
   openGraph: {
-    title: "RhasanStudio Growth — SEO, GEO & AEO Search Dominance",
+    title: "RhasanStudio Growth | SEO, GEO & AEO Search Dominance",
     description:
       "Rank in Google and get cited by AI search engines. Packages from $299 to $950.",
     url: "/growth",
@@ -25,12 +25,12 @@ const LAYERS = [
     title: "1 · Technical & Programmatic SEO",
     accent: "text-accent",
     border: "hover:border-accent/50",
-    text: "Sub-second Core Web Vitals (99+), SSR/ISR architecture, dynamic XML sitemaps, canonical hygiene and automated long-tail landing pages generated from your database — 1,000+ indexable pages with unique value.",
+    text: "Sub-second Core Web Vitals (99+), SSR/ISR architecture, dynamic XML sitemaps, canonical hygiene and automated long-tail landing pages generated from your database, 1,000+ indexable pages with unique value.",
     tags: ["Core Web Vitals 99+", "Dynamic Sitemaps", "1,000+ Programmatic Pages", "SSR/ISR"],
   },
   {
     icon: Bot,
-    title: "2 · GEO — Generative Engine Optimization",
+    title: "2 · GEO | Generative Engine Optimization",
     accent: "text-accent-indigo",
     border: "hover:border-accent-indigo/50",
     text: "Entity grounding, structured citations and authoritative schema content engineered so ChatGPT, Perplexity, Gemini and Claude recommend your brand when they synthesize answers about your category.",
@@ -38,10 +38,10 @@ const LAYERS = [
   },
   {
     icon: MessageSquareQuote,
-    title: "3 · AEO — Answer Engine Optimization",
+    title: "3 · AEO | Answer Engine Optimization",
     accent: "text-accent-emerald",
     border: "hover:border-accent-emerald/50",
-    text: "FAQPage, HowTo and SoftwareApplication JSON-LD schemas designed to capture Google Featured Snippets, People Also Ask boxes and voice search answers — direct question-and-answer formatting that engines quote verbatim.",
+    text: "FAQPage, HowTo and SoftwareApplication JSON-LD schemas designed to capture Google Featured Snippets, People Also Ask boxes and voice search answers, direct question-and-answer formatting that engines quote verbatim.",
     tags: ["FAQPage Schema", "Featured Snippets", "Voice Search", "People Also Ask"],
   },
 ];
@@ -93,7 +93,7 @@ const FAQ = [
   },
   {
     q: "How is AEO different from traditional SEO?",
-    a: "SEO ranks your whole page in a list of links. AEO (Answer Engine Optimization) targets direct answer surfaces — Google Featured Snippets, People Also Ask and voice assistants — by structuring content as precise question-and-answer pairs with matching schema markup, so the engine can lift your answer verbatim.",
+    a: "SEO ranks your whole page in a list of links. AEO (Answer Engine Optimization) targets direct answer surfaces, Google Featured Snippets, People Also Ask and voice assistants, by structuring content as precise question-and-answer pairs with matching schema markup, so the engine can lift your answer verbatim.",
   },
   {
     q: "How long before results appear?",
@@ -101,7 +101,7 @@ const FAQ = [
   },
   {
     q: "Do the growth packages include the 60-day maintenance warranty?",
-    a: "Yes — every growth package includes 60 days of free maintenance on all changes we ship: schema updates, page builds and technical fixes, so your search foundation stays healthy after handover.",
+    a: "Yes, every growth package includes 60 days of free maintenance on all changes we ship: schema updates, page builds and technical fixes, so your search foundation stays healthy after handover.",
   },
 ];
 
@@ -109,10 +109,10 @@ export default function GrowthPage() {
   return (
     <div className="bg-dot-grid">
       <PageHero
-        eyebrow="/ Growth — SEO · GEO · AEO"
+        eyebrow="/ Growth, SEO · GEO · AEO"
         title="Be found in Google."
         accentTitle="Be cited by AI."
-        description="In 2026, buyers ask ChatGPT and Perplexity before they search Google. Winning means dominating all three layers of search visibility — and it starts with engineering, not content mills."
+        description="In 2026, buyers ask ChatGPT and Perplexity before they search Google. Winning means dominating all three layers of search visibility, and it starts with engineering, not content mills."
         badges={<SeoGrowthIcon size={48} />}
       />
 
@@ -140,7 +140,7 @@ export default function GrowthPage() {
         </div>
       </section>
 
-      {/* Visibility funnel — n8n-style node graph */}
+      {/* Visibility funnel: n8n-style node graph */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <Reveal>
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
@@ -169,7 +169,7 @@ export default function GrowthPage() {
       <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         <Reveal>
           <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
-            Growth packages — <span className="font-mono text-2xl">$299 – $950</span>
+            Growth packages, <span className="font-mono text-2xl">$299 – $950</span>
           </h2>
         </Reveal>
         <div className="mt-8 grid gap-4 lg:grid-cols-3">

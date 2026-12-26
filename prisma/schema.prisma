@@ -1,4 +1,4 @@
-// ── RhasanStudio data models (Prisma) ─────────────────────────────────────
+// RhasanStudio data models (Prisma) 
 // Production: Supabase PostgreSQL. DATABASE_URL uses the transaction-mode
 // pooler (port 6543, pgbouncer=true) for app queries; DIRECT_URL uses the
 // session-mode pooler (port 5432) for migrations, which the transaction
@@ -8,9 +8,9 @@
 generator client {
   provider        = "prisma-client-js"
   previewFeatures = ["driverAdapters"]
-  // Library (WASM) engine instead of the binary engine: required so the
-  // driver adapter (pg/Hyperdrive) runs inside Cloudflare Workers, where
-  // binary engine loading (eval/native addons) is unavailable.
+ // Library (WASM) engine instead of the binary engine: required so the
+ // driver adapter (pg/Hyperdrive) runs inside Cloudflare Workers, where
+ // binary engine loading (eval/native addons) is unavailable.
   engineType      = "library"
 }
 
@@ -26,7 +26,7 @@ model ProjectQuote {
   email           String
   whatsapp        String?
   serviceTier     String
-  // JSON-encoded string[] kept as a portable String column — see src/lib/store.ts.
+ // JSON-encoded string[] kept as a portable String column: see src/lib/store.ts.
   selectedModules String
   estimatedBudget Int
   timelineWeeks   Int
@@ -65,7 +65,7 @@ model EbookDownload {
   @@index([downloadedAt])
 }
 
-// ── Catalog tables (seeded from code by prisma/seed.ts) ─────────────────────
+// Catalog tables (seeded from code by prisma/seed.ts) 
 // Mirrors of the canonical content in src/lib/solutions.ts and
 // src/lib/ebooks.ts. The site currently renders statically from code; these
 // tables are the database-side catalog (admin/future CMS) and must be kept

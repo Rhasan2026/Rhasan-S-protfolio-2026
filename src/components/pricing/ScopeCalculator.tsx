@@ -79,14 +79,14 @@ function getDraftSnapshot(): ScopeDraft {
       const raw = localStorage.getItem(SCOPE_DRAFT_KEY);
       if (raw) cachedDraft = JSON.parse(raw) as ScopeDraft;
     } catch {
-      /* corrupt or blocked — fall back to an empty draft */
+      /* corrupt or blocked: fall back to an empty draft */
     }
   }
   return cachedDraft;
 }
 
 /** Server/hydration snapshot: always empty, so SSR and the first client
- *  render are identical — the saved draft swaps in right after mount. */
+ *  render are identical: the saved draft swaps in right after mount. */
 function getServerDraftSnapshot(): ScopeDraft {
   return EMPTY_DRAFT;
 }
@@ -97,7 +97,7 @@ function updateDraft(patch: Partial<ScopeDraft>): void {
   try {
     localStorage.setItem(SCOPE_DRAFT_KEY, JSON.stringify(next));
   } catch {
-    /* storage full/blocked — persistence is best-effort */
+    /* storage full/blocked: persistence is best-effort */
   }
   draftListeners.forEach((listener) => listener());
 }
@@ -114,10 +114,10 @@ function clearDraft(): void {
 }
 
 export default function ScopeCalculator() {
-  // The in-progress scope lives in the localStorage-backed store above:
-  // SSR renders defaults (empty server snapshot) and the saved draft
-  // swaps in right after hydration — no mismatch, no cascading restore
-  // effect, and every change is persisted the moment it happens.
+ // The in-progress scope lives in the localStorage-backed store above:
+ // SSR renders defaults (empty server snapshot) and the saved draft
+ // swaps in right after hydration: no mismatch, no cascading restore
+ // effect, and every change is persisted the moment it happens.
   const draft = useSyncExternalStore(
     subscribeDraft,
     getDraftSnapshot,
@@ -186,7 +186,7 @@ export default function ScopeCalculator() {
       } catch {
         setFeedback({
           ok: false,
-          msg: "Network error — your quote could not be sent. Please try again or email us directly.",
+          msg: "Network error, your quote could not be sent. Please try again or email us directly.",
         });
       }
     });
@@ -300,7 +300,7 @@ export default function ScopeCalculator() {
             required
             value={brief}
             onChange={(e) => setBrief(e.target.value)}
-            placeholder="Project brief — goals, features, references (min. 20 characters)"
+            placeholder="Project brief, goals, features, references (min. 20 characters)"
             aria-label="Project brief"
             rows={4}
             className="w-full resize-none rounded-xl border border-border-subtle bg-elevated px-4 py-3 text-sm text-primary placeholder:text-muted focus:border-accent/60 focus:outline-none"
@@ -356,7 +356,7 @@ export default function ScopeCalculator() {
 
           <div className="mt-5 space-y-2 border-t border-border-subtle pt-4 text-sm">
             <p className="flex justify-between text-secondary">
-              <span>Base — {tier.name}</span>
+              <span>Base, {tier.name}</span>
               <span className="font-mono text-primary">{money(tier.base)}</span>
             </p>
             {selected.map((a) => (
@@ -375,7 +375,7 @@ export default function ScopeCalculator() {
 
           <p className="mt-5 flex items-start gap-2 rounded-xl border border-accent-emerald/25 bg-accent-emerald/10 px-3.5 py-3 text-xs leading-relaxed text-accent-emerald">
             <ShieldCheck size={15} strokeWidth={1.75} className="mt-0.5 shrink-0" />
-            Includes the 60-day free maintenance warranty — bug fixes, uptime
+            Includes the 60-day free maintenance warranty, bug fixes, uptime
             monitoring, security patches &amp; minor tweaks.
           </p>
           <p className="mt-3 font-mono text-[11px] leading-relaxed text-muted">

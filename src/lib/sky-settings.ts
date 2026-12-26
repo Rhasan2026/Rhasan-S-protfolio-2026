@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * SkySettings — shared contract for the site-wide interactive sky system.
+ * SkySettings: shared contract for the site-wide interactive sky system.
  *
  * One settings object drives the live NeonNightSky3D background and the
  * SkyConsole widget. Saved choices persist across visits via localStorage;
@@ -20,7 +20,7 @@ export interface SkySettings {
 
 export const SKY_STORAGE_KEY = "rhasan-sky-settings";
 
-/** Randomized defaults — the atmosphere is subtly unique per visit. */
+/** Randomized defaults: the atmosphere is subtly unique per visit. */
 export function randomSkySettings(): SkySettings {
   if (typeof window === "undefined") {
     return { theme: "dark", stars: 260, speed: 1.1, aurora: 0.8, interactive: true };
@@ -71,7 +71,7 @@ export function saveSkySettings(settings: SkySettings) {
   try {
     window.localStorage.setItem(SKY_STORAGE_KEY, JSON.stringify(settings));
   } catch {
-    /* storage full or blocked — persistence is best-effort */
+    /* storage full or blocked: persistence is best-effort */
   }
 }
 
@@ -79,7 +79,7 @@ export function saveSkySettings(settings: SkySettings) {
 /* External store (consumed via React's useSyncExternalStore)          */
 /* ------------------------------------------------------------------ */
 
-/** Stable server/hydration snapshot — deterministic, so SSR output and the
+/** Stable server/hydration snapshot: deterministic, so SSR output and the
  *  client's first hydration render always match. The real visitor settings
  *  (saved or randomized) swap in right after hydration. */
 const SERVER_DEFAULTS: SkySettings = {

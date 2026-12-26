@@ -6,8 +6,8 @@ import { getEnv } from "@/lib/env";
  * Kept separate from src/lib/auth.ts (bcrypt credential checks) so the
  * Next.js proxy (src/proxy.ts) can verify tokens without pulling in
  * bcrypt or next/headers. The signing secret comes from SESSION_SECRET
- * (minimum 32 characters) via getEnv() — process.env on Node, the
- * Workers env bindings on Cloudflare — and is never hardcoded.
+ * (minimum 32 characters) via getEnv(): process.env on Node, the
+ * Workers env bindings on Cloudflare: and is never hardcoded.
  */
 
 export const SESSION_COOKIE_NAME = "rhasan-admin-session";

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Check, ArrowUpRight, Zap } from "lucide-react";
-import { fadeUp, staggerContainer, viewportOnce } from "@/components/motion";
+import { fadeUp, staggerContainer, viewportOnce } from "@/components/dynamic/DynamicLayouts";
 
 const TIERS = [
   {

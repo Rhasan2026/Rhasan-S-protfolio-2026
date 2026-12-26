@@ -1,5 +1,5 @@
 /**
- * Programmatic SEO catalog — long-tail solution landing pages.
+ * Programmatic SEO catalog: long-tail solution landing pages.
  * Each entry compiles into a fully static /solutions/[slug] page with its own
  * metadata, Service + FAQPage JSON-LD and internal links (GEO/AEO grounding).
  */
@@ -22,11 +22,11 @@ export const SOLUTIONS: Solution[] = [
     slug: "nextjs-development-agency",
     keyword: "Next.js development agency",
     h1: "Next.js Development Agency for Production SaaS & Web Apps",
-    title: "Next.js Development Agency — Production SaaS from $1,800",
+    title: "Next.js Development Agency | Production SaaS from $1,800",
     description:
-      "A Next.js 16 development agency shipping React 19, TypeScript-strict SaaS platforms with Prisma ORM, Supabase PostgreSQL, RBAC and Stripe billing — fixed prices and a 60-day free maintenance warranty.",
+      "A Next.js 16 development agency shipping React 19, TypeScript-strict SaaS platforms with Prisma ORM, Supabase PostgreSQL, RBAC and Stripe billing, fixed prices and a 60-day free maintenance warranty.",
     intro:
-      "Most Next.js agencies stop at the demo. We ship the production system: typed end to end, deployed on your own domain with Cloudflare WAF, monitored, and covered by a 60-day free maintenance warranty. Fixed prices from $1,800 to $20,000 — no hourly surprises.",
+      "Most Next.js agencies stop at the demo. We ship the production system: typed end to end, deployed on your own domain with Cloudflare WAF, monitored, and covered by a 60-day free maintenance warranty. Fixed prices from $1,800 to $20,000, no hourly surprises.",
     sections: [
       {
         heading: "What we build with Next.js",
@@ -52,7 +52,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         q: "Do you provide maintenance after launch?",
-        a: "Yes — every tier includes 60 days of free maintenance: bug fixes, uptime monitoring, dependency security patches and minor tweaks. Enterprise builds extend this with a priority SLA.",
+        a: "Yes, every tier includes 60 days of free maintenance: bug fixes, uptime monitoring, dependency security patches and minor tweaks. Enterprise builds extend this with a priority SLA.",
       },
     ],
     primaryCta: { href: "/services#quote", label: "Scope your Next.js build" },
@@ -61,16 +61,16 @@ export const SOLUTIONS: Solution[] = [
   {
     slug: "rust-api-development-services",
     keyword: "Rust API development services",
-    h1: "Rust API Development Services — Sub-5ms p95 Backends",
-    title: "Rust API Development — Axum/Tokio Microservices from $1,500",
+    h1: "Rust API Development Services, Sub-5ms p95 Backends",
+    title: "Rust API Development | Axum/Tokio Microservices from $1,500",
     description:
       "Rust API development services: memory-safe Axum/Tokio microservices, WebAssembly image processors and real-time event systems benchmarked at sub-5ms p95 latency under real concurrency.",
     intro:
-      "When Node.js or Python becomes the bottleneck, Rust removes it. We engineer Axum/Tokio microservices, CLI tools and WebAssembly modules with real load-test evidence — p50 1.9ms, p95 4.6ms under 200 concurrent connections — not marketing numbers.",
+      "When Node.js or Python becomes the bottleneck, Rust removes it. We engineer Axum/Tokio microservices, CLI tools and WebAssembly modules with real load-test evidence, p50 1.9ms, p95 4.6ms under 200 concurrent connections, not marketing numbers.",
     sections: [
       {
         heading: "Where Rust earns its place",
-        body: "High-concurrency recommendation engines, REA real-time event buses, image and video processing pipelines, WebAssembly modules for the browser, and CLI tooling for your engineering team. We are honest about when NOT to use Rust — a standard CRUD API on Next.js server actions is often the better investment.",
+        body: "High-concurrency recommendation engines, REA real-time event buses, image and video processing pipelines, WebAssembly modules for the browser, and CLI tooling for your engineering team. We are honest about when NOT to use Rust, a standard CRUD API on Next.js server actions is often the better investment.",
       },
       {
         heading: "Architecture you can audit",
@@ -78,7 +78,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         heading: "Delivery and handover",
-        body: "Docker images with multi-stage builds, GitHub Actions pipelines, Cloudflare Edge configuration, and a 60-day free maintenance window — extended to a priority SLA on the Enterprise tier.",
+        body: "Docker images with multi-stage builds, GitHub Actions pipelines, Cloudflare Edge configuration, and a 60-day free maintenance window, extended to a priority SLA on the Enterprise tier.",
       },
     ],
     faqs: [
@@ -88,7 +88,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         q: "Can Rust be combined with an existing Next.js app?",
-        a: "Yes — the common pattern is Next.js for the product surface and Rust behind an internal API for hot paths. We integrate the two with typed clients and shared OpenAPI contracts.",
+        a: "Yes, the common pattern is Next.js for the product surface and Rust behind an internal API for hot paths. We integrate the two with typed clients and shared OpenAPI contracts.",
       },
       {
         q: "How much does a Rust microservice cost?",
@@ -102,15 +102,15 @@ export const SOLUTIONS: Solution[] = [
     slug: "rag-pipeline-development",
     keyword: "RAG pipeline development company",
     h1: "RAG Pipeline Development with pgvector Hybrid Retrieval",
-    title: "RAG Pipeline Development — pgvector Hybrid Retrieval from $2,000",
+    title: "RAG Pipeline Development | pgvector Hybrid Retrieval from $2,000",
     description:
-      "RAG pipeline development company: pgvector HNSW hybrid retrieval, reranking, citation grounding and a 26-model LLM gateway — production RAG SaaS with usage billing, built from $5,500.",
+      "RAG pipeline development company: pgvector HNSW hybrid retrieval, reranking, citation grounding and a 26-model LLM gateway, production RAG SaaS with usage billing, built from $5,500.",
     intro:
-      "A RAG demo is a weekend project; a RAG product is an architecture. We build pgvector-backed pipelines with hybrid retrieval, reranking and citation grounding — the difference between answers your users trust and answers that hallucinate. Included in every AI SaaS tier from $5,500.",
+      "A RAG demo is a weekend project; a RAG product is an architecture. We build pgvector-backed pipelines with hybrid retrieval, reranking and citation grounding, the difference between answers your users trust and answers that hallucinate. Included in every AI SaaS tier from $5,500.",
     sections: [
       {
         heading: "The retrieval layer done right",
-        body: "PostgreSQL pgvector with HNSW indexes, hybrid semantic + keyword retrieval, chunking strategies tuned per document type, and reranking so the top-3 passages actually answer the question. Everything lives in Supabase PostgreSQL — one database for vectors, rows and analytics.",
+        body: "PostgreSQL pgvector with HNSW indexes, hybrid semantic + keyword retrieval, chunking strategies tuned per document type, and reranking so the top-3 passages actually answer the question. Everything lives in Supabase PostgreSQL, one database for vectors, rows and analytics.",
       },
       {
         heading: "The 26-model LLM gateway",
@@ -141,10 +141,10 @@ export const SOLUTIONS: Solution[] = [
   {
     slug: "ai-saas-development-company",
     keyword: "AI SaaS development company",
-    h1: "AI SaaS Development Company — Multi-Tenant, Billing Included",
-    title: "AI SaaS Development — Multi-Tenant Platforms from $5,500",
+    h1: "AI SaaS Development Company, Multi-Tenant, Billing Included",
+    title: "AI SaaS Development | Multi-Tenant Platforms from $5,500",
     description:
-      "AI SaaS development company building multi-tenant platforms with pgvector RAG, multi-LLM routing, Stripe usage-based billing, RBAC and admin analytics — fixed-price builds from $5,500 to $12,000.",
+      "AI SaaS development company building multi-tenant platforms with pgvector RAG, multi-LLM routing, Stripe usage-based billing, RBAC and admin analytics, fixed-price builds from $5,500 to $12,000.",
     intro:
       "We build the AI SaaS you can actually sell: multi-tenancy with row-level security, metered Stripe billing, an admin analytics dashboard, and AI features backed by pgvector retrieval instead of raw prompts. Fixed price, fixed timeline, 60-day free maintenance.",
     sections: [
@@ -154,7 +154,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         heading: "Billing that matches AI economics",
-        body: "Stripe metered billing wired to real usage events — generations, retrievals, API calls — with free tiers, overage handling and dunning. Margin stays visible per tenant from day one.",
+        body: "Stripe metered billing wired to real usage events, generations, retrievals, API calls, with free tiers, overage handling and dunning. Margin stays visible per tenant from day one.",
       },
       {
         heading: "From code to customers",
@@ -164,15 +164,15 @@ export const SOLUTIONS: Solution[] = [
     faqs: [
       {
         q: "What does an AI SaaS MVP cost?",
-        a: "The AI, RAG & Lead-Gen SaaS tier runs $5,500–$12,000 depending on integrations — including multi-tenancy, RAG, the multi-LLM gateway, Stripe usage billing and an admin dashboard.",
+        a: "The AI, RAG & Lead-Gen SaaS tier runs $5,500–$12,000 depending on integrations, including multi-tenancy, RAG, the multi-LLM gateway, Stripe usage billing and an admin dashboard.",
       },
       {
         q: "Which LLM providers do you integrate?",
-        a: "OpenAI, DeepSeek, Gemini, Anthropic, Groq and OpenRouter through one typed gateway with routing, fallback and per-task cost control — 26+ models in production.",
+        a: "OpenAI, DeepSeek, Gemini, Anthropic, Groq and OpenRouter through one typed gateway with routing, fallback and per-task cost control, 26+ models in production.",
       },
       {
         q: "Who owns the code and infrastructure?",
-        a: "You do — 100% of source code, IaC and documentation are handed over in your own repositories and cloud accounts.",
+        a: "You do, 100% of source code, IaC and documentation are handed over in your own repositories and cloud accounts.",
       },
     ],
     primaryCta: { href: "/services#quote", label: "Plan your AI SaaS" },
@@ -182,15 +182,15 @@ export const SOLUTIONS: Solution[] = [
     slug: "threejs-3d-web-development",
     keyword: "Three.js 3D web development",
     h1: "Three.js 3D Web Development at a Locked 60fps",
-    title: "Three.js 3D Web Development — WebGL Experiences from $900",
+    title: "Three.js 3D Web Development | WebGL Experiences from $900",
     description:
-      "Three.js 3D web development: React Three Fiber product configurators, shader backgrounds and interactive storytelling at a locked 60fps with Lighthouse 99+ — 3D scenes from $900.",
+      "Three.js 3D web development: React Three Fiber product configurators, shader backgrounds and interactive storytelling at a locked 60fps with Lighthouse 99+, 3D scenes from $900.",
     intro:
       "3D that impresses but drops frames kills conversions. Our rule is boring and strict: a locked 60fps on mid-range mobile, Lighthouse 99+, lazy-loaded scenes under Suspense, and draco-compressed assets. The wow stays; the jank goes.",
     sections: [
       {
         heading: "What we build",
-        body: "WebGL product configurators, interactive data visualizations, shader-driven hero backgrounds, and scroll-told brand stories — all with React Three Fiber so the 3D layer integrates with your React 19 app instead of fighting it.",
+        body: "WebGL product configurators, interactive data visualizations, shader-driven hero backgrounds, and scroll-told brand stories, all with React Three Fiber so the 3D layer integrates with your React 19 app instead of fighting it.",
       },
       {
         heading: "The performance budget",
@@ -204,7 +204,7 @@ export const SOLUTIONS: Solution[] = [
     faqs: [
       {
         q: "Will a Three.js scene hurt my SEO?",
-        a: "Not if engineered correctly — content stays server-rendered, the canvas is a progressive enhancement, and we hold Lighthouse 99+ on 3D pages as a hard delivery gate.",
+        a: "Not if engineered correctly, content stays server-rendered, the canvas is a progressive enhancement, and we hold Lighthouse 99+ on 3D pages as a hard delivery gate.",
       },
       {
         q: "How much does a custom 3D experience cost?",
@@ -212,7 +212,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         q: "Does 3D work on mobile?",
-        a: "Yes — we cap device pixel ratio, use instanced geometry, degrade effects adaptively and provide a static fallback for very low-end devices.",
+        a: "Yes, we cap device pixel ratio, use instanced geometry, degrade effects adaptively and provide a static fallback for very low-end devices.",
       },
     ],
     primaryCta: { href: "/services#quote", label: "Start the 3D build" },
@@ -222,15 +222,15 @@ export const SOLUTIONS: Solution[] = [
     slug: "ecommerce-image-retouching-services",
     keyword: "e-commerce image retouching services",
     h1: "E-Commerce Image Retouching at $0.25 per Image",
-    title: "E-Commerce Image Retouching — $0.25/image, 24h Turnaround",
+    title: "E-Commerce Image Retouching | $0.25/image, 24h Turnaround",
     description:
-      "E-commerce image retouching services: hand-drawn clipping paths from $0.25/image, color correction, ghost mannequin and jewelry masking — 2,000+ images/day capacity with a 3-image free trial.",
+      "E-commerce image retouching services: hand-drawn clipping paths from $0.25/image, color correction, ghost mannequin and jewelry masking, 2,000+ images/day capacity with a 3-image free trial.",
     intro:
-      "Marketplace-ready product images at studio discipline: hand-drawn bezier paths (never auto-select), multi-layer color correction, and Amazon/Shopify output specs — with per-image pricing from $0.25 and a 3-image free trial delivered in 6 hours.",
+      "Marketplace-ready product images at studio discipline: hand-drawn bezier paths (never auto-select), multi-layer color correction, and Amazon/Shopify output specs, with per-image pricing from $0.25 and a 3-image free trial delivered in 6 hours.",
     sections: [
       {
         heading: "Built for marketplace specs",
-        body: "Pure white backgrounds (RGB 255), correct pixel dimensions, consistent exposure across catalogs, and ghost mannequin effects for apparel. Files pass Amazon, Shopify and eBay requirements the first time — free revisions until they do.",
+        body: "Pure white backgrounds (RGB 255), correct pixel dimensions, consistent exposure across catalogs, and ghost mannequin effects for apparel. Files pass Amazon, Shopify and eBay requirements the first time, free revisions until they do.",
       },
       {
         heading: "Volume without quality loss",
@@ -238,7 +238,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         heading: "Pricing that scales down as you scale up",
-        body: "$0.25 clipping, $0.50 retouching, $0.85 ghost mannequin, $1.50 high-end jewelry and hair masking — with agency rate cards and volume discounts from 500 images/month.",
+        body: "$0.25 clipping, $0.50 retouching, $0.85 ghost mannequin, $1.50 high-end jewelry and hair masking, with agency rate cards and volume discounts from 500 images/month.",
       },
     ],
     faqs: [
@@ -248,11 +248,11 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         q: "Can I test quality before committing?",
-        a: "Yes — 3 images edited completely free in 6 hours via the trial form on the studio page. No card required.",
+        a: "Yes, 3 images edited completely free in 6 hours via the trial form on the studio page. No card required.",
       },
       {
         q: "What does high-volume pricing look like?",
-        a: "Per-image rates start at $0.25; from 500 images/month volume discounts apply — ask for the agency rate card and we'll tailor a monthly plan.",
+        a: "Per-image rates start at $0.25; from 500 images/month volume discounts apply, ask for the agency rate card and we'll tailor a monthly plan.",
       },
     ],
     primaryCta: { href: "/studio", label: "Get 3 free trial images" },
@@ -262,9 +262,9 @@ export const SOLUTIONS: Solution[] = [
     slug: "technical-seo-audit-services",
     keyword: "technical SEO audit services",
     h1: "Technical SEO Audit Services That Fix, Not Just Report",
-    title: "Technical SEO Audit Services — Core Web Vitals 99+",
+    title: "Technical SEO Audit Services | Core Web Vitals 99+",
     description:
-      "Technical SEO audit services with implementation: Core Web Vitals 99+, dynamic sitemaps, SSR/ISR architecture, JSON-LD schema and programmatic long-tail pages — packages from $299.",
+      "Technical SEO audit services with implementation: Core Web Vitals 99+, dynamic sitemaps, SSR/ISR architecture, JSON-LD schema and programmatic long-tail pages, packages from $299.",
     intro:
       "An audit PDF changes nothing. We audit, then implement: Core Web Vitals fixed to 99+, schema gaps closed, sitemaps automated, and long-tail programmatic pages that compound traffic. Packages run $299–$950 with the fix work included.",
     sections: [
@@ -278,13 +278,13 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         heading: "Measured against the scoreboard that matters",
-        body: "We report against Lighthouse 100/100 targets and real Search Console data — impressions, clicks and AI-engine citations — not vanity scores.",
+        body: "We report against Lighthouse 100/100 targets and real Search Console data, impressions, clicks and AI-engine citations, not vanity scores.",
       },
     ],
     faqs: [
       {
         q: "What do technical SEO packages cost?",
-        a: "Growth packages run $299–$950 depending on site size and scope, with implementation work included — not just a findings report.",
+        a: "Growth packages run $299–$950 depending on site size and scope, with implementation work included, not just a findings report.",
       },
       {
         q: "Do you fix the issues yourselves?",
@@ -301,12 +301,12 @@ export const SOLUTIONS: Solution[] = [
   {
     slug: "geo-generative-engine-optimization",
     keyword: "generative engine optimization agency",
-    h1: "GEO Agency — Get Cited by ChatGPT, Gemini & Perplexity",
-    title: "Generative Engine Optimization (GEO) — AI Search Citations",
+    h1: "GEO Agency, Get Cited by ChatGPT, Gemini & Perplexity",
+    title: "Generative Engine Optimization (GEO) | AI Search Citations",
     description:
-      "Generative Engine Optimization agency: entity grounding, structured citations and schema-engineered content so ChatGPT, Gemini, Perplexity and Claude recommend your brand — GEO packages from $299.",
+      "Generative Engine Optimization agency: entity grounding, structured citations and schema-engineered content so ChatGPT, Gemini, Perplexity and Claude recommend your brand, GEO packages from $299.",
     intro:
-      "Search is splitting in two: ten blue links and one AI answer. GEO makes your brand the cited source inside that answer — through entity grounding, structured citations, and content engineered the way retrieval models actually read.",
+      "Search is splitting in two: ten blue links and one AI answer. GEO makes your brand the cited source inside that answer, through entity grounding, structured citations, and content engineered the way retrieval models actually read.",
     sections: [
       {
         heading: "How AI engines decide who to cite",
@@ -318,7 +318,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         heading: "Measurement",
-        body: "We track citation share across money prompts on ChatGPT, Perplexity, Gemini and Claude — brand mentioned vs. competitors — and report monthly movement.",
+        body: "We track citation share across money prompts on ChatGPT, Perplexity, Gemini and Claude, brand mentioned vs. competitors, and report monthly movement.",
       },
     ],
     faqs: [
@@ -328,7 +328,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         q: "How is GEO different from SEO?",
-        a: "SEO ranks pages in link results; GEO wins citations inside generated answers. The two compound — strong technical SEO is a precondition for strong GEO.",
+        a: "SEO ranks pages in link results; GEO wins citations inside generated answers. The two compound, strong technical SEO is a precondition for strong GEO.",
       },
       {
         q: "How long does GEO take to show results?",

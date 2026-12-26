@@ -4,7 +4,7 @@ import { Pool } from "pg";
 import { getEnv } from "@/lib/env";
 
 /**
- * Prisma client factory (async) — driver-adapter based in every runtime,
+ * Prisma client factory (async): driver-adapter based in every runtime,
  * because the binary query engine cannot run in Cloudflare Workers
  * (workerd disallows the eval/binary loading it needs).
  *
@@ -19,7 +19,7 @@ import { getEnv } from "@/lib/env";
  *
  * The `cloudflare:workers` import is dynamic + guarded so this module
  * also loads under Node/Next.js/vitest. (prisma/seed.ts intentionally
- * uses its own standard client — it only ever runs on Node.)
+ * uses its own standard client: it only ever runs on Node.)
  */
 
 type WorkersEnv = { HYPERDRIVE?: { connectionString?: string } };
@@ -49,7 +49,7 @@ export async function getPrisma(): Promise<PrismaClient> {
     }
     console.warn("[prisma] cloudflare:workers env present but no HYPERDRIVE connectionString; falling back to DATABASE_URL");
   } catch {
-    // Not running in workerd — fall through to the Node client.
+ // Not running in workerd: fall through to the Node client.
   }
   cachedNodeClient ??= createNodeClient();
   return cachedNodeClient;

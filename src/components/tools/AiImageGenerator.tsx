@@ -26,7 +26,7 @@ export default function AiImageGenerator() {
     setBusy(true);
     setError(null);
     setImage(null);
-    // Client-side 70s deadline — the spinner can never run forever.
+ // Client-side 70s deadline: the spinner can never run forever.
     const ctrl = new AbortController();
     const timeout = setTimeout(() => ctrl.abort(), 70_000);
     try {
@@ -41,11 +41,11 @@ export default function AiImageGenerator() {
       if (data.ok && data.image) {
         setImage(data.image);
       } else {
-        setError(data.error ?? "Generation failed — please try again.");
+        setError(data.error ?? "Generation failed, please try again.");
       }
     } catch {
       setError(
-        "The generation took too long or the network dropped — please try again."
+        "The generation took too long or the network dropped, please try again."
       );
     } finally {
       clearTimeout(timeout);
@@ -126,7 +126,7 @@ export default function AiImageGenerator() {
             </>
           ) : (
             <>
-              <Wand2 size={16} strokeWidth={2.2} /> Generate image — free
+              <Wand2 size={16} strokeWidth={2.2} /> Generate image, free
             </>
           )}
         </button>
@@ -191,7 +191,7 @@ export default function AiImageGenerator() {
               <p className="max-w-xs text-sm text-muted">
                 {busy
                   ? "Routing through the multi-model gateway…"
-                  : "Your generated image appears here — free, no sign-up required."}
+                  : "Your generated image appears here, free, no sign-up required."}
               </p>
             </motion.div>
           )}

@@ -1,6 +1,6 @@
-// ── RhasanStudio data access (Prisma) ───────────────────────────────────────
+// RhasanStudio data access (Prisma) 
 // Supabase PostgreSQL: runtime queries go through DATABASE_URL (transaction
-// pooler, pgbouncer=true); migrations use DIRECT_URL (session pooler) — see
+// pooler, pgbouncer=true); migrations use DIRECT_URL (session pooler): see
 // prisma/schema.prisma. Replaces the previous JSON-file store, which lost
 // leads on ephemeral / serverless filesystems. Models mirror the schema 1:1.
 
@@ -30,7 +30,7 @@ export type EbookDownloadInput = {
   ebookSlug: string;
 };
 
-/** Refuse inserts beyond this per-store cap — leads belong in a managed DB/admin UI. */
+/** Refuse inserts beyond this per-store cap: leads belong in a managed DB/admin UI. */
 const MAX_RECORDS = 500;
 
 class StoreFullError extends Error {
@@ -60,7 +60,7 @@ export const store = {
         email: input.email,
         whatsapp: input.whatsapp ?? null,
         serviceTier: input.serviceTier,
-        // String column in Prisma (SQLite has no array type): JSON-encode.
+ // String column in Prisma (SQLite has no array type): JSON-encode.
         selectedModules: JSON.stringify(input.selectedModules),
         estimatedBudget: input.estimatedBudget,
         timelineWeeks: input.timelineWeeks,

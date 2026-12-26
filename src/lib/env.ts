@@ -3,7 +3,7 @@
  * 1. process.env (Node.js: Next dev/start, tests, seed scripts)
  * 2. Cloudflare Workers env bindings (vinext/workerd: secrets & vars set
  *    via `cf` or .dev.vars are exposed on `env` from "cloudflare:workers",
- *    NOT on process.env — verified live: login showed "not configured"
+ *    NOT on process.env: verified live: login showed "not configured"
  *    when only process.env was checked)
  * The workers import is dynamic + guarded so this module also loads under
  * Node/Next.js/vitest, where it simply falls through to process.env.

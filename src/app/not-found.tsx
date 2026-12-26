@@ -13,7 +13,7 @@ export default function NotFound() {
         }}
       />
       <p className="relative font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
-        / 404 — Route Not Found
+        / 404, Route Not Found
       </p>
       <h1
         aria-label="404"
@@ -25,7 +25,7 @@ export default function NotFound() {
         Lost in the graph.
       </h2>
       <p className="relative mt-3 max-w-md text-sm leading-relaxed text-secondary">
-        This node doesn&apos;t exist — but the engineering does. Head back to
+        This node doesn&apos;t exist, but the engineering does. Head back to
         the conversion hub and take it from there.
       </p>
       <Link

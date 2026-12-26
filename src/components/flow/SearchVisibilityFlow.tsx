@@ -8,12 +8,12 @@ import GlassNode, { type GlassNodeData } from "./GlassNode";
 const nodeTypes: NodeTypes = { glass: GlassNode };
 
 /**
- * GROWTH — "The three-layer visibility funnel."
+ * GROWTH: "The three-layer visibility funnel."
  * Signals you engineer on the left, the three optimization layers in the
  * middle, and the search surfaces that reward you on the right.
  */
 const initialNodes: Node<GlassNodeData>[] = [
-  // Signal sources (left)
+ // Signal sources (left)
   {
     id: "sig-content", type: "glass", position: { x: 0, y: 40 },
     data: { label: "Answer-Ready Content", sub: "30 money questions, Q&A format", icon: FileStack, accent: "accent", handles: { source: true, target: true } },
@@ -31,7 +31,7 @@ const initialNodes: Node<GlassNodeData>[] = [
     data: { label: "Core Web Vitals 99+", sub: "Sub-second LCP · SSR/ISR", icon: Gauge, accent: "accent", handles: { source: true, target: true } },
   },
 
-  // Optimization layers (middle)
+ // Optimization layers (middle)
   {
     id: "layer-seo", type: "glass", position: { x: 400, y: 120 },
     data: { label: "SEO Layer", sub: "Rank pages in Google", icon: Search, accent: "accent", badge: "L1", handles: { source: true, target: true } },
@@ -45,7 +45,7 @@ const initialNodes: Node<GlassNodeData>[] = [
     data: { label: "AEO Layer", sub: "Own the answer boxes", icon: MessageSquareQuote, accent: "accent-emerald", badge: "L3", handles: { source: true, target: true } },
   },
 
-  // Surfaces (right)
+ // Surfaces (right)
   {
     id: "surf-google", type: "glass", position: { x: 800, y: 40 },
     data: { label: "Google SERP", sub: "Rankings · map pack · index", icon: Search, accent: "accent", handles: { target: true } },
@@ -85,7 +85,7 @@ export default function SearchVisibilityFlow() {
       initialEdges={initialEdges}
       nodeTypes={nodeTypes}
       direction="LR"
-      ariaLabel="Search visibility funnel graph — signal sources feed the SEO, GEO and AEO layers, which output to Google, AI engines, snippets and voice surfaces. Drag nodes and wires to explore."
+      ariaLabel="Search visibility funnel graph, signal sources feed the SEO, GEO and AEO layers, which output to Google, AI engines, snippets and voice surfaces. Drag nodes and wires to explore."
       className="h-[560px] sm:h-[640px]"
     />
   );

@@ -54,7 +54,7 @@ const ACCENT_MAP: Record<string, { text: string; border: string; glow: string; d
 };
 
 /**
- * Shared glassmorphic flow node — the visual language for every
+ * Shared glassmorphic flow node: the visual language for every
  * n8n-like node on the site. Handles glow on hover like connector dots.
  */
 export function GlassNode({ data }: NodeProps) {

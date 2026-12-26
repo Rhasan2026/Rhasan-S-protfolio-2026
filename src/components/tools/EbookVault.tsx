@@ -17,7 +17,7 @@ export default function EbookVault() {
   const active = EBOOKS.find((b) => b.slug === open);
   const emailRef = useRef<HTMLInputElement>(null);
 
-  // A11y: Escape closes the dialog; background scroll locks while open.
+ // A11y: Escape closes the dialog; background scroll locks while open.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -26,7 +26,7 @@ export default function EbookVault() {
     document.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    // Move focus into the dialog for keyboard users.
+ // Move focus into the dialog for keyboard users.
     requestAnimationFrame(() => emailRef.current?.focus());
     return () => {
       document.removeEventListener("keydown", onKey);
@@ -43,7 +43,7 @@ export default function EbookVault() {
         const res = await logEbookDownload({ email, ebookSlug: active.slug });
         if (res.ok) {
           setDone(active.slug);
-          // Trigger the actual file download
+ // Trigger the actual file download
           const a = document.createElement("a");
           a.href = `/ebooks/${active.slug}.pdf`;
           a.download = `${active.slug}.pdf`;
@@ -53,7 +53,7 @@ export default function EbookVault() {
         }
       } catch {
         setError(
-          "Network error — the download could not be prepared. Please try again."
+          "Network error, the download could not be prepared. Please try again."
         );
       }
     });
@@ -72,7 +72,7 @@ export default function EbookVault() {
             </h3>
             <p className="mt-1 font-mono text-[11px] text-muted">{b.subtitle}</p>
             <p className="mt-3 flex-1 text-[13px] leading-relaxed text-secondary">
-              {b.toc.length} chapters of production-tested engineering knowledge —
+              {b.toc.length} chapters of production-tested engineering knowledge, 
               distilled from 20+ shipped applications.
             </p>
             <button
@@ -147,7 +147,7 @@ export default function EbookVault() {
               {done === active.slug ? (
                 <p className="mt-6 flex items-center gap-2.5 rounded-xl border border-accent-emerald/40 bg-accent-emerald/10 px-4 py-3.5 text-[13.5px] text-accent-emerald">
                   <Check size={17} strokeWidth={2.2} />
-                  Download started — check your browser downloads. Enjoy the read!
+                  Download started, check your browser downloads. Enjoy the read!
                 </p>
               ) : (
                 <form onSubmit={onDownload} className="mt-6">
@@ -186,7 +186,7 @@ export default function EbookVault() {
                   </div>
                   {error && <p className="mt-2 text-[13px] text-accent-rust">{error}</p>}
                   <p className="mt-2.5 text-[11.5px] text-muted">
-                    No spam — one email when the next edition ships. Unsubscribe anytime.
+                    No spam, one email when the next edition ships. Unsubscribe anytime.
                   </p>
                 </form>
               )}

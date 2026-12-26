@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { fadeUp, staggerContainer, viewportOnce } from "@/components/motion";
+import { fadeUp, staggerContainer, viewportOnce } from "@/components/dynamic/DynamicLayouts";
 import SystemBlueprintSvg from "@/components/architecture/SystemBlueprintSvg";
 import { RustSystemsIcon, ReaEngineIcon, FullStackIcon, RagPipelineIcon } from "@/components/brand/ServiceIcons";
 import { ShieldCheck, ArrowUpRight } from "lucide-react";
@@ -62,7 +62,7 @@ export default function ArchitectureSection() {
             Enterprise-grade engineering, proven in the blueprint.
           </motion.h2>
           <motion.p variants={fadeUp} className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
-            Every build follows this multi-layer system — the same rigor Fortune-500
+            Every build follows this multi-layer system, the same rigor Fortune-500
             infrastructure teams pay for, delivered at agency speed.
           </motion.p>
 

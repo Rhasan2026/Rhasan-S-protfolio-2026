@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/dynamic/DynamicLayouts";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import PricingTiers from "@/components/pricing/PricingTiers";
 import ScopeCalculator from "@/components/pricing/ScopeCalculator";
 import SystemBlueprintSvg from "@/components/architecture/SystemBlueprintSvg";
@@ -9,12 +9,12 @@ import { RustSystemsIcon, ReaEngineIcon, FullStackIcon, RagPipelineIcon } from "
 import { Palette, Code, GitBranch, Check } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Services & Quote Calculator — Software from $650 to $20,000",
+  title: "Services & Quote Calculator | Software from $650 to $20,000",
   description:
     "Website design, full-stack Next.js development, Rust & REA backends, AI/RAG SaaS, Three.js 3D, DevOps & CI/CD pipelines and programmatic SEO. Fixed prices from $650 to $20,000 with a 60-day free maintenance warranty.",
   alternates: { canonical: "/services" },
   openGraph: {
-    title: "RhasanStudio Services — Software Engineering $650–$20,000",
+    title: "RhasanStudio Services | Software Engineering $650–$20,000",
     description:
       "Four fixed-price tiers plus an interactive scope calculator. 2 months free maintenance on every build.",
     url: "/services",
@@ -25,7 +25,7 @@ const DELIVERY_STANDARDS = [
   {
     icon: RustSystemsIcon,
     title: "Rust & WASM engineering",
-    text: "Axum/Tokio microservices and WebAssembly image & data processors — memory-safe and blazing fast.",
+    text: "Axum/Tokio microservices and WebAssembly image & data processors, memory-safe and blazing fast.",
   },
   {
     icon: ReaEngineIcon,
@@ -35,12 +35,12 @@ const DELIVERY_STANDARDS = [
   {
     icon: FullStackIcon,
     title: "Type-safe end to end",
-    text: "From the Prisma schema to the React 19 component tree, one type system — no drift, no surprises.",
+    text: "From the Prisma schema to the React 19 component tree, one type system, no drift, no surprises.",
   },
   {
     icon: RagPipelineIcon,
     title: "AI done properly",
-    text: "Hybrid pgvector retrieval, reranking and citation grounding — answers your users can trust.",
+    text: "Hybrid pgvector retrieval, reranking and citation grounding, answers your users can trust.",
   },
 ];
 
@@ -53,7 +53,7 @@ export default function ServicesPage() {
         accentTitle="fixed prices."
         description={
           <>
-            Pick a tier, add optional modules, and get an instant estimate — every
+            Pick a tier, add optional modules, and get an instant estimate, every
             software build includes domain &amp; DevOps setup options and the{" "}
             <span className="font-semibold text-primary">60-day free maintenance warranty</span>.
           </>
@@ -67,7 +67,7 @@ export default function ServicesPage() {
         </Reveal>
       </section>
 
-      {/* Compose-your-stack — n8n-style node graph */}
+      {/* Compose-your-stack: n8n-style node graph */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <Reveal>
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
@@ -128,12 +128,12 @@ export default function ServicesPage() {
             / Design · Development · DevOps
           </p>
           <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
-            Design it. Build it. <span className="text-gradient-brand">Ship it — continuously.</span>
+            Design it. Build it. <span className="text-gradient-brand">Ship it, continuously.</span>
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
             One studio for the whole lifecycle: interfaces designed around your
             customers, engineered type-safe end to end, and deployed through
-            automated pipelines with monitoring — no handoffs between vendors.
+            automated pipelines with monitoring, no handoffs between vendors.
           </p>
         </Reveal>
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
@@ -142,11 +142,11 @@ export default function ServicesPage() {
               <Palette size={30} className="text-accent" strokeWidth={1.75} />
               <h3 className="mt-4 font-display text-lg font-bold text-primary">Website design</h3>
               <p className="mt-2 text-[13.5px] leading-relaxed text-secondary">
-                Conversion-first interfaces with a real design system — this
+                Conversion-first interfaces with a real design system, this
                 very site is the reference build.
               </p>
               <ul className="mt-4 space-y-2 text-[13px] text-secondary">
-                {["UI/UX research, wireframes & prototypes", "Design systems kept in sync with code", "Accessibility-first: contrast, keyboard, focus states", "Motion with purpose — no decorative noise"].map((item) => (
+                {["UI/UX research, wireframes & prototypes", "Design systems kept in sync with code", "Accessibility-first: contrast, keyboard, focus states", "Motion with purpose, no decorative noise"].map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <Check size={15} strokeWidth={2.5} className="mt-0.5 shrink-0 text-accent-emerald" /> {item}
                   </li>
@@ -160,7 +160,7 @@ export default function ServicesPage() {
               <h3 className="mt-4 font-display text-lg font-bold text-primary">Development</h3>
               <p className="mt-2 text-[13.5px] leading-relaxed text-secondary">
                 Production-grade builds, typed from database schema to the last
-                React component — owned by you, documented, deployed.
+                React component, owned by you, documented, deployed.
               </p>
               <ul className="mt-4 space-y-2 text-[13px] text-secondary">
                 {["Next.js / React / TypeScript web apps & SaaS", "Rust APIs, WASM processors & AI/RAG pipelines", "E-commerce & image post-production workflows", "Performance budgets measured, not guessed"].map((item) => (
@@ -176,7 +176,7 @@ export default function ServicesPage() {
               <GitBranch size={30} className="text-accent" strokeWidth={1.75} />
               <h3 className="mt-4 font-display text-lg font-bold text-primary">DevOps & CI/CD</h3>
               <p className="mt-2 text-[13.5px] leading-relaxed text-secondary">
-                Every push tested and deployed automatically — the same
+                Every push tested and deployed automatically, the same
                 pipeline this site runs on today.
               </p>
               <ul className="mt-4 space-y-2 text-[13px] text-secondary">
@@ -201,7 +201,7 @@ export default function ServicesPage() {
             Scope your project in 60 seconds.
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
-            Select a base tier and add-ons — the live estimate and delivery window
+            Select a base tier and add-ons, the live estimate and delivery window
             update instantly. Send it when you&apos;re ready and you&apos;ll get a
             fixed-price proposal within 24 hours.
           </p>

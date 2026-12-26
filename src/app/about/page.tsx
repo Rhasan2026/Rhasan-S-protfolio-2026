@@ -11,17 +11,18 @@ import {
   MessageCircle,
   ExternalLink,
 } from "lucide-react";
+import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/site";
 import { GithubIcon, FacebookIcon } from "@/components/brand/BrandIcons";
-import { Reveal, WordReveal } from "@/components/motion/Reveal";
+import { Reveal, WordReveal } from "@/components/dynamic/DynamicLayouts";
 import SkillsGraphFlow from "@/components/flow/SkillsGraphFlow";
 
 export const metadata: Metadata = {
-  title: "About Rakibul Hasan (Rhasan@dev) — Founder & Lead Architect",
+  title: "About Rakibul Hasan (Rhasan@dev) | Founder & Lead Architect",
   description:
-    "Rakibul Hasan (Rhasan@dev) — Senior Full-Stack Developer, AI/RAG Systems Architect & Studio Lead. 20+ production apps, 26+ AI models integrated, BSc CSE at United International University, Dhaka. Open for agency projects & enterprise consulting.",
+    "Rakibul Hasan (Rhasan@dev), Senior Full-Stack Developer, AI/RAG Systems Architect & Studio Lead. 20+ production apps, 26+ AI models integrated, BSc CSE at United International University, Dhaka. Open for agency projects & enterprise consulting.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "Rakibul Hasan (Rhasan@dev) — Founder of RhasanStudio",
+    title: "Rakibul Hasan (Rhasan@dev) | Founder of RhasanStudio",
     description:
       "Senior Full-Stack Developer, AI/RAG Systems Architect & Studio Lead. 20+ production apps delivered.",
     url: "/about",
@@ -66,7 +67,7 @@ const TIMELINE = [
     icon: "work",
   },
   {
-    period: "Enrolled — Class of 2027",
+    period: "Enrolled, Class of 2027",
     role: "BSc in Computer Science & Engineering",
     org: "United International University (UIU), Dhaka",
     points: [
@@ -78,9 +79,9 @@ const TIMELINE = [
   },
   {
     period: "2020",
-    role: "HSC — Science / Computer Science",
+    role: "HSC, Science / Computer Science",
     org: "Amena-Baki Residential Model School & College",
-    points: ["GPA 4.94 / 5.00", "SSC (Science) at Barabaul High School — GPA 5.00 / 5.00"],
+    points: ["GPA 4.94 / 5.00", "SSC (Science) at Barabaul High School, GPA 5.00 / 5.00"],
     accent: "border-muted",
     icon: "edu",
   },
@@ -145,8 +146,8 @@ export default function AboutPage() {
             <p className="mt-2 font-mono text-sm text-accent">@Rhasan@dev</p>
             <p className="mt-4 text-[15px] leading-relaxed text-secondary">
               Senior Full-Stack Developer, AI/RAG Systems Architect &amp; Studio
-              Lead. I build production-grade platforms end to end — PostgreSQL
-              schema to last shader uniform — and every client works with me
+              Lead. I build production-grade platforms end to end, PostgreSQL
+              schema to last shader uniform, and every client works with me
               directly. No agency middlemen, no juniors, no handoffs.
             </p>
 
@@ -168,13 +169,13 @@ export default function AboutPage() {
 
             <div className="mt-6 flex flex-wrap gap-2.5">
               <a
-                href="mailto:rbkhan00009@gmail.com"
+                href={`mailto:${CONTACT_EMAIL}`}
                 className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-[13px] font-semibold text-obsidian transition-all hover:bg-cyan-400"
               >
                 <Mail size={15} strokeWidth={2} /> Email
               </a>
               <a
-                href="https://wa.me/8801774471120"
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-elevated px-4 py-2.5 text-[13px] font-semibold text-primary transition-colors hover:border-accent-emerald/50 hover:text-accent-emerald"
@@ -187,7 +188,7 @@ export default function AboutPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-elevated px-4 py-2.5 text-[13px] font-semibold text-primary transition-colors hover:border-accent/50 hover:text-accent"
               >
-                <GithubIcon size={15} /> GitHub — 20+ repos
+                <GithubIcon size={15} /> GitHub, 20+ repos
               </a>
               <a
                 href="https://www.facebook.com/rakibul.hassan.269825"
@@ -257,7 +258,7 @@ export default function AboutPage() {
             / Location
           </p>
           <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
-            Based in Chirirbandar, Dinajpur — working worldwide.
+            Based in Chirirbandar, Dinajpur, working worldwide.
           </h2>
         </Reveal>
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
@@ -299,7 +300,7 @@ export default function AboutPage() {
                   Open in Google Maps <ExternalLink size={15} strokeWidth={2} />
                 </a>
                 <a
-                  href="https://wa.me/8801774471120"
+                  href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl border border-border-subtle px-4 py-2.5 text-[13px] font-semibold transition-colors hover:border-accent"
@@ -328,7 +329,7 @@ export default function AboutPage() {
           Complete technical matrix
         </h2>
 
-        {/* Founder capability graph — n8n-style node map */}
+        {/* Founder capability graph: n8n-style node map */}
         <Reveal delay={0.15} className="mt-8">
           <SkillsGraphFlow />
         </Reveal>
@@ -367,7 +368,7 @@ export default function AboutPage() {
               Work directly with the architect.
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-secondary">
-              Fixed prices, full code ownership, 60-day free maintenance — from a
+              Fixed prices, full code ownership, 60-day free maintenance, from a
               $650 landing page to a $20,000 Rust ecosystem.
             </p>
           </div>

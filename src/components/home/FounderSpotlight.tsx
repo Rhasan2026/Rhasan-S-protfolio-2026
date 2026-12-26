@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { BadgeCheck, ArrowRight } from "lucide-react";
-import { fadeUp, staggerContainer, viewportOnce } from "@/components/motion";
+import { fadeUp, staggerContainer, viewportOnce } from "@/components/dynamic/DynamicLayouts";
 
 const CREDENTIALS = [
   "20+ production apps delivered",
@@ -35,7 +35,7 @@ export default function FounderSpotlight() {
           />
           <Image
             src="/images/rakibul-hasan.png"
-            alt="Rakibul Hasan (Rhasan@dev) — Senior Full-Stack Developer, AI/RAG Systems Architect & Studio Lead"
+            alt="Rakibul Hasan (Rhasan@dev), Senior Full-Stack Developer, AI/RAG Systems Architect & Studio Lead"
             width={450}
             height={450}
             priority
@@ -53,13 +53,13 @@ export default function FounderSpotlight() {
             / Founder Spotlight
           </p>
           <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary sm:text-4xl">
-            Work directly with the lead architect — no agency middlemen.
+            Work directly with the lead architect, no agency middlemen.
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-secondary">
             <span className="font-semibold text-primary">Rakibul Hasan (Rhasan@dev)</span>{" "}
             is a Senior Full-Stack Developer, AI/RAG Systems Architect and Studio
             Lead based in Dhaka, Bangladesh, serving global remote clients. He
-            personally architects every system — from the PostgreSQL schema to the
+            personally architects every system, from the PostgreSQL schema to the
             last shader uniform.
           </p>
           <ul className="mt-6 space-y-3">

@@ -1,5 +1,5 @@
 /**
- * Brand/social icons (removed from lucide-react — kept as first-party SVGs).
+ * Brand/social icons (removed from lucide-react: kept as first-party SVGs).
  */
 import type { SVGProps } from "react";
 

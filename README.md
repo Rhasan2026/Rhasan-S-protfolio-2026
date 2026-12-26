@@ -2,7 +2,7 @@
 
 # RhasanStudio
 
-**Obsidian Cyber-Minimalist AI & Engineering Agency (Rhasan@dev) — website design, development, DevOps & CI/CD, Rust, AI SaaS, 3D experiences, SEO/GEO and image post-production.**
+**Obsidian Cyber-Minimalist AI & Engineering Agency (Rhasan@dev): website design, development, DevOps & CI/CD, Rust, AI SaaS, 3D experiences, SEO/GEO and image post-production.**
 
 Fixed-price builds **$650–$20,000** · Image post-production from **$0.25/image** · **60-day free maintenance warranty**
 
@@ -45,28 +45,28 @@ Fixed-price builds **$650–$20,000** · Image post-production from **$0.25/imag
 
 ## About
 
-**RhasanStudio** is the production website and lead platform of an AI & engineering agency led by **Rakibul Hasan (`Rhasan@dev`)**. It combines a marketing site, interactive tools (scope calculator, AI image generator, image compressor, e-book vault), a visual post-production studio showcase, and an authenticated admin dashboard — backed by Prisma + Supabase PostgreSQL.
+**RhasanStudio** is the production website and lead platform of an AI & engineering agency led by **Rakibul Hasan (`Rhasan@dev`)**. It combines a marketing site, interactive tools (scope calculator, AI image generator, image compressor, e-book vault), a visual post-production studio showcase, and an authenticated admin dashboard: backed by Prisma + Supabase PostgreSQL.
 
 Every project ships with a **60-day free maintenance warranty**: bug fixes, uptime monitoring, dependency security patches and minor tweaks after launch.
 
 ## Features
 
-- **Marketing site** — home, services, studio, growth, free-tools and about pages with programmatic SEO (per-page metadata, canonicals, OpenGraph, JSON-LD `Person`/`Service`/`FAQPage`)
-- **Website design & development** — UI/UX design systems, accessibility-first interfaces, and type-safe Next.js/React/Rust builds (see the Design · Development · DevOps section on `/services`)
-- **DevOps & CI/CD** — GitHub Actions gates (lint/types/tests/build), Cloudflare Workers deploys via Workers Builds on every push, Docker/VPS options, uptime monitoring — this repo runs on exactly that pipeline
-- **8 long-tail solution pages** — generated statically from one catalog (`src/lib/solutions.ts`) with their own metadata and Service + FAQ structured data
-- **Interactive delivery diagrams** — XYFlow node graphs for pipelines, skills, tools, search visibility and retouching (6 pipeline views)
-- **3D living sky** — a Three.js night-sky background with aurora seas, meteors and a visitor-facing console; lazy-loaded so it never blocks the first paint, with reduced-motion support
-- **Neural core hero** — React Three Fiber canvas, SSR-safe via `next/dynamic`
-- **Scope calculator & pricing** — persisted draft (localStorage), transparent fixed-price tiers
+- **Marketing site**, home, services, studio, growth, free-tools and about pages with programmatic SEO (per-page metadata, canonicals, OpenGraph, JSON-LD `Person`/`Service`/`FAQPage`)
+- **Website design & development**, UI/UX design systems, accessibility-first interfaces, and type-safe Next.js/React/Rust builds (see the Design · Development · DevOps section on `/services`)
+- **DevOps & CI/CD**, GitHub Actions gates (lint/types/tests/build), Cloudflare Workers deploys via Workers Builds on every push, Docker/VPS options, uptime monitoring, this repo runs on exactly that pipeline
+- **8 long-tail solution pages**, generated statically from one catalog (`src/lib/solutions.ts`) with their own metadata and Service + FAQ structured data
+- **Interactive delivery diagrams**, XYFlow node graphs for pipelines, skills, tools, search visibility and retouching (6 pipeline views)
+- **3D living sky**, a Three.js night-sky background with aurora seas, meteors and a visitor-facing console; lazy-loaded so it never blocks the first paint, with reduced-motion support
+- **Neural core hero**, React Three Fiber canvas, SSR-safe via `next/dynamic`
+- **Scope calculator & pricing**, persisted draft (localStorage), transparent fixed-price tiers
 - **Free tools**
   - AI image generator (`/api/generate-image`, rate-limited provider proxy)
   - Client-side image compressor
-  - E-book vault — gated PDF downloads with download logging
-- **Studio** — draggable before/after clipping-path comparison slider, free-trial request form, estimator
-- **Lead capture** — quote / free-trial / e-book forms validated with Zod, rate-limited, stored in PostgreSQL
-- **Admin dashboard** — authenticated (`/admin`) view of all quotes, trials and downloads
-- **SEO/GEO ready** — sitemap, robots rules for search + AI crawlers, OpenGraph image, FAQ schema
+  - E-book vault, gated PDF downloads with download logging
+- **Studio**, draggable before/after clipping-path comparison slider, free-trial request form, estimator
+- **Lead capture**, quote / free-trial / e-book forms validated with Zod, rate-limited, stored in PostgreSQL
+- **Admin dashboard**, authenticated (`/admin`) view of all quotes, trials and downloads
+- **SEO/GEO ready**, sitemap, robots rules for search + AI crawlers, OpenGraph image, FAQ schema
 
 ## Tech Stack
 
@@ -80,7 +80,7 @@ Every project ships with a **60-day free maintenance warranty**: bug fixes, upti
 | 3D | three · @react-three/fiber | ^0.187.0 · ^9.8.2 |
 | Diagrams | @xyflow/react | ^13.1.0 |
 | ORM | Prisma (`prisma` + `@prisma/client`) | 6.4.0 |
-| Database | Supabase PostgreSQL 17 (pooled) | — |
+| Database | Supabase PostgreSQL 17 (pooled) |, |
 | Validation | Zod | ^4.6.7 |
 | Auth | bcryptjs (password hashing) · jose (JWT sessions) | ^3.0.3 · ^6.3.1 |
 | AI image gateway | z-ai-web-dev-sdk | ^0.0.18 |
@@ -107,7 +107,7 @@ Runtime queries use `DATABASE_URL` (transaction-mode pooler, `pgbouncer=true`); 
 
 | Route | Description |
 |---|---|
-| `/` | Home — hero, capabilities bento, case studies, pipeline flow, founder spotlight |
+| `/` | Home, hero, capabilities bento, case studies, pipeline flow, founder spotlight |
 | `/about` | About the founder and agency |
 | `/services` | Services and pricing tiers |
 | `/studio` | Visual post-production studio (before/after, estimator, free trial) |
@@ -115,7 +115,7 @@ Runtime queries use `DATABASE_URL` (transaction-mode pooler, `pgbouncer=true`); 
 | `/free-tools` | AI image generator, compressor, e-book vault |
 | `/solutions/[slug]` | 8 programmatic landing pages (see `src/lib/solutions.ts`) |
 | `/admin/login` | Admin sign-in (noindex) |
-| `/admin` | Admin dashboard — quotes, trials, downloads (auth-guarded) |
+| `/admin` | Admin dashboard, quotes, trials, downloads (auth-guarded) |
 | `/api/health` | Public health check (pings the database, never cached) |
 | `/api/generate-image` | `POST` AI image generation (Zod-validated, rate-limited) |
 | `/sitemap.xml` · `/robots.txt` · `/opengraph-image` | Generated SEO files |
@@ -128,7 +128,7 @@ Runtime queries use `DATABASE_URL` (transaction-mode pooler, `pgbouncer=true`); 
 # 1. Configure environment
 cp .env.example .env
 #    Fill in DATABASE_URL + DIRECT_URL (Supabase pooler URLs),
-#    ADMIN_EMAIL, ADMIN_PASSWORD_HASH, SESSION_SECRET — see below.
+#    ADMIN_EMAIL, ADMIN_PASSWORD_HASH, SESSION_SECRET, see below.
 
 # 2. Install dependencies (postinstall runs `prisma generate`)
 npm install
@@ -149,10 +149,10 @@ npm run dev            # http://localhost:3000
 
 | Variable | Required | Description |
 |---|---|---|
-| `DATABASE_URL` | Yes | PostgreSQL via the **transaction-mode pooler** (port 6543, `?pgbouncer=true`) — used by the running app |
-| `DIRECT_URL` | Yes | PostgreSQL via the **session-mode pooler** (port 5432) — used by Prisma migrations |
+| `DATABASE_URL` | Yes | PostgreSQL via the **transaction-mode pooler** (port 6543, `?pgbouncer=true`), used by the running app |
+| `DIRECT_URL` | Yes | PostgreSQL via the **session-mode pooler** (port 5432), used by Prisma migrations |
 | `ADMIN_EMAIL` | Yes (for `/admin`) | The single admin login email |
-| `ADMIN_PASSWORD_HASH` | Yes (for `/admin`) | bcrypt hash (cost 12) of the admin password — generate with the helper below |
+| `ADMIN_PASSWORD_HASH` | Yes (for `/admin`) | bcrypt hash (cost 12) of the admin password, generate with the helper below |
 | `SESSION_SECRET` | Yes (for `/admin`) | JWT signing secret, minimum 32 characters |
 
 Generate the admin password hash and a session secret:
@@ -189,7 +189,7 @@ npm run db:seed            # seed catalog tables (idempotent)
 
 ## Authentication & Admin
 
-Single-admin authentication guarding `/admin` — there is intentionally **no public sign-up**.
+Single-admin authentication guarding `/admin`, there is intentionally **no public sign-up**.
 
 - **Login:** `/admin/login` → server action (`src/lib/auth-actions.ts`) → bcrypt verify → HS256 JWT (jose) in an **httpOnly, SameSite=Lax** cookie (Secure in production, 7-day expiry)
 - **Guard:** `src/proxy.ts` redirects unauthenticated `/admin/*` to login; pages re-verify server-side via `requireAdmin()` (`src/lib/auth.ts`)
@@ -216,13 +216,13 @@ Test commands (not npm scripts): `npx tsc --noEmit` · `npx vitest run`
 
 **35 tests across 7 files** (`src/**/*.test.*`), covering:
 
-- `src/lib/auth.test.ts` — session round-trip, tamper/wrong-secret/expiry rejection, credential accept/reject, unconfigured fail-closed
-- `src/lib/actions.test.ts` — Zod validation of quote/trial forms (incl. https-only sample-link guard)
-- `src/lib/rate-limit.test.ts` — sliding window + spoof-resistant client-IP derivation
-- `src/lib/store.test.ts` — Prisma mapping (JSON-encoded modules) and capacity guard
-- `src/app/api/health/route.test.ts` — 200 / 503(ping failure) contract
-- `src/app/api/generate-image/route.test.ts` — 400 validation, data-URL success, no provider-error leakage
-- `src/components/seo/JsonLdSchema.test.tsx` — Person schema fields
+- `src/lib/auth.test.ts`, session round-trip, tamper/wrong-secret/expiry rejection, credential accept/reject, unconfigured fail-closed
+- `src/lib/actions.test.ts`, Zod validation of quote/trial forms (incl. https-only sample-link guard)
+- `src/lib/rate-limit.test.ts`, sliding window + spoof-resistant client-IP derivation
+- `src/lib/store.test.ts`, Prisma mapping (JSON-encoded modules) and capacity guard
+- `src/app/api/health/route.test.ts`, 200 / 503(ping failure) contract
+- `src/app/api/generate-image/route.test.ts`, 400 validation, data-URL success, no provider-error leakage
+- `src/components/seo/JsonLdSchema.test.tsx`, Person schema fields
 
 Run locally:
 
@@ -248,86 +248,86 @@ npm run build      # production build
 
 ```
 rhasan-studio/
-├── .github/workflows/ci.yml   # lint → types → tests → build
-├── prisma/
-│   ├── schema.prisma          # 5 models (3 transactional + 2 catalog)
-│   ├── migrations/            # init → enable_rls → full_database
-│   └── seed.ts                # idempotent catalog seed (tsx)
-├── public/
-│   ├── ebooks/                # downloadable PDFs
-│   └── images/                # studio/founder imagery
-├── scripts/
-│   ├── hash-admin-password.mjs
-│   ├── make_ebooks.py         # e-book generation
-│   ├── make_before_after.py   # before/after asset generation
-│   └── visual_qa*.sh          # visual QA helpers
-├── src/
-│   ├── app/                   # routes (pages, api, admin, sitemap, robots)
-│   │   ├── admin/             # login + dashboard
-│   │   ├── api/               # health · generate-image
-│   │   └── solutions/[slug]/  # programmatic SEO pages
-│   ├── components/
-│   │   ├── admin/             # login form
-│   │   ├── architecture/      # system blueprint SVG
-│   │   ├── background/        # 3D sky + sky console
-│   │   ├── brand/             # logo + icons
-│   │   ├── dynamic/           # shared motion/layout primitives
-│   │   ├── flow/              # XYFlow pipeline diagrams (6 views + shared canvas)
-│   │   ├── home/              # hero, bento, case studies, founder
-│   │   ├── layout/            # navbar, footer, scroll progress
-│   │   ├── motion/            # reveal animations
-│   │   ├── pricing/           # tiers + scope calculator
-│   │   ├── seo/               # JSON-LD components
-│   │   ├── studio/            # before/after slider, estimator, trial form
-│   │   ├── three/             # neural-core canvas
-│   │   └── tools/             # AI generator, compressor, e-book vault
-│   ├── lib/
-│   │   ├── actions.ts         # quote/trial/ebook server actions
-│   │   ├── auth.ts            # admin credentials + session guard
-│   │   ├── auth-actions.ts    # login/logout actions
-│   │   ├── session.ts         # JWT sign/verify (jose)
-│   │   ├── store.ts           # Prisma data access
-│   │   ├── prisma.ts          # PrismaClient singleton
-│   │   ├── rate-limit.ts      # sliding-window limiter + client IP
-│   │   ├── solutions.ts       # 8-entry SEO catalog (seed source)
-│   │   └── ebooks.ts          # e-book catalog (seed source)
-│   └── proxy.ts               # /admin route guard (Next 16 Proxy)
-└── package.json
+├ .github/workflows/ci.yml   # lint → types → tests → build
+├ prisma/
+│   ├ schema.prisma          # 5 models (3 transactional + 2 catalog)
+│   ├ migrations/            # init → enable_rls → full_database
+│   └ seed.ts                # idempotent catalog seed (tsx)
+├ public/
+│   ├ ebooks/                # downloadable PDFs
+│   └ images/                # studio/founder imagery
+├ scripts/
+│   ├ hash-admin-password.mjs
+│   ├ make_ebooks.py         # e-book generation
+│   ├ make_before_after.py   # before/after asset generation
+│   └ visual_qa*.sh          # visual QA helpers
+├ src/
+│   ├ app/                   # routes (pages, api, admin, sitemap, robots)
+│   │   ├ admin/             # login + dashboard
+│   │   ├ api/               # health · generate-image
+│   │   └ solutions/[slug]/  # programmatic SEO pages
+│   ├ components/
+│   │   ├ admin/             # login form
+│   │   ├ architecture/      # system blueprint SVG
+│   │   ├ background/        # 3D sky + sky console
+│   │   ├ brand/             # logo + icons
+│   │   ├ dynamic/           # shared motion/layout primitives
+│   │   ├ flow/              # XYFlow pipeline diagrams (6 views + shared canvas)
+│   │   ├ home/              # hero, bento, case studies, founder
+│   │   ├ layout/            # navbar, footer, scroll progress
+│   │   ├ motion/            # reveal animations
+│   │   ├ pricing/           # tiers + scope calculator
+│   │   ├ seo/               # JSON-LD components
+│   │   ├ studio/            # before/after slider, estimator, trial form
+│   │   ├ three/             # neural-core canvas
+│   │   └ tools/             # AI generator, compressor, e-book vault
+│   ├ lib/
+│   │   ├ actions.ts         # quote/trial/ebook server actions
+│   │   ├ auth.ts            # admin credentials + session guard
+│   │   ├ auth-actions.ts    # login/logout actions
+│   │   ├ session.ts         # JWT sign/verify (jose)
+│   │   ├ store.ts           # Prisma data access
+│   │   ├ prisma.ts          # PrismaClient singleton
+│   │   ├ rate-limit.ts      # sliding-window limiter + client IP
+│   │   ├ solutions.ts       # 8-entry SEO catalog (seed source)
+│   │   └ ebooks.ts          # e-book catalog (seed source)
+│   └ proxy.ts               # /admin route guard (Next 16 Proxy)
+└ package.json
 ```
 
 ## Google Maps & Local Visibility
 
-On-site signals are in place: `ProfessionalService` + `Person` schema with geo coordinates (25.6625, 88.7833 — Chirirbandar, Dinajpur 5240, Rangpur) and a `hasMap` Google Maps link, visible map links in the footer and about page, and an entity summary in `/llms.txt`.
+On-site signals are in place: `ProfessionalService` + `Person` schema with geo coordinates (25.6625, 88.7833, Chirirbandar, Dinajpur 5240, Rangpur) and a `hasMap` Google Maps link, visible map links in the footer and about page, and an entity summary in `/llms.txt`.
 
-**Remaining owner-only step** — create a free Google Business Profile at [business.google.com](https://business.google.com):
+**Remaining owner-only step**: create a free Google Business Profile at [business.google.com](https://business.google.com):
 
 1. Business name: `RhasanStudio (Rhasan@dev)`
 2. Categories: Web designer (primary), Software company
-3. Service areas: Dinajpur, Rangpur, Bangladesh + remote worldwide (service-area business — no street address needs to be shown)
+3. Service areas: Dinajpur, Rangpur, Bangladesh + remote worldwide (service-area business, no street address needs to be shown)
 4. Website: your live URL · Phone/WhatsApp and email: same as in the footer
 5. Add photos (workspace, founder, project screenshots) and complete Google's verification
-6. Ask happy clients for Google reviews — profile completeness + reviews are the main local ranking levers beyond this codebase
+6. Ask happy clients for Google reviews, profile completeness + reviews are the main local ranking levers beyond this codebase
 
 ## Deployment
 
 ### Cloudflare Workers (live)
 
-Production runs on **Cloudflare Workers** via [vinext](https://github.com/cloudflare/vinext) (the existing Next.js app builds alongside it unchanged): **https://rhasanstudio.rakibul-kimi-batch.workers.dev** — also deployed automatically by Cloudflare Workers Builds on every push to `main` (Worker name in `cloudflare.config.ts` must stay `rhasanstudio` to match the Git-connected build project)
+Production runs on **Cloudflare Workers** via [vinext](https://github.com/cloudflare/vinext) (the existing Next.js app builds alongside it unchanged): **https://rhasanstudio.rakibul-kimi-batch.workers.dev**, also deployed automatically by Cloudflare Workers Builds on every push to `main` (Worker name in `cloudflare.config.ts` must stay `rhasanstudio` to match the Git-connected build project)
 
 - **Config:** `cloudflare.config.ts` (Worker `rhasanstudio`, static-assets cache, Cloudflare Images, Hyperdrive binding) + `vite.config.ts` (vinext + Cloudflare plugins). Build output under `.cloudflare/` is gitignored.
 - **Database:** Prisma runs on the pg driver adapter fed by the **Hyperdrive** binding (`HYPERDRIVE`), which pools the Supabase origin (session pooler). The client is generated with `engineType = "library"` + `driverAdapters` preview so it executes in workerd (see `src/lib/prisma.ts`).
 - **Secrets** (values live in `.env`, never in git): declared with `bindings.secret()` in the config and uploaded once:
   `cf workers secrets update ADMIN_EMAIL --worker rhasanstudio --text <value>` (same for `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, `DATABASE_URL`)
 - **Deploy:** `npm run deploy:vinext` (requires `cf auth login` or `CLOUDFLARE_API_TOKEN`)
-- **Local Worker preview:** `npm run build:vinext && npm run start:vinext`, with `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` set to your session-pooler URL (`?sslmode=require`) so the local Hyperdrive binding can reach the database. Copy `.dev.vars.example` to `.dev.vars` for local secret values. (In vinext dev/preview the admin login may report “not configured” — test auth locally with `npm run dev` (Next.js), which reads `.env` directly; deployed secrets are authoritative.)
+- **Local Worker preview:** `npm run build:vinext && npm run start:vinext`, with `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` set to your session-pooler URL (`?sslmode=require`) so the local Hyperdrive binding can reach the database. Copy `.dev.vars.example` to `.dev.vars` for local secret values. (In vinext dev/preview the admin login may report “not configured”, test auth locally with `npm run dev` (Next.js), which reads `.env` directly; deployed secrets are authoritative.)
 
 ### Node.js (alternative)
 
 1. Set all variables from [.env.example](.env.example) in your host (never commit the real `.env`).
-2. `npm install` — the `postinstall` hook runs `prisma generate`.
+2. `npm install`, the `postinstall` hook runs `prisma generate`.
 3. Apply migrations: `npx prisma migrate deploy` (uses `DIRECT_URL`).
 4. Optionally seed the catalog: `npm run db:seed`.
-5. `npm run build && npm run start` on any Node.js 22+ host — instances are stateless apart from in-memory rate-limit buckets.
+5. `npm run build && npm run start` on any Node.js 22+ host, instances are stateless apart from in-memory rate-limit buckets.
 
 ## Content Management
 
@@ -342,9 +342,9 @@ Pages render statically from code catalogs. To change content:
 
 ## Flagship Projects
 
-1. **[OllamoMUI](https://ollamomui.vercel.app/)** — free local LLM proxy (OpenAI/Anthropic/Groq/DeepSeek support)
-2. **[GradBridge](https://grad-bridge-beta.vercel.app/)** — AI agent workspace for CS graduates
-3. **ClippingBD Pipeline** — enterprise e-commerce visual post-production workflow
+1. **[OllamoMUI](https://ollamomui.vercel.app/)**, free local LLM proxy (OpenAI/Anthropic/Groq/DeepSeek support)
+2. **[GradBridge](https://grad-bridge-beta.vercel.app/)**, AI agent workspace for CS graduates
+3. **ClippingBD Pipeline**, enterprise e-commerce visual post-production workflow
 
 ---
 

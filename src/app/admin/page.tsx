@@ -114,7 +114,7 @@ export default async function AdminPage() {
                           {t.sampleLink}
                         </a>
                       ) : (
-                        "—"
+                        ", "
                       )}
                     </td>
                     <td className={td}>{t.instructions}</td>

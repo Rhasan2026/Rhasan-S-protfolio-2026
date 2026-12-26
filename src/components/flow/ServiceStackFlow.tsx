@@ -8,13 +8,13 @@ import GlassNode, { type GlassNodeData } from "./GlassNode";
 const nodeTypes: NodeTypes = { glass: GlassNode };
 
 /**
- * SERVICES — "Compose your stack."
+ * SERVICES: "Compose your stack."
  * Real fixed-price tiers on the left, engineering modules on the right.
  * Drag a wire from a tier's dot onto any module to compose the exact
  * stack you'd get in the quote calculator below.
  */
 const initialNodes: Node<GlassNodeData>[] = [
-  // Tier nodes (left column)
+ // Tier nodes (left column)
   {
     id: "tier-starter",
     type: "glass",
@@ -68,7 +68,7 @@ const initialNodes: Node<GlassNodeData>[] = [
     },
   },
 
-  // Module nodes (right column)
+ // Module nodes (right column)
   {
     id: "mod-next",
     type: "glass",

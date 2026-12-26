@@ -1,13 +1,13 @@
 import { Reveal } from "@/components/dynamic/DynamicLayouts";
 
 /**
- * FinalCta — the closing conversion band used on every content page.
+ * FinalCta: the closing conversion band used on every content page.
  *
  * Every long page (blog post, solution, dashboard, free-tools, growth) ends
  * the same way: a short trust line, a primary action into the quote
  * calculator and a secondary action into the studio. Keeping one component
  * keeps the CTA label, endpoint and micro-trust copy identical across the
- * site — a client can only remember one next step.
+ * site: a client can only remember one next step.
  */
 export default function FinalCta() {
   return (
@@ -34,19 +34,7 @@ export default function FinalCta() {
                 href="/services#quote"
                 className="btn-premium inline-flex items-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-sm font-semibold text-obsidian transition-all duration-300 hover:bg-cyan-400 hover:shadow-lg shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)]"
               >
-                Scope your project →
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
+                Scope your project
               </a>
               <a
                 href="/studio"

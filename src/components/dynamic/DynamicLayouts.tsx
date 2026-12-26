@@ -17,7 +17,7 @@ import {
 } from "react";
 
 /* ═══════════════════════════════════════════════════════════════
-   DynamicLayouts — THE single source of truth for every dynamic
+   DynamicLayouts, THE single source of truth for every dynamic
    behaviour, layout primitive and skeleton on the site.
 
    One file powers all pages & components:
@@ -29,7 +29,7 @@ import {
      §6  Route skeletons   (6 unique, route-mirrored layouts)
    ═══════════════════════════════════════════════════════════════ */
 
-/* ── §1 Motion language ─────────────────────────────────────── */
+/* §1 Motion language */
 
 export const APPLE_EASE = [0.16, 1, 0.3, 1] as const;
 export const APPLE_SPRING = {
@@ -74,9 +74,9 @@ export const blurChild: Variants = {
   },
 };
 
-/* ── §2 Reveal primitives ───────────────────────────────────── */
+/* §2 Reveal primitives */
 
-/** Blur-in + rise — the signature Apple keynote text entrance. */
+/** Blur-in + rise: the signature Apple keynote text entrance. */
 export function Reveal({
   children,
   delay = 0,
@@ -132,7 +132,7 @@ export function WordReveal({
           viewport={inViewViewport}
         >
           {/* Inner span slides up from below; the OUTER span is the
-              intersection observer — observing a translated element that is
+              intersection observer, observing a translated element that is
               clipped by its own overflow-hidden parent never fires, so the
               observer lives on the unclipped wrapper instead. */}
           <motion.span
@@ -161,7 +161,7 @@ export function WordReveal({
   );
 }
 
-/** Scroll-linked parallax — element drifts at its own speed while the page scrolls. */
+/** Scroll-linked parallax: element drifts at its own speed while the page scrolls. */
 export function Parallax({
   children,
   distance = 60,
@@ -184,7 +184,7 @@ export function Parallax({
   );
 }
 
-/** Scroll-linked fade + scale — sections gently settle away (Apple hero exit). */
+/** Scroll-linked fade + scale: sections gently settle away (Apple hero exit). */
 export function ScrollFadeScale({
   children,
   className,
@@ -212,7 +212,7 @@ export function ScrollFadeScale({
   );
 }
 
-/* ── §3 Page chrome — shared layout primitives ──────────────── */
+/* §3 Page chrome: shared layout primitives */
 
 /** One responsive page container used by every section on every route. */
 export function Container({
@@ -235,7 +235,7 @@ export function Container({
   );
 }
 
-/** Responsive auto-fit grid — 1 column on mobile, per-breakpoint above. */
+/** Responsive auto-fit grid: 1 column on mobile, per-breakpoint above. */
 export function FluidGrid({
   children,
   cols = 3,
@@ -257,7 +257,7 @@ export function FluidGrid({
   );
 }
 
-/** Glassmorphic card base — one card style across the whole site. */
+/** Glassmorphic card base: one card style across the whole site. */
 export function GlassCard({
   children,
   className = "",
@@ -279,7 +279,7 @@ export function GlassCard({
 }
 
 /**
- * SectionShell — one uniform, responsive section header used by every
+ * SectionShell: one uniform, responsive section header used by every
  * page: mono eyebrow, blur-revealed display heading, secondary lede and
  * an optional glow hairline. Reduces every hand-rolled section header
  * to a single dynamic primitive.
@@ -347,7 +347,7 @@ export function SectionShell({
 }
 
 /**
- * PageHero — Apple-style page hero shared by every route.
+ * PageHero: Apple-style page hero shared by every route.
  * Eyebrow fades first, headline reveals word-by-word with blur,
  * description rises, badges spring in. Accent color per page.
  */
@@ -431,7 +431,7 @@ export function PageHero({
   );
 }
 
-/* ── §4 Responsive hooks ────────────────────────────────────── */
+/* §4 Responsive hooks */
 
 /** SSR-safe media query hook (mobile detection, reduced motion, etc.). */
 export function useMediaQuery(query: string): boolean {
@@ -453,11 +453,11 @@ export function useMediaQuery(query: string): boolean {
       () => (mq ??= window.matchMedia(query)).matches,
     ] as const;
   }, [query]);
-  // Server snapshot is always false — no hydration mismatch possible.
+ // Server snapshot is always false: no hydration mismatch possible.
   return useSyncExternalStore(subscribe, getSnapshot, () => false);
 }
 
-/** True only after hydration — the canonical no-setState-in-effect mount flag. */
+/** True only after hydration: the canonical no-setState-in-effect mount flag. */
 const emptySubscribe = () => () => {};
 export function useMounted(): boolean {
   return useSyncExternalStore(
@@ -471,9 +471,9 @@ export function useIsMobile(): boolean {
   return useMediaQuery("(max-width: 767px)");
 }
 
-/* ── §5 Skeleton kit ────────────────────────────────────────── */
+/* §5 Skeleton kit */
 
-/** Shimmering placeholder bone — the atom of every loading state. */
+/** Shimmering placeholder bone: the atom of every loading state. */
 export function Bone({ className = "" }: { className?: string }) {
   return <div className={`shimmer rounded-xl ${className}`} aria-hidden />;
 }
@@ -501,7 +501,7 @@ export function SkeletonText({
   );
 }
 
-/* ── §6 Route skeletons — one unique shimmer layout per route ─ */
+/* §6 Route skeletons: one unique shimmer layout per route ─ */
 
 function SkeletonShell({ children }: { children: ReactNode }) {
   return (
@@ -515,10 +515,10 @@ function SkeletonShell({ children }: { children: ReactNode }) {
   );
 }
 
-/* ── §7 Floating back-to-top — global page chrome ──────────── */
+/* §7 Floating back-to-top: global page chrome */
 
 /**
- * BackToTop — glass aurora button that floats in above the footer after
+ * BackToTop: glass aurora button that floats in above the footer after
  * the user scrolls past ~1.5 viewport heights. Springs in from the
  * bottom, respects reduced motion, and is thumb-reachable + safe-area
  * aware on mobile.
@@ -573,7 +573,7 @@ export function BackToTop() {
 }
 
 
-/** Home — hero stack, tab pills, bento grid */
+/** Home: hero stack, tab pills, bento grid */
 export function HomeSkeleton() {
   return (
     <SkeletonShell>
@@ -598,7 +598,7 @@ export function HomeSkeleton() {
   );
 }
 
-/** Services — pricing tiers + calculator panel */
+/** Services: pricing tiers + calculator panel */
 export function ServicesSkeleton() {
   return (
     <SkeletonShell>
@@ -614,7 +614,7 @@ export function ServicesSkeleton() {
   );
 }
 
-/** Studio — before/after stage + rate cards */
+/** Studio: before/after stage + rate cards */
 export function StudioSkeleton() {
   return (
     <SkeletonShell>
@@ -630,7 +630,7 @@ export function StudioSkeleton() {
   );
 }
 
-/** Growth — funnel tiers + metrics */
+/** Growth: funnel tiers + metrics */
 export function GrowthSkeleton() {
   return (
     <SkeletonShell>
@@ -650,7 +650,7 @@ export function GrowthSkeleton() {
   );
 }
 
-/** Free tools — tool cards + e-book vault grid */
+/** Free tools: tool cards + e-book vault grid */
 export function FreeToolsSkeleton() {
   return (
     <SkeletonShell>
@@ -669,7 +669,7 @@ export function FreeToolsSkeleton() {
   );
 }
 
-/** About — founder profile + timeline */
+/** About: founder profile + timeline */
 export function AboutSkeleton() {
   return (
     <SkeletonShell>

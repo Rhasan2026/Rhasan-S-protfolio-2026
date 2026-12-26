@@ -4,7 +4,7 @@ import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/session";
 /**
  * Optimistic route guard for /admin/* (Next.js 16 Proxy convention).
  * Unauthenticated requests redirect to /admin/login. This is defense in
- * depth only — admin pages/actions re-verify the session server-side via
+ * depth only: admin pages/actions re-verify the session server-side via
  * requireAdmin() (src/lib/auth.ts), which is the authoritative check.
  */
 export const config = {

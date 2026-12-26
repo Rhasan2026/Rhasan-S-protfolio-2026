@@ -9,7 +9,7 @@ import GlassNode, { type GlassNodeData } from "./GlassNode";
 const nodeTypes: NodeTypes = { glass: GlassNode };
 
 /**
- * STUDIO — the live retouch pipeline.
+ * STUDIO: the live retouch pipeline.
  * A processing highlight travels stage-by-stage through the graph,
  * exactly how a batch of e-commerce images moves through the studio.
  * Nodes stay draggable; drag between dots to wire custom hand-offs.
@@ -17,7 +17,7 @@ const nodeTypes: NodeTypes = { glass: GlassNode };
 const STAGES = [
   { id: "raw", label: "Raw Upload", sub: "SFTP · API · Drive drop", icon: Upload, accent: "accent" },
   { id: "mask", label: "AI Pre-Mask", sub: "Segmentation draft, 40ms/img", icon: ScanLine, accent: "accent" },
-  { id: "clip", label: "Hand Clipping Path", sub: "100% bezier — no auto-select", icon: PenTool, accent: "accent", chip: "$0.25+" },
+  { id: "clip", label: "Hand Clipping Path", sub: "100% bezier, no auto-select", icon: PenTool, accent: "accent", chip: "$0.25+" },
   { id: "grade", label: "Color Grade", sub: "White balance · retouch · dust", icon: Palette, accent: "accent" },
   { id: "qa", label: "QA Pass", sub: "Senior retoucher sign-off", icon: BadgeCheck, accent: "accent" },
   { id: "ship", label: "Delivery", sub: "Marketplace-ready · any format", icon: Send, accent: "accent-emerald", badge: "6H TRIAL" },
@@ -59,7 +59,7 @@ export default function RetouchPipelineFlow() {
     return () => clearInterval(t);
   }, []);
 
-  // Memoize so the canvas only re-syncs when the highlighted stage changes.
+ // Memoize so the canvas only re-syncs when the highlighted stage changes.
   const nodes = useMemo(() => buildNodes(active), [active]);
   const edges = useMemo(() => buildEdges(active), [active]);
 

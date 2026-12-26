@@ -1,10 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { APPLE_EASE } from "@/components/motion/Reveal";
+import { APPLE_EASE } from "@/components/dynamic/DynamicLayouts";
 
 /**
- * Route transition template — every navigation gets an Apple-style
+ * Route transition template: every navigation gets an Apple-style
  * soft crossfade with a gentle upward settle.
  */
 export default function Template({ children }: { children: React.ReactNode }) {
