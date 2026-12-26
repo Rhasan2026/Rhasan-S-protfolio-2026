@@ -66,7 +66,10 @@ export default function FreeTrialForm() {
       </p>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        <input
+        <div>
+          <label htmlFor="trial-name" className="mb-1.5 block text-[13px] font-medium text-primary">Your name</label>
+          <input
+          id="trial-name"
           required
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -74,7 +77,11 @@ export default function FreeTrialForm() {
           aria-label="Your name"
           className={inputCls}
         />
-        <input
+        </div>
+        <div>
+          <label htmlFor="trial-email" className="mb-1.5 block text-[13px] font-medium text-primary">Email address</label>
+          <input
+          id="trial-email"
           required
           type="email"
           value={email}
@@ -82,7 +89,8 @@ export default function FreeTrialForm() {
           placeholder="Email address"
           aria-label="Email address"
           className={inputCls}
-        />
+          />
+        </div>
       </div>
 
       <fieldset className="mt-3">
@@ -109,22 +117,30 @@ export default function FreeTrialForm() {
         </div>
       </fieldset>
 
-      <input
+      <div className="mt-3">
+        <label htmlFor="trial-link" className="mb-1.5 block text-[13px] font-medium text-primary">Sample image link (optional)</label>
+        <input
+        id="trial-link"
         value={link}
         onChange={(e) => setLink(e.target.value)}
         placeholder="Sample image link (Drive / WeTransfer, optional)"
         aria-label="Sample image link, optional"
-        className={`mt-3 ${inputCls}`}
-      />
-      <textarea
+        className={inputCls}
+        />
+      </div>
+      <div className="mt-3">
+        <label htmlFor="trial-instructions" className="mb-1.5 block text-[13px] font-medium text-primary">Instructions</label>
+        <textarea
+        id="trial-instructions"
         required
         value={instructions}
         onChange={(e) => setInstructions(e.target.value)}
         placeholder="Instructions, background color, deadline, marketplace (Amazon / Shopify…)"
         aria-label="Instructions"
         rows={3}
-        className={`mt-3 resize-none ${inputCls}`}
-      />
+        className={`resize-none ${inputCls}`}
+        />
+      </div>
 
       <button
         type="submit"

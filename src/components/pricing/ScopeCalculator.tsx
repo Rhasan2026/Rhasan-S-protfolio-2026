@@ -271,7 +271,10 @@ export default function ScopeCalculator() {
             03 // Send the brief
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
-            <input
+            <div>
+              <label htmlFor="scope-name" className="mb-1.5 block text-[13px] font-medium text-primary">Your name</label>
+              <input
+              id="scope-name"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -279,7 +282,11 @@ export default function ScopeCalculator() {
               aria-label="Your name"
               className="rounded-xl border border-border-subtle bg-elevated px-4 py-3 text-sm text-primary placeholder:text-muted focus:border-accent/60 focus:outline-none"
             />
-            <input
+            </div>
+            <div>
+              <label htmlFor="scope-email" className="mb-1.5 block text-[13px] font-medium text-primary">Email address</label>
+              <input
+              id="scope-email"
               required
               type="email"
               value={email}
@@ -287,16 +294,24 @@ export default function ScopeCalculator() {
               placeholder="Email address"
               aria-label="Email address"
               className="rounded-xl border border-border-subtle bg-elevated px-4 py-3 text-sm text-primary placeholder:text-muted focus:border-accent/60 focus:outline-none"
-            />
+              />
+            </div>
           </div>
-          <input
+          <div>
+            <label htmlFor="scope-whatsapp" className="mb-1.5 block text-[13px] font-medium text-primary">WhatsApp / phone (optional)</label>
+            <input
+            id="scope-whatsapp"
             value={whatsapp}
             onChange={(e) => setWhatsapp(e.target.value)}
             placeholder="WhatsApp / phone (optional)"
             aria-label="WhatsApp or phone number, optional"
             className="w-full rounded-xl border border-border-subtle bg-elevated px-4 py-3 text-sm text-primary placeholder:text-muted focus:border-accent/60 focus:outline-none"
-          />
-          <textarea
+            />
+          </div>
+          <div>
+            <label htmlFor="scope-brief" className="mb-1.5 block text-[13px] font-medium text-primary">Project brief</label>
+            <textarea
+            id="scope-brief"
             required
             value={brief}
             onChange={(e) => setBrief(e.target.value)}
@@ -305,6 +320,7 @@ export default function ScopeCalculator() {
             rows={4}
             className="w-full resize-none rounded-xl border border-border-subtle bg-elevated px-4 py-3 text-sm text-primary placeholder:text-muted focus:border-accent/60 focus:outline-none"
           />
+          </div>
           <button
             type="submit"
             disabled={pending}

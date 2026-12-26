@@ -5,7 +5,7 @@
  */
 
 import { JsonLd } from "@/components/seo/JsonLd";
-import { SITE_URL, CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/site";
+import { SITE_URL, SITE_NAME, CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/site";
 
 const SITE = SITE_URL;
 
@@ -13,7 +13,7 @@ export const organization = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${SITE}/#organization`,
-  name: "RhasanStudio",
+  name: SITE_NAME,
   alternateName: "Rhasan Studio",
   description:
     "Full-stack web engineering, AI/RAG SaaS, Rust & REA real-time systems, Three.js 3D experiences, SEO/GEO/AEO growth, and high-volume image post-production, from pixel-perfect visuals to production AI.",
@@ -91,7 +91,7 @@ export const person = {
   telephone: CONTACT_PHONE,
   image: `${SITE}/images/opt/rakibul-hasan.webp`,
   url: `${SITE}/about`,
-  worksFor: { "@type": "Organization", name: "RhasanStudio" },
+  worksFor: { "@type": "Organization", name: SITE_NAME },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Dhaka & Chirirbandar, Dinajpur",
