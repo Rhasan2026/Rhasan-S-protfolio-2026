@@ -3,8 +3,10 @@
 Free developer subdomain (via [is-a.dev](https://is-a.dev)) pointing at the
 live Cloudflare Worker: `rhasanstudio.rakibul-kimi-batch.workers.dev`.
 
-Availability was checked on 2026-12-25: no `domains/rhasanstudio.json`
-exists in `is-a-dev/register` yet, so the name is free to register.
+Availability was checked on 2026-12-25 and rechecked on 2026-12-27:
+no `domains/rhasanstudio.json` exists in `is-a-dev/register` yet (raw file
+returns 404) and the name still shows is-a.dev's "Available Domain" page,
+so it remains free to register.
 
 ## Submit the registration (manual, ~2 minutes)
 
@@ -23,6 +25,9 @@ delegate the PR itself.
 
 - Open <https://rhasanstudio.is-a.dev> — it should serve the same live
   Worker (Cloudflare-proxied CNAME, HTTPS via the zone certificate).
+- Verify the app (not a parking page) with
+  `curl https://rhasanstudio.is-a.dev/api/health` — expect JSON with
+  `"dataStore":"ok"`, and a `200` on `/`, `/work` and `/services`.
 - Nothing else to configure on the Worker: no custom-domain attachment is
   needed (or possible) for an externally-managed zone; requests reach this
   Worker via the CNAME target.

@@ -14,7 +14,7 @@ export default async function AdminLoginPage() {
 
   return (
     <div className="mx-auto w-full max-w-md px-4 py-16 sm:px-6">
-      <h1 className="mb-2 text-2xl font-bold">Admin Login</h1>
+      <h1 className="mb-2 text-2xl font-bold text-primary">Admin Login</h1>
       <p className="mb-8 text-sm text-muted">
         Sign in to view project quotes, free-trial requests and e-book downloads.
       </p>

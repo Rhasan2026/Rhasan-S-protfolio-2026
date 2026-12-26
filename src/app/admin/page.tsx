@@ -41,7 +41,7 @@ export default async function AdminPage() {
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Admin Dashboard</h1>
+          <h1 className="text-2xl font-bold text-primary">Admin Dashboard</h1>
           <p className="text-sm text-muted">
             Signed in as {session.email} · {quoteCount} quotes · {trialCount} trials ·{" "}
             {downloadCount} downloads
@@ -58,7 +58,7 @@ export default async function AdminPage() {
       </div>
 
       <section className="mb-10">
-        <h2 className="mb-3 text-lg font-semibold">Latest project quotes</h2>
+        <h2 className="mb-3 text-lg font-semibold text-primary">Latest project quotes</h2>
         {quotes.length === 0 ? (
           <p className="text-sm text-muted">No quote requests yet.</p>
         ) : (
@@ -89,7 +89,7 @@ export default async function AdminPage() {
       </section>
 
       <section className="mb-10">
-        <h2 className="mb-3 text-lg font-semibold">Latest free-trial requests</h2>
+        <h2 className="mb-3 text-lg font-semibold text-primary">Latest free-trial requests</h2>
         {trials.length === 0 ? (
           <p className="text-sm text-muted">No trial requests yet.</p>
         ) : (
@@ -127,7 +127,7 @@ export default async function AdminPage() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold">Latest e-book downloads</h2>
+        <h2 className="mb-3 text-lg font-semibold text-primary">Latest e-book downloads</h2>
         {downloads.length === 0 ? (
           <p className="text-sm text-muted">No downloads logged yet.</p>
         ) : (

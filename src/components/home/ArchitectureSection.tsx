@@ -44,7 +44,7 @@ const PILLARS = [
 
 export default function ArchitectureSection() {
   return (
-    <section id="architecture" className="border-y border-border-subtle bg-card/30">
+    <section id="architecture" className="overflow-hidden border-y border-border-subtle bg-card/30">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <motion.div
           variants={staggerContainer}

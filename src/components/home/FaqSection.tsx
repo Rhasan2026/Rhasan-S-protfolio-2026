@@ -12,11 +12,11 @@ import { WHATSAPP_URL } from "@/lib/site";
  */
 export default function FaqSection() {
   return (
-    <section aria-labelledby="faq-heading" className="mx-auto w-full max-w-4xl px-4 py-16 sm:px-6 sm:py-20">
+    <section aria-labelledby="faq-heading" className="mx-auto w-full max-w-4xl px-4 pt-16 pb-8 sm:px-6 sm:pt-20 sm:pb-10">
       <p className="font-mono text-[11px] font-bold tracking-[0.2em] text-accent uppercase">
         / Answers, upfront
       </p>
-      <h2 id="faq-heading" className="mt-3 text-3xl font-bold sm:text-4xl">
+      <h2 id="faq-heading" className="mt-3 text-3xl font-bold text-primary sm:text-4xl">
         Questions clients ask
       </h2>
       <p className="mt-3 max-w-2xl text-secondary">
@@ -30,7 +30,7 @@ export default function FaqSection() {
             key={item.q}
             className="group rounded-xl border border-border-subtle bg-elevated/60 px-5 py-4 open:border-accent/50"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium marker:hidden [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-primary marker:hidden [&::-webkit-details-marker]:hidden">
               {item.q}
               <ChevronDown
                 size={18}
@@ -44,7 +44,7 @@ export default function FaqSection() {
       </div>
 
       <div className="mt-10 rounded-2xl border border-border-subtle bg-elevated/60 p-6 text-center sm:p-8">
-        <h3 className="text-xl font-bold">Ready to start your project?</h3>
+        <h3 className="text-xl font-bold text-primary">Ready to start your project?</h3>
         <p className="mx-auto mt-2 max-w-xl text-sm text-secondary">
           Tell us what you&apos;re building and get a fixed-price estimate, or test the
           studio with 3 images edited free, no payment required.
@@ -60,13 +60,13 @@ export default function FaqSection() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-border-subtle px-5 py-2.5 text-sm font-semibold transition-colors hover:border-accent"
+            className="inline-flex items-center gap-2 rounded-xl border border-border-subtle px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:border-accent hover:text-accent"
           >
             <MessageCircle size={16} strokeWidth={2} /> Chat on WhatsApp
           </a>
           <Link
             href="/studio"
-            className="inline-flex items-center gap-2 rounded-xl border border-border-subtle px-5 py-2.5 text-sm font-semibold transition-colors hover:border-accent"
+            className="inline-flex items-center gap-2 rounded-xl border border-border-subtle px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:border-accent hover:text-accent"
           >
             Try 3 images free 
           </Link>

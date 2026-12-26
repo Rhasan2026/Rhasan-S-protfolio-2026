@@ -61,7 +61,7 @@ function StageCard({ stage }: { stage: BentoStage }) {
       <div className="flex items-start justify-between">
         <Icon size={26} strokeWidth={1.75} className="text-accent" aria-hidden />
       </div>
-      <h3 className="mt-4 font-display text-lg font-bold tracking-[-0.02em]">{stage.title}</h3>
+      <h3 className="mt-4 font-display text-lg font-bold tracking-[-0.02em] text-primary">{stage.title}</h3>
       <p className="mt-2 flex-1 text-[13.5px] leading-relaxed text-secondary">{stage.text}</p>
       {stage.points && (
         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${stage.title} includes`}>
@@ -96,7 +96,7 @@ export default function BentoPipeline({ stages, layout = "grid3", heading }: Ben
   const grid = (
     <div className={GRID_CLASS[layout]}>
       {stages.map((stage, i) => (
-        <Reveal key={stage.title} delay={i * 0.07} className={spanClass(stage, layout)}>
+        <Reveal key={stage.title} delay={i * 0.07} className={`${spanClass(stage, layout)} h-full`}>
           <StageCard stage={stage} />
         </Reveal>
       ))}
@@ -107,6 +107,7 @@ export default function BentoPipeline({ stages, layout = "grid3", heading }: Ben
 
   return (
     <SectionShell
+      className="overflow-hidden"
       eyebrow={heading.eyebrow}
       title={heading.title}
       accentTitle={heading.accentTitle}

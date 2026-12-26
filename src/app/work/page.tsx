@@ -45,7 +45,7 @@ function SectionHeader({
         <p className="font-mono text-[11px] font-bold tracking-widest text-accent uppercase">{eyebrow}</p>
         <DemoChip />
       </div>
-      <h2 id={headingId} className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em]">{title}</h2>
+      <h2 id={headingId} className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">{title}</h2>
       {children && <div className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">{children}</div>}
     </Reveal>
   );

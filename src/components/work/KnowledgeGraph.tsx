@@ -69,7 +69,7 @@ export default function KnowledgeGraph() {
     <div className="bento-card rounded-2xl p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="font-display text-lg font-bold">Capability map</h3>
+          <h3 className="font-display text-lg font-bold text-primary">Capability map</h3>
           <p className="text-xs text-muted">Select a discipline to inspect its stack</p>
         </div>
         <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 font-mono text-[10px] font-bold tracking-widest text-accent uppercase">

@@ -411,6 +411,12 @@ body {
    obsidian-designed surface readable over the veiled sky. */
 html.sky-light {
   background-color: #dfe8f7;
+  /* Body ink flips too: elements that inherit color (bare headings,
+     summaries, buttons) must turn dark slate in light mode instead of
+     staying near-white. --color-foreground/--color-background track
+     these vars via @theme inline. */
+  --background: #dfe8f7;
+  --foreground: #0f172a;
   /* Full light token set: dark slate text on white/slate surfaces.
      Accent darkened to cyan-700/emerald-700/orange-700 so small mono
      labels meet WCAG AA on light surfaces (indigo #6366F1 already does). */
@@ -496,6 +502,13 @@ html.sky-light .footer-watermark {
   );
 }
 
+/* Hero terminal becomes a clean light card in light mode (white surface,
+   slate border/shadow; inner mono text flips via the theme tokens). */
+html.sky-light .hero-terminal {
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.28);
+}
+
 html.sky-light .bento-card {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.94) 100%);
   border-color: rgba(15, 23, 42, 0.1);
@@ -507,7 +520,7 @@ html.sky-light .bento-card:hover {
 }
 
 html.sky-light .text-gradient-brand {
-  background: linear-gradient(135deg, #0f172a 0%, #0e7490 55%, #4f46e5 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #0369a1 55%, #4338ca 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -518,8 +531,8 @@ html.sky-light .text-gradient-aurora {
   background: linear-gradient(
     110deg,
     #0f172a 10%,
-    #0e7490 35%,
-    #4f46e5 55%,
+    #0369a1 35%,
+    #4338ca 55%,
     #b45309 75%,
     #0f172a 95%
   );

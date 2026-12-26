@@ -11,7 +11,7 @@ import { Reveal } from "@/components/dynamic/DynamicLayouts";
  */
 export default function FinalCta() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <Reveal y={20} blur={14}>
         <div className="relative overflow-hidden rounded-3xl border border-border-subtle bg-gradient-to-br from-card via-elevated to-card p-8 sm:p-12">
           <div

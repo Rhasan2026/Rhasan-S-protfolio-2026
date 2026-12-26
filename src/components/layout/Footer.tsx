@@ -29,7 +29,7 @@ const COMPANY_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="relative mt-24 overflow-hidden">
+    <footer className="relative mt-10 overflow-hidden">
       {/* Aurora hairline: the footer's luminous roofline */}
       <div className="hairline-glow absolute inset-x-0 top-0" aria-hidden />
 

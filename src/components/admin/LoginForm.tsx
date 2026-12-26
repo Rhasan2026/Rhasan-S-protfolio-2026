@@ -38,7 +38,7 @@ export default function LoginForm() {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-lg border border-border-subtle bg-obsidian px-3 py-2.5 text-foreground outline-none focus:border-accent"
+          className="w-full rounded-lg border border-border-subtle bg-obsidian px-3 py-2.5 text-white outline-none focus:border-accent"
         />
       </div>
       <div>
@@ -52,7 +52,7 @@ export default function LoginForm() {
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full rounded-lg border border-border-subtle bg-obsidian px-3 py-2.5 text-foreground outline-none focus:border-accent"
+          className="w-full rounded-lg border border-border-subtle bg-obsidian px-3 py-2.5 text-white outline-none focus:border-accent"
         />
       </div>
       {error && (

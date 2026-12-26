@@ -38,6 +38,7 @@
 - About the founder: https://rhasanstudio.com/about
 - Brand identity & logo system: https://rhasanstudio.com/brand
 - Work & product demos (HRM, CRM, lead generation interfaces): https://rhasanstudio.com/work
+- Free-domain mirror (registration pending, same site once merged): https://rhasanstudio.is-a.dev/
 
 ## Flagship projects
 

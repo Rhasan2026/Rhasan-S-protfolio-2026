@@ -90,7 +90,7 @@ export default function BentoCapabilities() {
 
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {/* Card 1: 2 col: Full-Stack SaaS */}
-          <SpotlightCard href="/services" className="sm:col-span-2" label="Full-stack SaaS, web apps and portals">
+          <SpotlightCard href="/services" className="sm:col-span-2 lg:col-span-1" label="Full-stack SaaS, web apps and portals">
             <div className="flex items-start justify-between gap-4">
               <FullStackIcon size={44} />
               
@@ -204,7 +204,7 @@ export default function BentoCapabilities() {
           </SpotlightCard>
 
           {/* Card 6: 2 col: SEO/GEO/AEO + Studio */}
-          <SpotlightCard href="/growth" className="sm:col-span-2" label="SEO, GEO and AEO plus pro image studio">
+          <SpotlightCard href="/growth" className="sm:col-span-2 lg:col-span-1" label="SEO, GEO and AEO plus pro image studio">
             <div className="flex items-start justify-between gap-4">
               <span className="flex gap-3">
                 <SeoGrowthIcon size={44} />

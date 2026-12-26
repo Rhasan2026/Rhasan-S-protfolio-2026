@@ -102,7 +102,7 @@ export default function LeadGenDashboard() {
     <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
       <div className="bento-card overflow-hidden rounded-2xl">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle px-5 py-4 sm:px-6">
-          <h3 className="flex items-center gap-2 font-display text-base font-bold">
+          <h3 className="flex items-center gap-2 font-display text-base font-bold text-primary">
             <TrendingUp size={16} strokeWidth={2} className="text-accent" /> Hot accounts this week
           </h3>
           <div className="flex flex-wrap gap-1.5" aria-label="Filter leads by intent score">

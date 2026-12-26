@@ -93,7 +93,7 @@ export default function HrmDashboard() {
 
       <div className="bento-card rounded-2xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="flex items-center gap-2 font-display text-base font-bold">
+          <h3 className="flex items-center gap-2 font-display text-base font-bold text-primary">
             <Users size={17} strokeWidth={2} className="text-accent" /> Workforce analytics
           </h3>
           <div role="tablist" aria-label="HRM chart views" className="flex rounded-xl border border-border-subtle bg-elevated/60 p-1">
@@ -151,7 +151,7 @@ export default function HrmDashboard() {
       <div className="bento-card overflow-hidden rounded-2xl">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle px-5 py-4 sm:px-6">
           <div>
-            <h3 className="font-display text-base font-bold">Directory &amp; Performance</h3>
+            <h3 className="font-display text-base font-bold text-primary">Directory &amp; Performance</h3>
             <p className="text-xs text-muted">
               Showing {filtered.length} of {EMPLOYEES.length} team members
             </p>

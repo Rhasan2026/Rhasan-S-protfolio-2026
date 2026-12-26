@@ -157,7 +157,7 @@ function SystemPreviewTabs() {
         id="system-tab-panel"
         role="tabpanel"
         aria-labelledby={`system-tab-${tab.id}`}
-        className="dark-island mt-4 overflow-hidden rounded-xl border border-border-subtle bg-obsidian/80"
+        className="hero-terminal mt-4 overflow-hidden rounded-xl border border-border-subtle bg-obsidian/80 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)]"
       >
         <div className="flex items-center gap-1.5 border-b border-border-subtle px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
