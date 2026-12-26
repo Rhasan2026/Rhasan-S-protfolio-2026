@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 function DemoChip() {
   return (
-    <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 font-mono text-[10px] font-bold tracking-widest text-accent uppercase">
+    <span className="rounded-full border border-accent/50 bg-card px-2.5 py-1 font-mono text-[10px] font-bold tracking-widest text-accent uppercase shadow-sm">
       Demo data
     </span>
   );
@@ -88,7 +88,7 @@ export default function WorkPage() {
         }
       />
 
-      <nav aria-label="Demo sections" className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-4 pb-2 font-mono text-[11px] font-bold tracking-widest text-muted uppercase sm:px-6">
+      <nav aria-label="Demo sections" className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-4 pb-2 font-mono text-[11px] font-bold tracking-widest text-secondary uppercase sm:px-6">
         <a href="#graph" className="transition-colors hover:text-accent">Knowledge Graph</a>
         <a href="#hrm" className="transition-colors hover:text-accent">HRM</a>
         <a href="#crm" className="transition-colors hover:text-accent">CRM</a>

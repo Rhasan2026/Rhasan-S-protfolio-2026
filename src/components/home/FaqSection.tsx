@@ -52,7 +52,7 @@ export default function FaqSection() {
         <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-400"
+            className="inline-flex items-center gap-2 rounded-xl bg-accent-solid px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-400"
           >
             Get a free quote 
           </Link>

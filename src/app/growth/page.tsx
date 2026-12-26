@@ -180,7 +180,7 @@ export default function GrowthPage() {
                 }`}
               >
                 {p.featured && (
-                  <span className="absolute -top-2.5 right-5 rounded-full bg-accent px-2.5 py-1 font-mono text-[10px] font-bold text-obsidian">
+                  <span className="absolute -top-2.5 right-5 rounded-full bg-accent-solid px-2.5 py-1 font-mono text-[10px] font-bold text-obsidian">
                     MOST POPULAR
                   </span>
                 )}

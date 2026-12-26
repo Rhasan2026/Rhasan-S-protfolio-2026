@@ -93,13 +93,13 @@ export default function BeforeAfterSlider({
 
       {/* Labels */}
       <span
-        className="pointer-events-none absolute left-4 top-4 rounded-lg bg-obsidian/80 px-3 py-1.5 font-mono text-[11px] font-bold text-muted backdrop-blur transition-opacity duration-300"
+        className="dark-island pointer-events-none absolute left-4 top-4 rounded-lg bg-obsidian/80 px-3 py-1.5 font-mono text-[11px] font-bold text-muted backdrop-blur transition-opacity duration-300"
         style={{ opacity: pos > 12 ? 1 : 0 }}
       >
         {beforeLabel}
       </span>
       <span
-        className="pointer-events-none absolute right-4 top-4 rounded-lg bg-obsidian/80 px-3 py-1.5 font-mono text-[11px] font-bold text-accent-emerald backdrop-blur transition-opacity duration-300"
+        className="dark-island pointer-events-none absolute right-4 top-4 rounded-lg bg-obsidian/80 px-3 py-1.5 font-mono text-[11px] font-bold text-accent-emerald backdrop-blur transition-opacity duration-300"
         style={{ opacity: pos < 88 ? 1 : 0 }}
       >
         {afterLabel}
@@ -113,7 +113,7 @@ export default function BeforeAfterSlider({
           transition={springDivider}
         />
         <motion.div
-          className="absolute top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-accent bg-obsidian/90 text-accent shadow-[0_0_26px_rgba(6,182,212,0.6)] backdrop-blur"
+          className="dark-island absolute top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-accent bg-obsidian/90 text-accent shadow-[0_0_26px_rgba(6,182,212,0.6)] backdrop-blur"
           layout
           transition={springDivider}
         >

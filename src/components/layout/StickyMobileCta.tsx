@@ -20,12 +20,12 @@ export default function StickyMobileCta() {
   return (
     <nav
       aria-label="Quick actions"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-obsidian/85 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl lg:hidden"
+      className="dark-island fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-obsidian/85 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl lg:hidden"
     >
       <div className="mx-auto flex max-w-md gap-2.5 px-4">
         <Link
           href="/services#quote"
-          className="flex flex-1 items-center justify-center rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-400"
+          className="flex flex-1 items-center justify-center rounded-xl bg-accent-solid px-4 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-400"
         >
           Get a Free Quote
         </Link>

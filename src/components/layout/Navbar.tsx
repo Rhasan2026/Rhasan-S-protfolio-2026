@@ -125,7 +125,7 @@ export default function Navbar() {
             <ThemeToggle />
             <Link
               href="/services#quote"
-              className="btn-premium group relative inline-flex items-center gap-1.5 overflow-hidden rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-obsidian transition-all duration-200 hover:bg-cyan-400 hover:shadow-[0_0_24px_-6px_rgba(6,182,212,0.6)]"
+              className="btn-premium group relative inline-flex items-center gap-1.5 overflow-hidden rounded-xl bg-accent-solid px-4 py-2 text-sm font-semibold text-obsidian transition-all duration-200 hover:bg-cyan-400 hover:shadow-[0_0_24px_-6px_rgba(6,182,212,0.6)]"
             >
               Get a Quote
               
@@ -207,7 +207,7 @@ export default function Navbar() {
             <Link
               href="/services#quote"
               onClick={() => setOpen(false)}
-              className="btn-premium relative mt-2 flex items-center justify-center gap-1.5 overflow-hidden rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-obsidian"
+              className="btn-premium relative mt-2 flex items-center justify-center gap-1.5 overflow-hidden rounded-xl bg-accent-solid px-4 py-3 text-sm font-semibold text-obsidian"
             >
               Get a Quote 
             </Link>

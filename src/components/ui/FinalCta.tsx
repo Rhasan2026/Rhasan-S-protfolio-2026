@@ -32,7 +32,7 @@ export default function FinalCta() {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
                 href="/services#quote"
-                className="btn-premium inline-flex items-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-sm font-semibold text-obsidian transition-all duration-300 hover:bg-cyan-400 hover:shadow-lg shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)]"
+                className="btn-premium inline-flex items-center gap-2 rounded-xl bg-accent-solid px-8 py-3.5 text-sm font-semibold text-obsidian transition-all duration-300 hover:bg-cyan-400 hover:shadow-lg shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)]"
               >
                 Scope your project
               </a>

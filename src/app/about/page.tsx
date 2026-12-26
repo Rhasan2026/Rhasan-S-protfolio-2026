@@ -177,7 +177,7 @@ export default function AboutPage() {
             <div className="mt-6 flex flex-wrap gap-2.5">
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-[13px] font-semibold text-obsidian transition-all hover:bg-cyan-400"
+                className="inline-flex items-center gap-2 rounded-xl bg-accent-solid px-4 py-2.5 text-[13px] font-semibold text-obsidian transition-all hover:bg-cyan-400"
               >
                 <Mail size={15} strokeWidth={2} /> Email
               </a>
@@ -302,7 +302,7 @@ export default function AboutPage() {
                   href="https://www.google.com/maps/search/?api=1&query=Chirirbandar%2C%20Dinajpur%2C%20Bangladesh"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-[13px] font-semibold text-obsidian transition-colors hover:bg-cyan-400"
+                  className="inline-flex items-center gap-2 rounded-xl bg-accent-solid px-4 py-2.5 text-[13px] font-semibold text-obsidian transition-colors hover:bg-cyan-400"
                 >
                   Open in Google Maps <ExternalLink size={15} strokeWidth={2} />
                 </a>
@@ -376,7 +376,7 @@ export default function AboutPage() {
           </div>
           <a
             href="/services#quote"
-            className="mt-5 inline-flex shrink-0 items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-obsidian transition-all hover:bg-cyan-400 hover:shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)] sm:mt-0"
+            className="mt-5 inline-flex shrink-0 items-center gap-2 rounded-xl bg-accent-solid px-5 py-3 text-sm font-semibold text-obsidian transition-all hover:bg-cyan-400 hover:shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)] sm:mt-0"
           >
             Scope your project
           </a>

@@ -113,7 +113,7 @@ export default function BrandPage() {
                 agency collateral.
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
-                <a href="#logos" className="rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-400">
+                <a href="#logos" className="rounded-xl bg-accent-solid px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-400">
                   View the logo suite
                 </a>
                 <a href="#icons" className="rounded-xl border border-border-subtle bg-elevated px-5 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent">

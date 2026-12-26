@@ -157,7 +157,7 @@ function SystemPreviewTabs() {
         id="system-tab-panel"
         role="tabpanel"
         aria-labelledby={`system-tab-${tab.id}`}
-        className="mt-4 overflow-hidden rounded-xl border border-border-subtle bg-obsidian/80"
+        className="dark-island mt-4 overflow-hidden rounded-xl border border-border-subtle bg-obsidian/80"
       >
         <div className="flex items-center gap-1.5 border-b border-border-subtle px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
@@ -258,7 +258,7 @@ export default function HeroSection() {
           <motion.div variants={fadeUp} className="mt-7 flex flex-wrap items-center gap-3">
             <a
               href="/services#quote"
-              className="btn-premium group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-obsidian transition-all duration-200 hover:bg-cyan-400 hover:shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)]"
+              className="btn-premium group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-accent-solid px-5 py-3 text-sm font-semibold text-obsidian transition-all duration-200 hover:bg-cyan-400 hover:shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)]"
             >
               Scope Your Project
               

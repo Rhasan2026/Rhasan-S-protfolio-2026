@@ -105,7 +105,7 @@ export default function HrmDashboard() {
                 aria-selected={tab === t.id}
                 onClick={() => setTab(t.id)}
                 className={`rounded-lg px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-widest uppercase transition-colors ${
-                  tab === t.id ? "bg-accent text-obsidian" : "text-secondary hover:text-primary"
+                  tab === t.id ? "bg-accent-solid text-obsidian" : "text-secondary hover:text-primary"
                 }`}
               >
                 {t.label}
@@ -175,7 +175,7 @@ export default function HrmDashboard() {
                 onClick={() => setDept(d)}
                 className={`rounded-full border px-3 py-1.5 font-mono text-[11px] font-bold transition-colors ${
                   dept === d
-                    ? "border-accent bg-accent text-obsidian"
+                    ? "border-accent bg-accent-solid text-obsidian"
                     : "border-border-subtle text-secondary hover:border-accent hover:text-accent"
                 }`}
               >

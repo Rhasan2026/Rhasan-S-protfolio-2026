@@ -114,7 +114,7 @@ export default function LeadGenDashboard() {
                 onClick={() => setFilter(f.id)}
                 className={`rounded-full border px-3 py-1.5 font-mono text-[11px] font-bold transition-colors ${
                   filter === f.id
-                    ? "border-accent bg-accent text-obsidian"
+                    ? "border-accent bg-accent-solid text-obsidian"
                     : "border-border-subtle text-secondary hover:border-accent hover:text-accent"
                 }`}
               >

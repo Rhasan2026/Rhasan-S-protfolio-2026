@@ -12,6 +12,11 @@
   --color-accent-indigo: #6366f1;
   --color-accent-rust: #f97316;
   --color-accent-emerald: #10b981;
+  /* Solid fills stay bright in both themes: button backgrounds pair with
+     black text (text-obsidian), while the accent text tokens above darken
+     in light mode for AA label contrast. */
+  --color-accent-solid: #06b6d4;
+  --color-accent-emerald-solid: #10b981;
 
   /* ── Typography ── */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -405,6 +410,7 @@ body {
    brighter pastel gradients + elevated secondary text keep every
    obsidian-designed surface readable over the veiled sky. */
 html.sky-light {
+  background-color: #dfe8f7;
   /* Full light token set: dark slate text on white/slate surfaces.
      Accent darkened to cyan-700/emerald-700/orange-700 so small mono
      labels meet WCAG AA on light surfaces (indigo #6366F1 already does). */
@@ -419,13 +425,45 @@ html.sky-light {
   --color-accent-rust: #c2410c;
 }
 
-/* Dark-glass islands stay dark in light mode: the fixed header bar and
-   icon-glass chips keep light text on their dark glass surfaces. */
+/* Dark-glass islands stay dark in light mode: the fixed header bar,
+   icon-glass chips, glass surfaces and anything marked .dark-island
+   (hero terminal, founder badge, before/after chips, sticky mobile bar)
+   keep their dark surface with light text and bright accents in both
+   themes. */
 html.sky-light header,
-html.sky-light .icon-glass {
+html.sky-light .icon-glass,
+html.sky-light .glass-surface,
+html.sky-light .dark-island {
   --color-primary: #fafafa;
   --color-secondary: #d4d4d8;
   --color-muted: #a1a1aa;
+  --color-accent: #06b6d4;
+  --color-accent-emerald: #10b981;
+  --color-accent-rust: #f97316;
+  --color-elevated: #18181b;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+html.sky-light .icon-glass {
+  background: rgba(9, 9, 11, 0.55);
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+html.sky-light ::selection {
+  color: #0f172a;
+}
+
+html.sky-light {
+  scrollbar-color: #94a3b8 #e2e8f0;
+}
+
+html.sky-light ::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+
+html.sky-light ::-webkit-scrollbar-thumb {
+  background: #94a3b8;
 }
 
 html.sky-light .bento-card {

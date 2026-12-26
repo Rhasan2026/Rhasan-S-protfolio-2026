@@ -30,7 +30,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="btn-premium group relative mt-8 inline-flex items-center gap-2 overflow-hidden rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-obsidian transition-all hover:bg-cyan-400 hover:shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)]"
+        className="btn-premium group relative mt-8 inline-flex items-center gap-2 overflow-hidden rounded-xl bg-accent-solid px-5 py-3 text-sm font-semibold text-obsidian transition-all hover:bg-cyan-400 hover:shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)]"
       >
         Back to home
         <svg

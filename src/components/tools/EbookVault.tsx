@@ -171,7 +171,7 @@ export default function EbookVault() {
                     <button
                       type="submit"
                       disabled={pending}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-400 disabled:opacity-60"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-solid px-5 py-3 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-400 disabled:opacity-60"
                     >
                       {pending ? (
                         <>

@@ -32,7 +32,7 @@ export function Donut({
       aria-label={`Donut chart: ${data.map((d) => `${d.label} ${d.value}`).join(", ")}`}
       className="shrink-0"
     >
-      <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={stroke} />
+      <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="rgba(148,163,184,0.25)" strokeWidth={stroke} />
       {segments.map((segment) => (
         <circle
           key={segment.label}
@@ -102,7 +102,7 @@ export function LineChart({
           x2={width - padX}
           y1={padTop + f * (height - padTop - padBottom)}
           y2={padTop + f * (height - padTop - padBottom)}
-          stroke="rgba(255,255,255,0.07)"
+          stroke="rgba(148,163,184,0.18)"
           strokeWidth="1"
         />
       ))}
@@ -110,7 +110,7 @@ export function LineChart({
       <polyline points={points} fill="none" stroke={color} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
       {data.map((d, i) => (
         <g key={d.label}>
-          <circle cx={scaleX(i)} cy={scaleY(d.value)} r="4" fill="#09090B" stroke={color} strokeWidth="2.5">
+          <circle cx={scaleX(i)} cy={scaleY(d.value)} r="4" className="fill-card" stroke={color} strokeWidth="2.5">
             <title>{`${d.label}: ${d.value}%`}</title>
           </circle>
           <text x={scaleX(i)} y={height - 8} textAnchor="middle" className="fill-muted font-mono text-[10px]">

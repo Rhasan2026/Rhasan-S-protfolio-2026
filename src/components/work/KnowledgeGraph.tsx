@@ -86,7 +86,7 @@ export default function KnowledgeGraph() {
             onClick={() => setActiveId(group.id)}
             className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 font-mono text-[11px] font-bold tracking-widest uppercase transition-colors ${
               activeId === group.id
-                ? "border-accent bg-accent text-obsidian"
+                ? "border-accent bg-accent-solid text-obsidian"
                 : "border-border-subtle text-secondary hover:border-accent hover:text-accent"
             }`}
           >
@@ -131,7 +131,7 @@ export default function KnowledgeGraph() {
           }),
         )}
         {/* Center node */}
-        <circle cx={cx} cy={cy} r="46" fill="#09090B" stroke="#06B6D4" strokeWidth="2" />
+        <circle cx={cx} cy={cy} r="46" className="fill-card" stroke="#06B6D4" strokeWidth="2" />
         <text x={cx} y={cy - 4} textAnchor="middle" className="fill-primary font-display text-[15px] font-extrabold">
           Rakibul Hasan
         </text>
@@ -160,7 +160,7 @@ export default function KnowledgeGraph() {
                 }
               }}
             >
-              <circle cx={gp.x} cy={gp.y} r={isActive ? 34 : 30} fill="#111114" stroke={group.color} strokeWidth={isActive ? 2.5 : 1.5} />
+              <circle cx={gp.x} cy={gp.y} r={isActive ? 34 : 30} className="fill-card" stroke={group.color} strokeWidth={isActive ? 2.5 : 1.5} />
               <text x={gp.x} y={gp.y + 4} textAnchor="middle" className="fill-primary font-display text-[11px] font-bold">
                 {group.title.split(" ")[0]}
               </text>
