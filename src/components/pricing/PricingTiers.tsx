@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, ArrowUpRight, Zap } from "lucide-react";
+import { Check, Zap } from "lucide-react";
 import { fadeUp, staggerContainer, viewportOnce } from "@/components/dynamic/DynamicLayouts";
 
 const TIERS = [
@@ -103,7 +103,7 @@ export default function PricingTiers() {
             className={`mt-6 inline-flex items-center justify-between gap-2 rounded-xl border border-border-subtle bg-elevated px-4 py-3 text-sm font-semibold text-primary transition-colors duration-200 ${t.border} group`}
           >
             Configure this tier
-            <ArrowUpRight size={15} strokeWidth={2.2} className="text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            
           </a>
         </motion.article>
       ))}

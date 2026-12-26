@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/site";
@@ -113,7 +113,7 @@ export default function Navbar() {
 
           <div className="hidden items-center gap-3 lg:flex">
             <span className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3 py-1.5 font-mono text-[11px] text-accent-emerald">
-              <span className="status-pulse relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-emerald" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-emerald" />
               OPEN FOR PROJECTS
             </span>
             <ThemeToggle />
@@ -122,11 +122,7 @@ export default function Navbar() {
               className="btn-premium group relative inline-flex items-center gap-1.5 overflow-hidden rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-obsidian transition-all duration-200 hover:bg-cyan-400 hover:shadow-[0_0_24px_-6px_rgba(6,182,212,0.6)]"
             >
               Get a Quote
-              <ArrowUpRight
-                size={15}
-                strokeWidth={2.2}
-                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
+              
             </Link>
           </div>
 
@@ -204,11 +200,11 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
               className="btn-premium relative mt-2 flex items-center justify-center gap-1.5 overflow-hidden rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-obsidian"
             >
-              Get a Quote <ArrowUpRight size={15} strokeWidth={2.2} />
+              Get a Quote 
             </Link>
             <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
               <span className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3 py-1.5 font-mono text-[11px] text-accent-emerald">
-                <span className="status-pulse relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-emerald" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-emerald" />
                 OPEN FOR PROJECTS
               </span>
               <a

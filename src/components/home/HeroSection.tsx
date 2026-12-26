@@ -4,8 +4,6 @@ import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowRight,
-  ArrowUpRight,
   Sparkles,
   Zap,
   Gauge,
@@ -79,7 +77,7 @@ const TABS = [
     accent: "text-accent-emerald",
     border: "border-accent-emerald/30",
     metrics: [
-      { icon: Gauge, text: "100/100 Core Web Vitals field data" },
+      { icon: Gauge, text: "Core Web Vitals budgets enforced" },
       { icon: Search, text: "Featured snippets & answer surfaces" },
       { icon: Sparkles, text: "Cited by ChatGPT, Gemini & Perplexity" },
     ],
@@ -94,7 +92,7 @@ const TABS = [
 const TRUST_ITEMS = [
   { value: "20+", label: "Production Apps Delivered" },
   { value: "26+", label: "AI Models Integrated" },
-  { value: "100/100", label: "Core Web Vitals" },
+  { value: "CWV", label: "Performance Budgets" },
   { value: "2 Months", label: "Free Maintenance" },
 ];
 
@@ -110,7 +108,7 @@ function SystemPreviewTabs() {
         {TABS.map((t, i) => {
           const isActive = t.id === active;
           return (
-            <button
+            <button type="button"
               key={t.id}
               ref={(el) => {
                 tabRefs.current[i] = el;
@@ -263,14 +261,14 @@ export default function HeroSection() {
               className="btn-premium group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-obsidian transition-all duration-200 hover:bg-cyan-400 hover:shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)]"
             >
               Scope Your Project
-              <ArrowRight size={16} strokeWidth={2.2} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+              
             </a>
             <a
               href="/studio"
               className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-elevated px-5 py-3 text-sm font-semibold text-primary transition-colors duration-200 hover:border-accent/50 hover:text-accent"
             >
               Try the Studio, 3 Free Images
-              <ArrowUpRight size={16} strokeWidth={2.2} />
+              
             </a>
           </motion.div>
 

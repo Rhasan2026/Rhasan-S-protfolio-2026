@@ -75,7 +75,7 @@ export default function EbookVault() {
               {b.toc.length} chapters of production-tested engineering knowledge, 
               distilled from 20+ shipped applications.
             </p>
-            <button
+            <button type="button"
               onClick={() => {
                 setOpen(b.slug);
                 setDone(null);
@@ -121,7 +121,7 @@ export default function EbookVault() {
                     {active.title}
                   </h3>
                 </div>
-                <button
+                <button type="button"
                   onClick={() => setOpen(null)}
                   aria-label="Close"
                   className="rounded-lg border border-border-subtle p-1.5 text-secondary transition-colors hover:text-primary"

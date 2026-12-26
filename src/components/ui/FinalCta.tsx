@@ -40,7 +40,7 @@ export default function FinalCta() {
                 href="/studio"
                 className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-elevated px-8 py-3.5 text-sm font-semibold text-primary transition-colors hover:border-accent/50 hover:text-accent"
               >
-                Explore the studio
+                See studio work
               </a>
             </div>
             <p className="mt-6 font-mono text-[11px] text-muted">

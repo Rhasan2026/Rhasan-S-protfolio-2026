@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ChevronDown, MessageCircle } from "lucide-react";
+import { ChevronDown, MessageCircle } from "lucide-react";
 import { FAQ_ITEMS } from "@/components/seo/JsonLdSchema";
 import { WHATSAPP_URL } from "@/lib/site";
 
@@ -54,7 +54,7 @@ export default function FaqSection() {
             href="/services"
             className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-obsidian transition-colors hover:bg-cyan-400"
           >
-            Get a free quote <ArrowRight size={16} strokeWidth={2.25} />
+            Get a free quote 
           </Link>
           <a
             href={WHATSAPP_URL}
@@ -68,7 +68,7 @@ export default function FaqSection() {
             href="/studio"
             className="inline-flex items-center gap-2 rounded-xl border border-border-subtle px-5 py-2.5 text-sm font-semibold transition-colors hover:border-accent"
           >
-            Try 3 images free <ArrowRight size={16} strokeWidth={2.25} />
+            Try 3 images free 
           </Link>
         </div>
       </div>

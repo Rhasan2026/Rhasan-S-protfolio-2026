@@ -3,7 +3,7 @@ import FinalCta from "@/components/ui/FinalCta";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, ShieldCheck } from "lucide-react";
+import { Check, ShieldCheck } from "lucide-react";
 import { SOLUTIONS, getSolution } from "@/lib/solutions";
 import { SITE_URL } from "@/lib/site";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -109,11 +109,7 @@ async function SolutionContent({
             className="group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-obsidian transition-all duration-200 hover:bg-cyan-400 hover:shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)]"
           >
             {solution.primaryCta.label}
-            <ArrowRight
-              size={16}
-              strokeWidth={2.2}
-              className="transition-transform duration-200 group-hover:translate-x-0.5"
-            />
+            
           </Link>
           <span className="inline-flex items-center gap-2 rounded-xl border border-accent-emerald/25 bg-accent-emerald/10 px-4 py-3 text-sm font-semibold text-accent-emerald">
             <ShieldCheck size={15} strokeWidth={2} />
@@ -183,7 +179,7 @@ async function SolutionContent({
               href={`/solutions/${o.slug}`}
               className="rounded-xl border border-border-subtle bg-card px-4 py-2.5 text-[13px] font-medium text-secondary transition-colors hover:border-accent/50 hover:text-accent"
             >
-              {o.keyword} →
+              {o.keyword}
             </Link>
           ))}
         </div>

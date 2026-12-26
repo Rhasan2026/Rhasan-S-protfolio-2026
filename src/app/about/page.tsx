@@ -376,7 +376,7 @@ export default function AboutPage() {
             href="/services#quote"
             className="mt-5 inline-flex shrink-0 items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-obsidian transition-all hover:bg-cyan-400 hover:shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)] sm:mt-0"
           >
-            Scope your project →
+            Scope your project
           </a>
           </div>
         </Reveal>

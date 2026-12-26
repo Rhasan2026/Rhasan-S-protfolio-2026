@@ -14,6 +14,8 @@ const CATEGORIES = [
     afterImg: "/images/studio-after.jpg",
     beforeLabel: "RAW PHOTO",
     afterLabel: "CLIPPED & CLEAN",
+    beforeAlt: "Before: raw e-commerce product photo with messy background",
+    afterAlt: "After: clean white background, clipped and color corrected",
   },
   {
     id: "apparel",
@@ -24,6 +26,8 @@ const CATEGORIES = [
     afterImg: "/images/studio-after.jpg",
     beforeLabel: "MANNEQUIN",
     afterLabel: "GHOST NECK JOINT",
+    beforeAlt: "Before: apparel photo on a cluttered mannequin",
+    afterAlt: "After: ghost mannequin with clean neck joint on white background",
   },
   {
     id: "jewelry",
@@ -34,6 +38,8 @@ const CATEGORIES = [
     afterImg: "/images/studio-after.jpg",
     beforeLabel: "UNTOUCHED RAW",
     afterLabel: "HIGH-END RETOUCHED",
+    beforeAlt: "Before: unedited jewelry photo with dull reflections",
+    afterAlt: "After: retouched jewelry with precision alpha masking",
   },
   {
     id: "tech",
@@ -44,6 +50,8 @@ const CATEGORIES = [
     afterImg: "/images/studio-after.jpg",
     beforeLabel: "STUDIO SHOT",
     afterLabel: "MARKETPLACE READY",
+    beforeAlt: "Before: raw product photo with harsh lighting",
+    afterAlt: "After: studio product shot with balanced color and drop shadow",
   },
 ];
 
@@ -90,6 +98,8 @@ export default function ServiceGallery() {
         afterImg={currentCategory.afterImg}
         beforeLabel={currentCategory.beforeLabel}
         afterLabel={currentCategory.afterLabel}
+        beforeAlt={currentCategory.beforeAlt}
+        afterAlt={currentCategory.afterAlt}
       />
     </div>
   );

@@ -3,7 +3,7 @@ import FinalCta from "@/components/ui/FinalCta";
 import { PageHero } from "@/components/dynamic/DynamicLayouts";
 import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import { SeoGrowthIcon } from "@/components/brand/ServiceIcons";
-import { Check, ArrowUpRight, Gauge, Bot, MessageSquareQuote } from "lucide-react";
+import { Check, Gauge, Bot, MessageSquareQuote } from "lucide-react";
 import SearchVisibilityFlow from "@/components/flow/SearchVisibilityFlow";
 
 export const metadata: Metadata = {
@@ -201,7 +201,7 @@ export default function GrowthPage() {
                   className="mt-6 inline-flex items-center justify-between gap-2 rounded-xl border border-border-subtle bg-elevated px-4 py-3 text-sm font-semibold text-primary transition-colors duration-200 hover:border-accent/50 group"
                 >
                   Start with this package
-                  <ArrowUpRight size={15} strokeWidth={2.2} className="text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  
                 </a>
               </article>
             </Reveal>

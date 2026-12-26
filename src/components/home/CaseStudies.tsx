@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { fadeUp, staggerContainer, viewportOnce } from "@/components/dynamic/DynamicLayouts";
 
 const CASES = [
@@ -98,7 +98,7 @@ export default function CaseStudies() {
                   className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-secondary transition-colors group-hover:text-primary"
                 >
                   Visit live deployment
-                  <ArrowUpRight size={14} strokeWidth={2.2} />
+                  
                 </a>
               </motion.article>
             ))}

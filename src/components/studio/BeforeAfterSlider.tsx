@@ -14,13 +14,17 @@ import { springDivider } from "@/components/dynamic/DynamicLayouts";
 export default function BeforeAfterSlider({
   beforeImg = "/images/studio-before.jpg",
   afterImg = "/images/studio-after.jpg",
-  beforeLabel = "RAW, BEFORE",
-  afterLabel = "CLIPPED, AFTER",
+  beforeLabel = "RAW",
+  afterLabel = "CLIPPED",
+  beforeAlt = "Before: raw unedited product photo with dull lighting and messy background",
+  afterAlt = "After: clean white background, professional clipping path and studio color correction",
 }: {
   beforeImg?: string;
   afterImg?: string;
   beforeLabel?: string;
   afterLabel?: string;
+  beforeAlt?: string;
+  afterAlt?: string;
 } = {}) {
   const [pos, setPos] = useState(50);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -66,7 +70,7 @@ export default function BeforeAfterSlider({
       {/* AFTER (base layer) */}
       <Image
         src={afterImg}
-        alt="After: clean white background, professional clipping path and studio color correction"
+        alt={afterAlt}
         fill
         sizes="(max-width: 768px) 100vw, 1200px"
         className="object-cover"
@@ -79,7 +83,7 @@ export default function BeforeAfterSlider({
       >
         <Image
           src={beforeImg}
-          alt="Before: raw unedited product photo with dull lighting and messy background"
+          alt={beforeAlt}
           fill
           sizes="(max-width: 768px) 100vw, 1200px"
           className="object-cover"

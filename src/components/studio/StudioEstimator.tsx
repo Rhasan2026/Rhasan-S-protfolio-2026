@@ -83,9 +83,8 @@ export default function StudioEstimator() {
               {SERVICES.map((s) => {
                 const active = s.id === serviceId;
                 return (
-                  <button
+                  <button type="button"
                     key={s.id}
-                    type="button"
                     aria-pressed={active}
                     onClick={() => setServiceId(s.id)}
                     className={`group relative rounded-xl border p-4 text-left transition-all duration-300 ${
@@ -241,7 +240,7 @@ export default function StudioEstimator() {
           </div>
 
           <div className="mt-8 space-y-3">
-            <button
+            <button type="button"
               onClick={() => setShowExportUI(true)}
               className="flex w-full items-center justify-between rounded-xl bg-primary px-5 py-4 text-sm font-bold text-obsidian transition-transform active:scale-[0.98]"
             >
@@ -274,8 +273,7 @@ export default function StudioEstimator() {
                   or start your free trial to lock in this rate.
                 </p>
               </div>
-              <button
-                type="button"
+              <button type="button"
                 onClick={() => setShowExportUI(false)}
                 aria-label="Close export panel"
                 className="rounded-lg p-2 text-muted hover:bg-white/5 hover:text-primary"

@@ -3,7 +3,7 @@
 import { useRef, type MouseEvent } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, CloudCog } from "lucide-react";
+import { CloudCog } from "lucide-react";
 import { fadeUp, staggerContainer, viewportOnce } from "@/components/dynamic/DynamicLayouts";
 import {
   RustSystemsIcon,
@@ -93,7 +93,7 @@ export default function BentoCapabilities() {
           <SpotlightCard href="/services" className="sm:col-span-2" label="Full-stack SaaS, web apps and portals">
             <div className="flex items-start justify-between gap-4">
               <FullStackIcon size={44} />
-              <ArrowUpRight size={18} strokeWidth={1.75} className="text-muted transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+              
             </div>
             <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.02em] text-primary">
               Full-Stack SaaS, Web Apps &amp; Portals
@@ -110,14 +110,14 @@ export default function BentoCapabilities() {
                 </span>
               ))}
             </div>
-            <span className={CARD_LINK}>Explore software tiers →</span>
+            <span className={CARD_LINK}>See software tiers and pricing</span>
           </SpotlightCard>
 
           {/* Card 2: Rust & FastAPI (rust variant) */}
           <SpotlightCard href="/services" rust label="Rust and FastAPI high-speed backends">
             <div className="flex items-start justify-between gap-4">
               <RustSystemsIcon size={44} />
-              <ArrowUpRight size={18} strokeWidth={1.75} className="text-muted transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-rust" />
+              
             </div>
             <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.02em] text-primary">
               Rust &amp; FastAPI High-Speed Backends
@@ -129,14 +129,14 @@ export default function BentoCapabilities() {
             <span className={`mt-4 inline-flex items-center gap-2 self-start rounded-lg border border-accent-rust/30 bg-accent-rust/10 px-2.5 py-1 font-mono text-[11px] text-accent-rust`}>
               &lt;5ms Rust API
             </span>
-            <span className={`${CARD_LINK} group-hover:text-accent-rust`}>Engineer the core →</span>
+            <span className={`${CARD_LINK} group-hover:text-accent-rust`}>Engineer the core</span>
           </SpotlightCard>
 
           {/* Card 3: AI Agents, RAG & Lead-Gen */}
           <SpotlightCard href="/services" label="AI agents, RAG and lead generation SaaS">
             <div className="flex items-start justify-between gap-4">
               <RagPipelineIcon size={44} />
-              <ArrowUpRight size={18} strokeWidth={1.75} className="text-muted transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+              
             </div>
             <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.02em] text-primary">
               AI Agents, RAG &amp; Lead-Gen SaaS
@@ -152,14 +152,14 @@ export default function BentoCapabilities() {
                 </span>
               ))}
             </div>
-            <span className={CARD_LINK}>Build the pipeline →</span>
+            <span className={CARD_LINK}>Build the pipeline</span>
           </SpotlightCard>
 
           {/* Card 4: Three.js 3D */}
           <SpotlightCard href="/services" label="Three.js 3D interactive web experiences">
             <div className="flex items-start justify-between gap-4">
               <ThreeJsIcon size={44} />
-              <ArrowUpRight size={18} strokeWidth={1.75} className="text-muted transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+              
             </div>
             <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.02em] text-primary">
               Three.js 3D Interactive Web
@@ -175,7 +175,7 @@ export default function BentoCapabilities() {
                 </span>
               ))}
             </div>
-            <span className={CARD_LINK}>Enter the third dimension →</span>
+            <span className={CARD_LINK}>Enter the third dimension</span>
           </SpotlightCard>
 
           {/* Card 5: DevOps, Domain & Cloud */}
@@ -184,7 +184,7 @@ export default function BentoCapabilities() {
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-subtle bg-elevated">
                 <CloudCog size={26} strokeWidth={1.75} className="text-accent" />
               </span>
-              <ArrowUpRight size={18} strokeWidth={1.75} className="text-muted transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+              
             </div>
             <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.02em] text-primary">
               DevOps, Domain &amp; Cloud Setup
@@ -200,7 +200,7 @@ export default function BentoCapabilities() {
                 </span>
               ))}
             </div>
-            <span className={CARD_LINK}>Ship with confidence →</span>
+            <span className={CARD_LINK}>Ship with confidence</span>
           </SpotlightCard>
 
           {/* Card 6: 2 col: SEO/GEO/AEO + Studio */}
@@ -211,7 +211,7 @@ export default function BentoCapabilities() {
                 <span aria-hidden className="w-px bg-border-subtle" />
                 <StudioIcon size={44} />
               </span>
-              <ArrowUpRight size={18} strokeWidth={1.75} className="text-muted transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+              
             </div>
             <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.02em] text-primary">
               SEO, GEO &amp; AEO + Pro Image Studio
@@ -229,7 +229,7 @@ export default function BentoCapabilities() {
                 </span>
               ))}
             </div>
-            <span className={CARD_LINK}>Dominate every search surface →</span>
+            <span className={CARD_LINK}>Dominate every search surface</span>
           </SpotlightCard>
         </div>
       </motion.div>

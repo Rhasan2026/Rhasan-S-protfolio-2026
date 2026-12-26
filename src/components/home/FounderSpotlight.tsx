@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { BadgeCheck, ArrowRight } from "lucide-react";
+import { BadgeCheck } from "lucide-react";
 import { fadeUp, staggerContainer, viewportOnce } from "@/components/dynamic/DynamicLayouts";
 
 const CREDENTIALS = [
@@ -76,7 +76,7 @@ export default function FounderSpotlight() {
               className="group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-obsidian transition-all duration-200 hover:bg-cyan-400 hover:shadow-[0_0_28px_-6px_rgba(6,182,212,0.65)]"
             >
               Full founder profile
-              <ArrowRight size={16} strokeWidth={2.2} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+              
             </Link>
             <a
               href="https://github.com/rbkhan007"

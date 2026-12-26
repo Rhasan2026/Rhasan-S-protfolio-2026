@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 /**
- * Site-wide Open Graph / Twitter card (app-root level → inherited by every
+ * Site-wide Open Graph / Twitter card (app-root level inherited by every
  * route unless a segment defines its own). Rendered once at build time.
  */
 

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Download, Loader2, AlertTriangle, Wand2 } from "lucide-react";
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 const STYLES = ["Photorealistic Product", "3D Isometric", "Cyberpunk UI", "Minimalist Logo"] as const;
@@ -80,9 +79,8 @@ export default function AiImageGenerator() {
         <p className="mt-4 font-mono text-[11px] font-bold uppercase tracking-widest text-muted">Style preset</p>
         <div className="mt-2 flex flex-wrap gap-2">
           {STYLES.map((s) => (
-            <button
+            <button type="button"
               key={s}
-              type="button"
               onClick={() => setStyle(s)}
               aria-pressed={style === s}
               className={`rounded-xl border px-3 py-2 text-[12.5px] font-medium transition-all duration-200 ${
@@ -169,7 +167,7 @@ export default function AiImageGenerator() {
                   className="inline-flex items-center gap-1.5 text-right text-[12.5px] font-medium text-secondary transition-colors hover:text-accent"
                 >
                   Need manual studio retouching at $0.25/img?
-                  <ArrowRight size={14} strokeWidth={2} />
+                  
                 </Link>
               </div>
             </motion.div>

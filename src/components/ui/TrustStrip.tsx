@@ -4,13 +4,13 @@ import { Briefcase, CalendarCheck, Cpu, Gauge } from "lucide-react";
  * TrustStrip: compact social-proof band shared by content pages.
  *
  * Values are identical to the home hero's TRUST_ITEMS so every surface tells
- * the same story: 20+ apps shipped, 26+ AI models integrated, 100/100 Core Web
+ * the same story: 20+ apps shipped, 26+ AI models integrated, enforced Core Web
  * Vitals, and 2 months of free maintenance.
  */
 const ITEMS = [
   { icon: Briefcase, value: "20+", label: "Production Apps Delivered" },
   { icon: Cpu, value: "26+", label: "AI Models Integrated" },
-  { icon: Gauge, value: "100/100", label: "Core Web Vitals" },
+  { icon: Gauge, value: "CWV", label: "Performance Budgets" },
   { icon: CalendarCheck, value: "2 Months", label: "Free Maintenance" },
 ];
 

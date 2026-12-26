@@ -278,7 +278,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         heading: "Measured against the scoreboard that matters",
-        body: "We report against Lighthouse 100/100 targets and real Search Console data, impressions, clicks and AI-engine citations, not vanity scores.",
+        body: "We report against Lighthouse performance budgets and real Search Console data, impressions, clicks and AI-engine citations, not vanity scores.",
       },
     ],
     faqs: [

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Upload, Loader2, Download, Trash2, Zap } from "lucide-react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 type Item = {
   id: string;
@@ -23,7 +22,7 @@ function fmt(bytes: number) {
 }
 
 /**
- * 100% client-side HTML5 Canvas image compressor & PNG/JPG → WebP converter.
+ * 100% client-side HTML5 Canvas image compressor & PNG/JPG WebP converter.
  * Zero server cost: everything runs in your browser.
  */
 export default function ImageCompressor() {
@@ -139,7 +138,7 @@ export default function ImageCompressor() {
           Drop images here, or click to browse
         </p>
         <p className="max-w-sm text-xs leading-relaxed text-muted">
-          PNG &amp; JPG → WebP, converted 100% in your browser. Nothing is ever
+          PNG &amp; JPG WebP, converted 100% in your browser. Nothing is ever
           uploaded to a server.
         </p>
         <input
@@ -188,7 +187,7 @@ export default function ImageCompressor() {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[13px] font-semibold text-primary">{i.name}</p>
                 <p className="font-mono text-[11px] text-muted">
-                  {i.width}×{i.height} · {fmt(i.originalSize)} → {fmt(i.outputSize)}
+                  {i.width}×{i.height} · {fmt(i.originalSize)} {fmt(i.outputSize)}
                 </p>
               </div>
               <span className="rounded-lg border border-accent-emerald/30 bg-accent-emerald/10 px-2.5 py-1 font-mono text-[11px] text-accent-emerald">
@@ -201,7 +200,7 @@ export default function ImageCompressor() {
               >
                 <Download size={13} strokeWidth={2.2} /> Save
               </a>
-              <button
+              <button type="button"
                 onClick={() => remove(i.id)}
                 aria-label={`Remove ${i.name}`}
                 className="rounded-lg border border-border-subtle p-1.5 text-muted transition-colors hover:text-accent-rust"
@@ -221,7 +220,7 @@ export default function ImageCompressor() {
         <span className="text-secondary">
           Running an e-commerce store? Get <span className="font-semibold text-primary">3 images professionally edited free</span>, hand-drawn clipping paths included.
         </span>
-        <ArrowRight size={17} strokeWidth={2.2} className="shrink-0 text-accent transition-transform duration-200 group-hover:translate-x-1" />
+        
       </Link>
     </div>
   );

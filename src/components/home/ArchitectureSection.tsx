@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { fadeUp, staggerContainer, viewportOnce } from "@/components/dynamic/DynamicLayouts";
 import SystemBlueprintSvg from "@/components/architecture/SystemBlueprintSvg";
 import { RustSystemsIcon, ReaEngineIcon, FullStackIcon, RagPipelineIcon } from "@/components/brand/ServiceIcons";
-import { ShieldCheck, ArrowUpRight } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 const PILLARS = [
@@ -99,7 +99,7 @@ export default function ArchitectureSection() {
               Every layer covered by the 60-day free maintenance warranty.
             </p>
             <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-cyan-300">
-              See software tiers &amp; calculator <ArrowUpRight size={15} strokeWidth={2.2} />
+              See software tiers &amp; calculator 
             </Link>
           </motion.div>
         </motion.div>
