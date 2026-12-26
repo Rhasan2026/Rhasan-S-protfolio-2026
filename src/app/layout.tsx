@@ -102,7 +102,7 @@ export default function RootLayout({
       lang="en"
       className={`${jakarta.variable} ${inter.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="relative flex min-h-full flex-col">
+      <body id="top" className="relative flex min-h-full flex-col">
         {/* Living 3D sky behind every page: stars, aurora seas, meteors */}
         <SiteBackground />
         <ScrollProgress />

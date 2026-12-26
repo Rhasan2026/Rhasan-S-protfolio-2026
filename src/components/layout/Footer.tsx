@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/site";
-import { Mail, MapPin, ShieldCheck } from "lucide-react";
+import CopyrightYear from "@/components/layout/CopyrightYear";
+import { Mail, MapPin, ShieldCheck, MessageCircle, ArrowUp } from "lucide-react";
 import { GithubIcon, FacebookIcon } from "@/components/brand/BrandIcons";
 import { SOLUTIONS } from "@/lib/solutions";
 
@@ -32,7 +33,7 @@ export default function Footer() {
       <div className="hairline-glow absolute inset-x-0 top-0" aria-hidden />
 
       <div className="border-t border-border-subtle bg-card/40">
-        <div className="mx-auto max-w-6xl px-4 pb-10 pt-14 sm:px-6">
+        <div className="mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 lg:px-8">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.85fr_0.95fr_0.85fr_1.2fr]">
             {/* Brand column */}
             <div>
@@ -45,6 +46,22 @@ export default function Footer() {
                 <ShieldCheck size={13} strokeWidth={2} />
                 60-DAY FREE MAINTENANCE WARRANTY
               </p>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                <Link
+                  href="/services#quote"
+                  className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-[13px] font-semibold text-obsidian transition-colors hover:bg-cyan-400"
+                >
+                  Get a Free Quote
+                </Link>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-border-subtle px-4 py-2.5 text-[13px] font-semibold transition-colors hover:border-accent hover:text-accent"
+                >
+                  <MessageCircle size={15} strokeWidth={2} /> WhatsApp
+                </a>
+              </div>
             </div>
 
             {/* Services */}
@@ -169,9 +186,12 @@ export default function Footer() {
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[13px] text-accent transition-colors hover:text-cyan-300"
+                    className="group flex items-center gap-2.5 text-secondary transition-colors hover:text-accent"
                   >
-                    +880 1774-471120 (WhatsApp)
+                    <span className="icon-glass h-8 w-8 shrink-0 rounded-full">
+                      <MessageCircle size={14} strokeWidth={1.75} />
+                    </span>
+                    <span className="font-mono text-[13px]">+880 1774-471120 (WhatsApp)</span>
                   </a>
                 </li>
               </ul>
@@ -180,11 +200,17 @@ export default function Footer() {
 
           <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border-subtle pt-6 sm:flex-row">
             <p className="font-mono text-xs text-muted">
-              © 2026 Rhasan@dev (RhasanStudio), Rakibul Hasan. All rights reserved.
+              © <CopyrightYear /> Rhasan@dev (RhasanStudio), Rakibul Hasan. All rights reserved.
             </p>
-            <p className="font-mono text-xs text-muted">
-              Built with Next.js 16 + Rust
-            </p>
+            <div className="flex items-center gap-5">
+              <p className="font-mono text-xs text-muted">Built with Next.js 16 + Rust</p>
+              <a
+                href="#top"
+                className="inline-flex items-center gap-1.5 font-mono text-xs text-secondary transition-colors hover:text-accent"
+              >
+                Back to top <ArrowUp size={13} strokeWidth={2.25} />
+              </a>
+            </div>
           </div>
         </div>
 
