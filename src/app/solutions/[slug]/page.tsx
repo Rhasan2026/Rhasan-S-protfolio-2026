@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FinalCta from "@/components/ui/FinalCta";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
@@ -186,6 +187,7 @@ async function SolutionContent({
           ))}
         </div>
       </section>
+      <FinalCta />
     </div>
   );
 }

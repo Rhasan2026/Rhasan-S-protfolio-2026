@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FinalCta from "@/components/ui/FinalCta";
 import { PageHero } from "@/components/dynamic/DynamicLayouts";
 import { Reveal } from "@/components/motion/Reveal";
 import { SeoGrowthIcon } from "@/components/brand/ServiceIcons";
@@ -234,6 +235,7 @@ export default function GrowthPage() {
           ))}
         </div>
       </section>
+      <FinalCta />
     </div>
   );
 }

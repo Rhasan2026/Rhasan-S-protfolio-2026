@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -123,6 +124,7 @@ export default function Navbar() {
               <span className="status-pulse relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-emerald" />
               OPEN FOR PROJECTS
             </span>
+            <ThemeToggle />
             <Link
               href="/services#quote"
               className="btn-premium group relative inline-flex items-center gap-1.5 overflow-hidden rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-obsidian transition-all duration-200 hover:bg-cyan-400 hover:shadow-[0_0_24px_-6px_rgba(6,182,212,0.6)]"
@@ -136,6 +138,7 @@ export default function Navbar() {
             </Link>
           </div>
 
+          <ThemeToggle />
           {/* Mobile toggle */}
           <button
             type="button"

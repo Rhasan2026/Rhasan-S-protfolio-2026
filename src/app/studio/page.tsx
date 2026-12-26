@@ -3,7 +3,7 @@ import { PageHero } from "@/components/dynamic/DynamicLayouts";
 import { Reveal } from "@/components/motion/Reveal";
 import { StudioIcon } from "@/components/brand/ServiceIcons";
 import { Check, Clock, ShieldCheck } from "lucide-react";
-import BeforeAfterSlider from "@/components/studio/BeforeAfterSlider";
+import ServiceGallery from "@/components/studio/ServiceGallery";
 import StudioEstimator from "@/components/studio/StudioEstimator";
 import FreeTrialForm from "@/components/studio/FreeTrialForm";
 import RetouchPipelineFlow from "@/components/flow/RetouchPipelineFlow";
@@ -79,26 +79,32 @@ export default function StudioPage() {
         }
       />
 
-      {/* Before/After slider */}
+      {/* Service Gallery — Specialized Mastery */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid items-start gap-8 lg:grid-cols-[1.25fr_0.75fr]">
-          <Reveal>
-            <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
-              Drag the handle. Inspect the edges.
-            </h2>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-secondary">
-              Raw product photo on the left, clipped &amp; color-corrected result on
-              the right — zoom in anywhere: no halos, no jagged edges, no missing
-              pixels. That is what hand-drawn paths buy you.
-            </p>
-            <div className="mt-6">
-              <BeforeAfterSlider />
-            </div>
-          </Reveal>
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / Specialized Mastery
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            Every niche. One precision standard.
+          </h2>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
+            From diamond-level jewelry masking to apparel ghost mannequin workflows —
+            switch categories to see the exact before/after our senior retouchers deliver
+            for your vertical. Hand-drawn paths. Zero auto-select. Marketplace-ready.
+          </p>
+        </Reveal>
+        <Reveal delay={0.15} className="mt-8">
+          <ServiceGallery />
+        </Reveal>
 
-          {/* Transparent pricing */}
-          <div className="space-y-3">
-            {PRICING.map((p, i) => (
+        {/* Transparent pricing */}
+        <Reveal delay={0.25} className="mt-12">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / Transparent Pricing
+          </p>
+          <div className="mt-6 space-y-3">
+{PRICING.map((p, i) => (
               <Reveal key={p.service} delay={i * 0.08}>
                 <div className="bento-card rounded-2xl p-5">
                   <div className="flex items-baseline justify-between gap-3">
@@ -114,7 +120,7 @@ export default function StudioPage() {
               </Reveal>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Live retouch pipeline — n8n-style node graph */}

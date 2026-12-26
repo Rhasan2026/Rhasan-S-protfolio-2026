@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FinalCta from "@/components/ui/FinalCta";
 import { PageHero } from "@/components/dynamic/DynamicLayouts";
 import { Reveal } from "@/components/motion/Reveal";
 import AiImageGenerator from "@/components/tools/AiImageGenerator";
@@ -131,6 +132,7 @@ export default function FreeToolsPage() {
           <ImageCompressor />
         </Reveal>
       </section>
+      <FinalCta />
     </div>
   );
 }

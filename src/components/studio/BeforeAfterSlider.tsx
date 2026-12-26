@@ -11,7 +11,17 @@ import { springDivider } from "@/components/motion";
  * (stiffness 300, damping 30) showcasing raw product photos vs.
  * clipped & retouched results.
  */
-export default function BeforeAfterSlider() {
+export default function BeforeAfterSlider({
+  beforeImg = "/images/studio-before.jpg",
+  afterImg = "/images/studio-after.jpg",
+  beforeLabel = "RAW — BEFORE",
+  afterLabel = "CLIPPED — AFTER",
+}: {
+  beforeImg?: string;
+  afterImg?: string;
+  beforeLabel?: string;
+  afterLabel?: string;
+} = {}) {
   const [pos, setPos] = useState(50);
   const containerRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
@@ -55,7 +65,7 @@ export default function BeforeAfterSlider() {
     >
       {/* AFTER (base layer) */}
       <Image
-        src="/images/studio-after.jpg"
+        src={afterImg}
         alt="After: clean white background, professional clipping path and studio color correction"
         fill
         sizes="(max-width: 768px) 100vw, 1200px"
@@ -68,7 +78,7 @@ export default function BeforeAfterSlider() {
         style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
       >
         <Image
-          src="/images/studio-before.jpg"
+          src={beforeImg}
           alt="Before: raw unedited product photo with dull lighting and messy background"
           fill
           sizes="(max-width: 768px) 100vw, 1200px"
@@ -82,13 +92,13 @@ export default function BeforeAfterSlider() {
         className="pointer-events-none absolute left-4 top-4 rounded-lg bg-obsidian/80 px-3 py-1.5 font-mono text-[11px] font-bold text-muted backdrop-blur transition-opacity duration-300"
         style={{ opacity: pos > 12 ? 1 : 0 }}
       >
-        RAW — BEFORE
+        {beforeLabel}
       </span>
       <span
         className="pointer-events-none absolute right-4 top-4 rounded-lg bg-obsidian/80 px-3 py-1.5 font-mono text-[11px] font-bold text-accent-emerald backdrop-blur transition-opacity duration-300"
         style={{ opacity: pos < 88 ? 1 : 0 }}
       >
-        CLIPPED — AFTER
+        {afterLabel}
       </span>
 
       {/* Divider with spring handle */}

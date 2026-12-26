@@ -5,6 +5,7 @@ import CaseStudies from "@/components/home/CaseStudies";
 import ArchitectureSection from "@/components/home/ArchitectureSection";
 import FounderSpotlight from "@/components/home/FounderSpotlight";
 import FaqSection from "@/components/home/FaqSection";
+import TrustStrip from "@/components/ui/TrustStrip";
 import DeliveryPipelineFlow from "@/components/flow/DeliveryPipelineFlow";
 import { ScrollFadeScale, SectionShell } from "@/components/dynamic/DynamicLayouts";
 
@@ -28,6 +29,7 @@ export default function HomePage() {
       <ScrollFadeScale scaleTo={0.93}>
         <HeroSection />
       </ScrollFadeScale>
+      <TrustStrip />
 
       <BentoCapabilities />
       <CaseStudies />
