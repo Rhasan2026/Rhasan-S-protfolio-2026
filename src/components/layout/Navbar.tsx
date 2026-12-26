@@ -59,7 +59,11 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 w-full border-b border-white/10 bg-obsidian/75 backdrop-blur-xl">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 w-full border-b border-white/10 bg-obsidian/75 backdrop-blur-xl transition-shadow duration-500 ${
+        scrolled ? "shadow-[0_12px_40px_-18px_rgba(0,0,0,0.85)]" : ""
+      }`}
+    >
       <motion.nav
         initial={{ y: -16, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -86,6 +90,7 @@ export default function Navbar() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    aria-current={active ? "page" : undefined}
                     className={`group relative rounded-xl px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
                       active ? "text-primary" : "text-secondary hover:text-primary"
                     }`}
@@ -112,7 +117,7 @@ export default function Navbar() {
           </ul>
 
           <div className="hidden items-center gap-3 lg:flex">
-            <span className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3 py-1.5 font-mono text-[11px] text-accent-emerald">
+            <span className="hidden items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3 py-1.5 font-mono text-[11px] text-accent-emerald xl:flex">
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-emerald" />
               OPEN FOR PROJECTS
             </span>
@@ -126,7 +131,8 @@ export default function Navbar() {
             </Link>
           </div>
 
-          <ThemeToggle />
+          <div className="flex items-center gap-2 lg:hidden">
+            <ThemeToggle />
           {/* Mobile toggle */}
           <button
             type="button"
@@ -137,6 +143,7 @@ export default function Navbar() {
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
+          </div>
       </motion.nav>
 
       {/* Mobile drawer: scrim + glass panel with staggered link entrance */}
@@ -176,6 +183,7 @@ export default function Navbar() {
                   >
                     <Link
                       href={link.href}
+                      aria-current={active ? "page" : undefined}
                       onClick={() => setOpen(false)}
                       className={`flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-medium transition-colors ${
                         active

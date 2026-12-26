@@ -108,7 +108,7 @@ export default function RootLayout({
         <ScrollProgress />
         <JsonLdSchema />
         <Navbar />
-        <main className="relative z-10 flex-1 pt-24 lg:pt-28">{children}</main>
+        <main className="relative z-10 flex-1 pt-[72px] lg:pt-20">{children}</main>
         <div className="relative z-10">
           <Footer />
         </div>
