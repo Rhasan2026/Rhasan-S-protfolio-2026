@@ -55,8 +55,10 @@ Every project ships with a **60-day free maintenance warranty**: bug fixes, upti
 - **Website design & development**, UI/UX design systems, accessibility-first interfaces, and type-safe Next.js/React/Rust builds (see the Design · Development · DevOps section on `/services`)
 - **DevOps & CI/CD**, GitHub Actions gates (lint/types/tests/build), Cloudflare Workers deploys via Workers Builds on every push, Docker/VPS options, uptime monitoring, this repo runs on exactly that pipeline
 - **8 long-tail solution pages**, generated statically from one catalog (`src/lib/solutions.ts`) with their own metadata and Service + FAQ structured data
-- **Interactive delivery diagrams**, XYFlow node graphs for pipelines, skills, tools, search visibility and retouching (6 pipeline views)
-- **3D living sky**, a Three.js night-sky background with aurora seas, meteors and a visitor-facing console; lazy-loaded so it never blocks the first paint, with reduced-motion support
+- **Interactive product demos** (`/work`): knowledge-graph explorer, tabbed HRM dashboard (donut/bar/line charts, searchable directory), draggable CRM kanban with live pipeline totals, and a B2B lead-gen explorer with per-account AI summaries — hand-rolled SVG/CSS charts, zero extra dependencies, sample data chip-labelled
+- **Bento delivery diagrams**, zero-dependency bento pipelines for services, studio, growth, free tools and about (replaced the former XYFlow canvases; `@xyflow/react` uninstalled)
+- **3D living sky (dual theme)**, a Three.js Obsidian Midnight sky or Calm Sky & Gradient Seas with aurora seas, meteors (dark) and a visitor-facing console; lazy-loaded so it never blocks the first paint, with reduced-motion support. The whole UI flips with it: adaptive design tokens (dark slate on pastel in light mode), a genuinely adaptive header/footer, and dark-island panels (hero terminal, sticky mobile bar) that stay dark in both themes
+- **Conversion layer**, floating WhatsApp button (desktop) + sticky mobile CTA bar (Get a Free Quote / WhatsApp) on every page, with per-demo CTAs on `/work` and hero response-time microcopy; hidden on `/admin`
 - **Neural core hero**, React Three Fiber canvas, SSR-safe via `next/dynamic`
 - **Scope calculator & pricing**, persisted draft (localStorage), transparent fixed-price tiers
 - **Free tools**
@@ -78,14 +80,15 @@ Every project ships with a **60-day free maintenance warranty**: bug fixes, upti
 | Styling | Tailwind CSS + Turbopack plugin | 4.3.3 |
 | Motion & icons | Framer Motion · Lucide | ^15.0.3 · ^1.94.0 |
 | 3D | three · @react-three/fiber | ^0.187.0 · ^9.8.2 |
-| Diagrams | @xyflow/react | ^13.1.0 |
+| Diagrams & charts | Hand-rolled SVG + bento components (zero-dependency) | — |
 | ORM | Prisma (`prisma` + `@prisma/client`) | 6.4.0 |
-| Database | Supabase PostgreSQL 17 (pooled) |, |
+| Database | Supabase PostgreSQL (pooled) | 17 |
 | Validation | Zod | ^4.6.7 |
 | Auth | bcryptjs (password hashing) · jose (JWT sessions) | ^3.0.3 · ^6.3.1 |
 | AI image gateway | z-ai-web-dev-sdk | ^0.0.18 |
 | Testing | Vitest · Testing Library · jsdom | ^5.1.2 · ^16.3.3 · ^31.3.0 |
 | Tooling | ESLint 10 (eslint-config-next) · tsx (seed runner) | ^10 · ^4.23.16 |
+| Deployment | Cloudflare Workers via vinext + cf CLI; Hyperdrive binding → Supabase | vinext ^1.4.9 |
 
 ## Architecture
 
@@ -101,7 +104,7 @@ graph TD
     Next --> SEO["Static SEO:<br/>metadata · JSON-LD · sitemap · robots"]
 ```
 
-Runtime queries use `DATABASE_URL` (transaction-mode pooler, `pgbouncer=true`); migrations use `DIRECT_URL` (session-mode pooler), which the transaction pooler cannot run.
+Runtime queries use `DATABASE_URL` (transaction-mode pooler, `pgbouncer=true`); migrations use `DIRECT_URL` (session-mode pooler), which the transaction pooler cannot run. On Cloudflare Workers the same Prisma client runs on the pg driver adapter over the **Hyperdrive** binding (session-pooler origin) with a fresh pool per request — see Deployment.
 
 ## Routes
 
@@ -112,6 +115,8 @@ Runtime queries use `DATABASE_URL` (transaction-mode pooler, `pgbouncer=true`); 
 | `/services` | Services and pricing tiers |
 | `/studio` | Visual post-production studio (before/after, estimator, free trial) |
 | `/growth` | SEO/GEO/AEO growth offering |
+| `/work` | Interactive demos: knowledge graph, HRM dashboard, CRM kanban, lead-gen explorer |
+| `/brand` | Brand identity system (logo, colors, typography, guidelines) |
 | `/free-tools` | AI image generator, compressor, e-book vault |
 | `/solutions/[slug]` | 8 programmatic landing pages (see `src/lib/solutions.ts`) |
 | `/admin/login` | Admin sign-in (noindex) |
@@ -209,12 +214,16 @@ Single-admin authentication guarding `/admin`, there is intentionally **no publi
 | `npm run prisma:migrate` | Create/apply migrations (`prisma migrate dev`, via `DIRECT_URL`) |
 | `npm run prisma:studio` | Open Prisma Studio |
 | `npm run db:seed` | Seed catalog tables from code data (idempotent) |
+| `npm run build:vinext` | Build the Cloudflare Workers bundle (vinext) |
+| `npm run dev:vinext` | Local vinext dev server (port 3001) |
+| `npm run start:vinext` | Preview the Workers bundle locally |
+| `npm run deploy:vinext` | Deploy to Cloudflare Workers (worker `rhasanstudio`) |
 
 Test commands (not npm scripts): `npx tsc --noEmit` · `npx vitest run`
 
 ## Testing & QA
 
-**35 tests across 7 files** (`src/**/*.test.*`), covering:
+**41 tests across 8 files** (`src/**/*.test.*`), covering:
 
 - `src/lib/auth.test.ts`, session round-trip, tamper/wrong-secret/expiry rejection, credential accept/reject, unconfigured fail-closed
 - `src/lib/actions.test.ts`, Zod validation of quote/trial forms (incl. https-only sample-link guard)
@@ -223,6 +232,7 @@ Test commands (not npm scripts): `npx tsc --noEmit` · `npx vitest run`
 - `src/app/api/health/route.test.ts`, 200 / 503(ping failure) contract
 - `src/app/api/generate-image/route.test.ts`, 400 validation, data-URL success, no provider-error leakage
 - `src/components/seo/JsonLdSchema.test.tsx`, Person schema fields
+- `src/components/studio/ServiceGallery.test.tsx`, category tabs render/switch with accessibility attributes
 
 Run locally:
 
@@ -272,22 +282,24 @@ rhasan-studio/
 │   │   ├ background/        # 3D sky + sky console
 │   │   ├ brand/             # logo + icons
 │   │   ├ dynamic/           # shared motion/layout primitives
-│   │   ├ flow/              # XYFlow pipeline diagrams (6 views + shared canvas)
+│   │   ├ flow/              # shared bento pipeline diagram
 │   │   ├ home/              # hero, bento, case studies, founder
-│   │   ├ layout/            # navbar, footer, scroll progress
+│   │   ├ layout/            # navbar, footer, floating WhatsApp, sticky mobile CTA, scroll progress
 │   │   ├ motion/            # reveal animations
 │   │   ├ pricing/           # tiers + scope calculator
 │   │   ├ seo/               # JSON-LD components
 │   │   ├ studio/            # before/after slider, estimator, trial form
 │   │   ├ three/             # neural-core canvas
-│   │   └ tools/             # AI generator, compressor, e-book vault
+│   │   ├ tools/             # AI generator, compressor, e-book vault
+│   │   ├ ui/                  # final CTA, theme toggle, trust strip
+│   │   └ work/                # interactive HRM/CRM/lead-gen demos + hand-rolled charts
 │   ├ lib/
 │   │   ├ actions.ts         # quote/trial/ebook server actions
 │   │   ├ auth.ts            # admin credentials + session guard
 │   │   ├ auth-actions.ts    # login/logout actions
 │   │   ├ session.ts         # JWT sign/verify (jose)
 │   │   ├ store.ts           # Prisma data access
-│   │   ├ prisma.ts          # PrismaClient singleton
+│   │   ├ prisma.ts          # async Prisma factory (Node pooler / Workers Hyperdrive wasm)
 │   │   ├ rate-limit.ts      # sliding-window limiter + client IP
 │   │   ├ solutions.ts       # 8-entry SEO catalog (seed source)
 │   │   └ ebooks.ts          # e-book catalog (seed source)
@@ -297,7 +309,7 @@ rhasan-studio/
 
 ## Google Maps & Local Visibility
 
-On-site signals are in place: `ProfessionalService` + `Person` schema with geo coordinates (25.6625, 88.7833, Chirirbandar, Dinajpur 5240, Rangpur) and a `hasMap` Google Maps link, visible map links in the footer and about page, and an entity summary in `/llms.txt`.
+On-site signals are in place: `ProfessionalService` + `Person` schema with geo coordinates (25.64583, 88.77866, Chirirbandar, Dinajpur 5240, Rangpur) and a `hasMap` Google Maps link, visible map links in the footer and about page, and an entity summary in `/llms.txt`.
 
 **Remaining owner-only step**: create a free Google Business Profile at [business.google.com](https://business.google.com):
 
