@@ -58,7 +58,7 @@ export default function Footer() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-border-subtle px-4 py-2.5 text-[13px] font-semibold transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex items-center gap-2 rounded-xl border border-border-subtle px-4 py-2.5 text-[13px] font-semibold text-primary transition-colors hover:border-accent hover:text-accent"
                 >
                   <MessageCircle size={15} strokeWidth={2} /> WhatsApp
                 </a>
@@ -67,7 +67,7 @@ export default function Footer() {
 
             {/* Services */}
             <nav aria-label="Services">
-              <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">
+              <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-secondary">
                 Services
               </h3>
               <ul className="mt-4 space-y-2.5">
@@ -86,7 +86,7 @@ export default function Footer() {
 
             {/* Solutions (programmatic SEO mesh) */}
             <nav aria-label="Solutions">
-              <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">
+              <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-secondary">
                 Solutions
               </h3>
               <ul className="mt-4 space-y-2.5">
@@ -105,7 +105,7 @@ export default function Footer() {
 
             {/* Company */}
             <nav aria-label="Company">
-              <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">
+              <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-secondary">
                 Company
               </h3>
               <ul className="mt-4 space-y-2.5">
@@ -124,7 +124,7 @@ export default function Footer() {
 
             {/* Contact */}
             <div>
-              <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">
+              <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-secondary">
                 Direct Contact
               </h3>
               <ul className="mt-4 space-y-3 text-sm">
@@ -179,7 +179,7 @@ export default function Footer() {
                       Dhaka &amp; Chirirbandar, Dinajpur 5240, Bangladesh
                     </a>
                     <br />
-                    <span className="text-muted">Serving global remote clients</span>
+                    <span className="text-secondary">Serving global remote clients</span>
                   </span>
                 </li>
                 <li>
@@ -200,11 +200,11 @@ export default function Footer() {
           </div>
 
           <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border-subtle pt-6 sm:flex-row">
-            <p className="font-mono text-xs text-muted">
+            <p className="font-mono text-xs text-secondary">
               © <CopyrightYear /> Rhasan@dev (RhasanStudio), Rakibul Hasan. All rights reserved.
             </p>
             <div className="flex items-center gap-5">
-              <p className="font-mono text-xs text-muted">Built with Next.js 16 + Rust</p>
+              <p className="font-mono text-xs text-secondary">Built with Next.js 16 + Rust</p>
               <a
                 href="#top"
                 className="inline-flex items-center gap-1.5 font-mono text-xs text-secondary transition-colors hover:text-accent"

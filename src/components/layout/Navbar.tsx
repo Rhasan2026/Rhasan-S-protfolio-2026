@@ -61,8 +61,8 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 w-full border-b border-white/10 bg-obsidian/75 backdrop-blur-xl transition-shadow duration-500 ${
-        scrolled ? "shadow-[0_12px_40px_-18px_rgba(0,0,0,0.85)]" : ""
+      className={`site-header fixed inset-x-0 top-0 z-50 w-full border-b border-primary/10 bg-obsidian/75 backdrop-blur-xl transition-shadow duration-500 ${
+        scrolled ? "shadow-[0_12px_40px_-18px_rgba(15,23,42,0.35)]" : ""
       }`}
     >
       <motion.nav
@@ -99,7 +99,7 @@ export default function Navbar() {
                     {active && (
                       <motion.span
                         layoutId="navActivePill"
-                        className="absolute inset-0 rounded-xl bg-white/[0.07] ring-1 ring-white/10"
+                        className="absolute inset-0 rounded-xl bg-primary/[0.07] ring-1 ring-primary/10"
                         transition={{ type: "spring", stiffness: 350, damping: 30 }}
                       />
                     )}
@@ -138,9 +138,10 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border-subtle text-primary transition-colors hover:bg-white/[0.06] active:scale-95 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-subtle text-primary transition-colors hover:bg-primary/[0.06] active:scale-95 lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="mobile-menu"
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -167,7 +168,8 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-0 top-full z-50 border-b border-white/10 bg-[#09090B]/95 px-4 pt-1 pb-5 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:px-6 lg:hidden"
+              id="mobile-menu"
+              className="absolute inset-x-0 top-full z-50 border-b border-primary/10 bg-card/95 px-4 pt-1 pb-5 shadow-[0_24px_80px_-24px_rgba(15,23,42,0.35)] backdrop-blur-xl sm:px-6 lg:hidden"
             >
             <ul className="flex flex-col gap-1">
               {NAV_LINKS.map((link, i) => {
@@ -189,7 +191,7 @@ export default function Navbar() {
                       className={`flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-medium transition-colors ${
                         active
                           ? "bg-accent/10 text-primary ring-1 ring-accent/25"
-                          : "text-secondary hover:bg-white/[0.06] hover:text-primary"
+                          : "text-secondary hover:bg-primary/[0.06] hover:text-primary"
                       }`}
                     >
                       {link.label}
@@ -211,7 +213,7 @@ export default function Navbar() {
             >
               Get a Quote 
             </Link>
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-primary/10 pt-4">
               <span className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3 py-1.5 font-mono text-[11px] text-accent-emerald">
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-emerald" />
                 OPEN FOR PROJECTS

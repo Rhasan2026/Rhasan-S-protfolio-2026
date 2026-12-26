@@ -425,12 +425,11 @@ html.sky-light {
   --color-accent-rust: #c2410c;
 }
 
-/* Dark-glass islands stay dark in light mode: the fixed header bar,
-   icon-glass chips, glass surfaces and anything marked .dark-island
+/* Dark-glass islands stay dark in light mode: icon-glass chips,
+   glass surfaces and anything marked .dark-island
    (hero terminal, founder badge, before/after chips, sticky mobile bar)
    keep their dark surface with light text and bright accents in both
    themes. */
-html.sky-light header,
 html.sky-light .icon-glass,
 html.sky-light .glass-surface,
 html.sky-light .dark-island {
@@ -464,6 +463,37 @@ html.sky-light ::-webkit-scrollbar-track {
 
 html.sky-light ::-webkit-scrollbar-thumb {
   background: #94a3b8;
+}
+
+/* Adaptive site header: light glass bar in light mode (dark obsidian
+   glass stays via the bg-obsidian/75 utility in dark mode). The header
+   is intentionally NOT a dark island any more: nav text, logo wordmark
+   and chips flip with the theme tokens. */
+html.sky-light header.site-header {
+  background: rgba(255, 255, 255, 0.72);
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+/* Footer icon chips sit on the light footer surface: light glass with
+   dark icons (the global .icon-glass dark-glass treatment is for chips
+   floating over the sky, e.g. BackToTop / SkyConsole). */
+html.sky-light footer .icon-glass {
+  --color-primary: #0f172a;
+  --color-secondary: #334155;
+  --color-muted: #5b6b82;
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+/* Footer watermark is white-on-dark display type: give it a slate
+   gradient in light mode so it stays a visible ghost, not invisible. */
+html.sky-light .footer-watermark {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.12) 0%,
+    rgba(14, 116, 144, 0.08) 55%,
+    transparent 100%
+  );
 }
 
 html.sky-light .bento-card {
