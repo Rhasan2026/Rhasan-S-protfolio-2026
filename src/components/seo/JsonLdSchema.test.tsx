@@ -31,7 +31,7 @@ describe("Person JSON-LD Schema", () => {
   });
 
   test("has image and url from user's version", () => {
-    expect(person.image).toBe(`${SITE}/images/rakibul-hasan.png`);
+    expect(person.image).toBe(`${SITE}/images/rakibul-hasan.webp`);
     expect(person.url).toBe(`${SITE}/about`);
   });
 

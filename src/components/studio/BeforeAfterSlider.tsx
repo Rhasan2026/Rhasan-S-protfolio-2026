@@ -12,8 +12,8 @@ import { springDivider } from "@/components/dynamic/DynamicLayouts";
  * clipped & retouched results.
  */
 export default function BeforeAfterSlider({
-  beforeImg = "/images/studio-before.jpg",
-  afterImg = "/images/studio-after.jpg",
+  beforeImg = "/images/opt/studio-before.webp",
+  afterImg = "/images/opt/studio-after.webp",
   beforeLabel = "RAW",
   afterLabel = "CLIPPED",
   beforeAlt = "Before: raw unedited product photo with dull lighting and messy background",

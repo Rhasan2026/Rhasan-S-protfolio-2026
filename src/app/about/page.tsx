@@ -134,7 +134,7 @@ export default function AboutPage() {
               }}
             />
             <Image
-              src="/images/rakibul-hasan.png"
+              src="/images/rakibul-hasan.webp"
               alt="Rakibul Hasan (Rhasan@dev), founder of RhasanStudio"
               width={480}
               height={480}
