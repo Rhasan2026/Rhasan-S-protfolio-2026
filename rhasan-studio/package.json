@@ -13,6 +13,8 @@
     "db:generate": "prisma generate"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
+    "@prisma/adapter-d1": "^6.4.0",
     "@prisma/client": "^6.4.0",
     "@react-three/fiber": "^9.8.2",
     "@xyflow/react": "^13.1.0",
@@ -42,6 +44,7 @@
     "typescript": "^5",
     "vite": "^8.4.5",
     "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }

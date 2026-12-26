@@ -1,0 +1,16 @@
+name = "rhasan-studio"
+main = ".open-next/worker.js"
+upload_source_maps = true
+compatibility_date = "2026-12-25"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+# Database: Supabase PostgreSQL — set DATABASE_URL and DIRECT_URL as secrets:
+# wrangler secret put DATABASE_URL
+# wrangler secret put DIRECT_URL
+
+[observability]
+enabled = true

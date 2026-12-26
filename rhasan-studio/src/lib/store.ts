@@ -1,16 +1,18 @@
-// ── RhasanStudio data store via Prisma ORM (SQLite / PostgreSQL) ───────────
-// Production: Supabase / PostgreSQL. Local QA: SQLite (dev.db).
+// ── RhasanStudio data store via Prisma ORM (Supabase PostgreSQL) ─
+// Production: Supabase PostgreSQL via DATABASE_URL / DIRECT_URL env vars.
+// Local QA: override DATABASE_URL with a local Postgres instance.
 // Preserves model structures 1:1 with prisma/schema.prisma.
 
 import { PrismaClient } from "@prisma/client";
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
+function createPrismaClient(): PrismaClient {
+  return new PrismaClient({ log: ["error", "warn"] });
+}
+
 export const prisma =
-  globalForPrisma.prisma ??
-  new PrismaClient({
-    log: ["error", "warn"],
-  });
+  globalForPrisma.prisma ?? createPrismaClient();
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
 

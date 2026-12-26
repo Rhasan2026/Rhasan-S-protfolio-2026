@@ -53,3 +53,6 @@ prisma/*.db
 prisma/*.db-journal
 prisma/*.db-wal
 prisma/*.db-shm
+
+# OpenNext build output
+.open-next/

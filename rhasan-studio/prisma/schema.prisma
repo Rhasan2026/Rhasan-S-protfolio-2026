@@ -1,15 +1,15 @@
 // ── RhasanStudio Database Schema (Prisma) ─────────────────────────────────
-// Local QA: SQLite (provider = "sqlite", url = "file:./dev.db")
-// Production deployment: Flip provider to "postgresql" and update DATABASE_URL / DIRECT_URL
-// for Supabase / PostgreSQL. The model structures map 1:1.
+// Production: Supabase PostgreSQL (DATABASE_URL + DIRECT_URL env vars).
+// Local QA: override DATABASE_URL with a local Postgres or SQLite (flip provider).
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model ProjectQuote {
