@@ -151,21 +151,21 @@ export default function BrandPage() {
             <p className="mt-2 text-sm text-secondary">One mark, three production lockups: the navbar runs the horizontal @dev lockup, the app icon serves favicons and touch icons.</p>
           </Reveal>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <div className="bento-card rounded-2xl p-6">
-              <div className="flex h-44 items-center justify-center rounded-xl border border-border-subtle bg-obsidian p-6">
+            <div className="bento-card min-w-0 rounded-2xl p-6">
+              <div className="flex h-44 items-center justify-center rounded-xl border border-border-subtle bg-obsidian p-6 [&_svg]:h-auto [&_svg]:max-w-full">
                 <div dangerouslySetInnerHTML={{ __html: HORIZONTAL_SVG }} />
               </div>
               <h3 className="mt-4 font-display text-base font-bold">Horizontal Lockup</h3>
               <p className="text-xs text-secondary">Navbar, headers &amp; email signatures</p>
             </div>
-            <div className="bento-card rounded-2xl p-6">
-              <div className="flex h-44 items-center justify-center rounded-xl border border-border-subtle bg-obsidian p-6">
+            <div className="bento-card min-w-0 rounded-2xl p-6">
+              <div className="flex h-44 items-center justify-center rounded-xl border border-border-subtle bg-obsidian p-6 [&_svg]:h-auto [&_svg]:max-w-full">
                 <div dangerouslySetInnerHTML={{ __html: MONO_SVG }} />
               </div>
               <h3 className="mt-4 font-display text-base font-bold">Monochrome White</h3>
               <p className="text-xs text-secondary">Watermarks, stamps &amp; dark apparel</p>
             </div>
-            <div className="bento-card rounded-2xl p-6">
+            <div className="bento-card min-w-0 rounded-2xl p-6">
               <div className="flex h-44 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-100 p-6">
                 <div dangerouslySetInnerHTML={{ __html: APPICON_SVG }} />
               </div>
@@ -251,17 +251,17 @@ export default function BrandPage() {
             <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight">Typography System</h2>
           </Reveal>
           <div className="grid gap-6 lg:grid-cols-3">
-            <div className="bento-card rounded-2xl p-6">
+            <div className="bento-card min-w-0 rounded-2xl p-6">
               <p className="font-mono text-[11px] font-bold tracking-widest text-accent">DISPLAY • PLUS JAKARTA SANS</p>
               <p className="mt-4 font-display text-4xl font-extrabold tracking-tight">Aa Bb Cc</p>
               <p className="mt-3 text-sm text-secondary">Weights 600, 700, 800 · Tight tracking <code className="font-mono text-xs">-0.03em</code> · Line-height <code className="font-mono text-xs">1.1</code></p>
             </div>
-            <div className="bento-card rounded-2xl p-6">
+            <div className="bento-card min-w-0 rounded-2xl p-6">
               <p className="font-mono text-[11px] font-bold tracking-widest text-accent-indigo">BODY &amp; UI • INTER</p>
               <p className="mt-4 font-sans text-4xl font-medium">Aa Bb Cc</p>
               <p className="mt-3 text-sm text-secondary">Weights 400, 500, 600 · Clean legibility · Line-height <code className="font-mono text-xs">1.6</code></p>
             </div>
-            <div className="bento-card rounded-2xl p-6">
+            <div className="bento-card min-w-0 rounded-2xl p-6">
               <p className="font-mono text-[11px] font-bold tracking-widest text-accent-emerald">MONO &amp; METRICS • JETBRAINS MONO</p>
               <p className="mt-4 font-mono text-3xl font-bold">&lt;5ms API</p>
               <p className="mt-3 text-sm text-secondary">Used for <code className="font-mono text-xs">$0.25/img</code>, <code className="font-mono text-xs">$650–$20,000</code>, and REA stream telemetry.</p>

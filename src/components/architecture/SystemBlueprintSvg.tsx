@@ -7,12 +7,11 @@ export default function SystemBlueprintSvg() {
     <svg
       viewBox="0 0 820 340"
       width="100%"
-      height="auto"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
       aria-label="RhasanStudio end-to-end platform architecture: Edge & Presentation, AI SaaS & RAG pipeline, Rust + REA engine, and the data, vector & DevOps layer"
-      className="rounded-2xl"
+      className="h-auto rounded-2xl"
     >
       <rect width="820" height="340" rx="16" className="fill-card" stroke="rgba(148,163,184,0.35)" />
       {/* Tier 1: Edge & Next.js */}

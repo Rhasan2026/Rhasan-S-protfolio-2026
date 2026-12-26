@@ -96,7 +96,7 @@ export default function HrmDashboard() {
           <h3 className="flex items-center gap-2 font-display text-base font-bold text-primary">
             <Users size={17} strokeWidth={2} className="text-accent" /> Workforce analytics
           </h3>
-          <div role="tablist" aria-label="HRM chart views" className="flex rounded-xl border border-border-subtle bg-elevated/60 p-1">
+          <div role="tablist" aria-label="HRM chart views" className="flex flex-wrap rounded-xl border border-border-subtle bg-elevated/60 p-1">
             {TABS.map((t) => (
               <button
                 key={t.id}

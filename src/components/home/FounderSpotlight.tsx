@@ -41,7 +41,7 @@ export default function FounderSpotlight() {
             priority
             className="relative rounded-3xl border border-accent/25 object-cover shadow-[0_0_60px_-18px_rgba(6,182,212,0.5)]"
           />
-          <span className="dark-island absolute -bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-accent-emerald/30 bg-obsidian/90 px-4 py-1.5 font-mono text-[11px] text-accent-emerald backdrop-blur">
+          <span className="dark-island absolute -bottom-3 left-1/2 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center justify-center gap-2 rounded-full border border-accent-emerald/30 bg-obsidian/90 px-4 py-1.5 text-center font-mono text-[11px] leading-snug text-accent-emerald backdrop-blur">
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-emerald" />
             OPEN FOR AGENCY PROJECTS &amp; ENTERPRISE CONSULTING
           </span>
