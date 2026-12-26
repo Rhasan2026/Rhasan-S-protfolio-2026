@@ -5,8 +5,8 @@ import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import AiImageGenerator from "@/components/tools/AiImageGenerator";
 import EbookVault from "@/components/tools/EbookVault";
 import ImageCompressor from "@/components/tools/ImageCompressor";
-import ToolsNetworkFlow from "@/components/flow/ToolsNetworkFlow";
-import { Sparkles, BookOpen, Zap } from "lucide-react";
+import BentoPipeline, { type BentoStage } from "@/components/flow/BentoPipeline";
+import { Sparkles, BookOpen, Gauge, Workflow, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Free Tools | AI Image Generator, E-Books & WebP Optimizer",
@@ -39,6 +39,13 @@ const SECTIONS = [
   },
 ];
 
+const TOOL_STAGES: BentoStage[] = [
+  { icon: Sparkles, title: "AI Image Generator", href: "#ai-image-generator", text: "Prompt to a styled 1024px PNG in three aspect ratios, generated on demand.", output: "1024px PNG · 3 aspect ratios" },
+  { icon: Gauge, title: "WebP Optimizer", href: "#image-optimizer", text: "On-device batch compression. Your images never leave the browser.", output: "On-device · Batch" },
+  { icon: BookOpen, title: "E-Book Vault", href: "#ebook-vault", text: "Three production engineering playbooks as free PDFs, no account needed.", output: "3 PDFs · Free download" },
+  { icon: Workflow, title: "Your workflow", full: true, text: "Wire any tool into production: an e-commerce catalog pipeline, your own website media workflow, or a client project built around you. Sketch it below, we ship it.", output: "Store · Your site · Client project" },
+];
+
 export default function FreeToolsPage() {
   return (
     <div className="bg-dot-grid">
@@ -59,19 +66,12 @@ export default function FreeToolsPage() {
             You&apos;re the hub. <span className="text-gradient-brand">Connect anything.</span>
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
-            The graph below is fully live, drag any node, and drag from one
-            connector dot to another to sketch the automation you&apos;d want
-            built around these tools. It works like n8n: you wire it, we ship it.
+            Start with any tool below: generate an image, compress a batch,
+            or download an engineering e-book, then wire the output straight
+            into your store, your site, or a client project.
           </p>
         </Reveal>
-        <Reveal delay={0.25} className="mt-10">
-          <ToolsNetworkFlow />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="mt-3 text-center font-mono text-[11px] text-muted">
-            INTERACTIVE NETWORK · DRAG NODES · CONNECT ANY DOT TO ANY DOT
-          </p>
-        </Reveal>
+        <BentoPipeline layout="grid3" stages={TOOL_STAGES} />
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/dynamic/DynamicLayouts";
 import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import { StudioIcon } from "@/components/brand/ServiceIcons";
-import { Check, Clock, ShieldCheck } from "lucide-react";
+import { Upload, Scan, PenTool, BadgeCheck, Package, Palette, Check, Clock, ShieldCheck } from "lucide-react";
 import ServiceGallery from "@/components/studio/ServiceGallery";
 import StudioEstimator from "@/components/studio/StudioEstimator";
 import FreeTrialForm from "@/components/studio/FreeTrialForm";
-import RetouchPipelineFlow from "@/components/flow/RetouchPipelineFlow";
+import BentoPipeline, { type BentoStage } from "@/components/flow/BentoPipeline";
 
 export const metadata: Metadata = {
   title: "Pro Image Post-Production Studio | $0.25/image + Free Trial",
@@ -57,6 +57,15 @@ const GUARANTEES = [
   "Raw file confidentiality, deleted from our storage on request",
   "Free revisions until the marketplace approves",
   "Bulk capacity: 2,000+ images/day at peak season",
+];
+
+const RETOUCH_STAGES: BentoStage[] = [
+  { icon: Upload, title: "Raw Upload", wide: true, text: "Send originals by SFTP, API or Drive drop. Files are preserved untouched and logged per batch.", output: "SFTP · API · Drive drop" },
+  { icon: Scan, title: "AI Pre-Mask", text: "Segmentation draft in about 40ms per image to guide the hand work that follows.", output: "Segmentation draft · ~40ms/img" },
+  { icon: PenTool, title: "Hand Clipping Path", text: "100% hand-drawn bezier paths. No auto-select, no halos, no jagged edges.", output: "100% bezier · No auto-select" },
+  { icon: Palette, title: "Color Grade", text: "White balance, retouch and dust cleanup applied to every frame.", output: "White balance · Retouch · Dust" },
+  { icon: BadgeCheck, title: "QA Pass", text: "A senior retoucher inspects every image and signs off before export.", output: "Senior retoucher sign-off" },
+  { icon: Package, title: "Delivery", wide: true, text: "Marketplace-ready files in any format your catalog needs, named and sorted to your spec.", output: "Marketplace-ready · Any format" },
 ];
 
 export default function StudioPage() {
@@ -133,19 +142,12 @@ export default function StudioPage() {
             Watch a batch travel the line.
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
-            The cyan pulse shows exactly where your images are right now, from
-            raw upload to marketplace-ready delivery. Drag nodes to rearrange,
-            or wire your own hand-offs between the dots.
+            Every batch travels the same six stations, from raw upload to
+            marketplace-ready delivery. Hand-drawn paths at the core, senior
+            sign-off before anything ships.
           </p>
         </Reveal>
-        <Reveal delay={0.25} className="mt-10">
-          <RetouchPipelineFlow />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="mt-3 text-center font-mono text-[11px] text-muted">
-            LIVE PIPELINE · PROCESSING PULSE CYCLES EVERY 2.2S · DRAG &amp; REWIRE
-          </p>
-        </Reveal>
+        <BentoPipeline layout="pipeline4" stages={RETOUCH_STAGES} />
       </section>
 
       {/* Volume estimator */}

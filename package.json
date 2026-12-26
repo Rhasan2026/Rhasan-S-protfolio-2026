@@ -24,7 +24,6 @@
     "@prisma/adapter-pg": "6.4.0",
     "@prisma/client": "6.4.0",
     "@react-three/fiber": "^9.8.2",
-    "@xyflow/react": "^13.1.0",
     "bcryptjs": "^3.0.3",
     "framer-motion": "^15.0.3",
     "jose": "^6.3.1",

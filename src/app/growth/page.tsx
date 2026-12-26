@@ -3,8 +3,8 @@ import FinalCta from "@/components/ui/FinalCta";
 import { PageHero } from "@/components/dynamic/DynamicLayouts";
 import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import { SeoGrowthIcon } from "@/components/brand/ServiceIcons";
-import { Check, Gauge, Bot, MessageSquareQuote } from "lucide-react";
-import SearchVisibilityFlow from "@/components/flow/SearchVisibilityFlow";
+import {TrendingUp, Sparkles, MessageCircle,  Check, Gauge, Bot, MessageSquareQuote } from "lucide-react";
+import BentoPipeline, { type BentoStage } from "@/components/flow/BentoPipeline";
 
 export const metadata: Metadata = {
   title: "SEO, GEO & AEO Search Dominance | from $299",
@@ -105,6 +105,12 @@ const FAQ = [
   },
 ];
 
+const VISIBILITY_STAGES: BentoStage[] = [
+  { icon: TrendingUp, title: "SEO Layer", text: "Rank pages in Google with technical foundations, keyword architecture and internal linking that compounds.", points: ["Technical SEO", "Programmatic SEO"], output: "Google SERP · Rankings · Map pack" },
+  { icon: Sparkles, title: "GEO Layer", text: "Get cited by AI engines with entity-grounded, consistent facts across the web.", points: ["Entity grounding", "JSON-LD schema"], output: "ChatGPT & Perplexity · Citations" },
+  { icon: MessageCircle, title: "AEO Layer", text: "Own the answer boxes with answer-ready content in Q&A format that snippets and voice assistants lift verbatim.", points: ["Answer-ready content", "FAQ schema"], output: "Featured snippets · Voice assistants" },
+];
+
 export default function GrowthPage() {
   return (
     <div className="bg-dot-grid">
@@ -150,19 +156,12 @@ export default function GrowthPage() {
             Signals in. <span className="text-gradient-brand">Surfaces out.</span>
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
-            Everything we engineer on the left feeds the three optimization
-            layers, which pay out on the search surfaces that actually convert.
-            Drag nodes to rearrange the funnel or wire your own paths.
+            Everything we engineer feeds the three optimization layers below,
+            which pay out on the search surfaces that actually convert:
+            Google rankings, AI-engine citations, and answer boxes.
           </p>
         </Reveal>
-        <Reveal delay={0.25} className="mt-10">
-          <SearchVisibilityFlow />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="mt-3 text-center font-mono text-[11px] text-muted">
-            INTERACTIVE FUNNEL · DRAG NODES · WIRE SIGNALS TO SURFACES
-          </p>
-        </Reveal>
+        <BentoPipeline layout="grid3" stages={VISIBILITY_STAGES} />
       </section>
 
       {/* Packages */}

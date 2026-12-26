@@ -4,9 +4,9 @@ import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import PricingTiers from "@/components/pricing/PricingTiers";
 import ScopeCalculator from "@/components/pricing/ScopeCalculator";
 import SystemBlueprintSvg from "@/components/architecture/SystemBlueprintSvg";
-import ServiceStackFlow from "@/components/flow/ServiceStackFlow";
+import BentoPipeline, { type BentoStage } from "@/components/flow/BentoPipeline";
 import { RustSystemsIcon, ReaEngineIcon, FullStackIcon, RagPipelineIcon } from "@/components/brand/ServiceIcons";
-import { Palette, Code, GitBranch, Check } from "lucide-react";
+import { Palette, Code, GitBranch, Check, Server, Cpu, Box, TrendingUp } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Services & Quote Calculator | Software from $650 to $20,000",
@@ -44,6 +44,15 @@ const DELIVERY_STANDARDS = [
   },
 ];
 
+const SERVICE_MODULE_STAGES: BentoStage[] = [
+  { icon: Code, title: "Next.js 16 App", text: "App Router, React 19 and SSR/ISR tuned per route, from marketing pages to authenticated dashboards.", output: "App Router · React 19 · SSR/ISR" },
+  { icon: Server, title: "Rust API Core", text: "Axum and Tokio services with WASM processors for the paths that must be fast.", output: "Axum · Tokio · WASM processors" },
+  { icon: Cpu, title: "RAG Pipeline", text: "pgvector retrieval with reranking and citation grounding, answers your users can trust.", output: "pgvector HNSW · Rerank · Citations" },
+  { icon: Box, title: "Three.js Experience", text: "React Three Fiber scenes and shaders that hold 60fps on real devices.", output: "R3F scenes · Shaders · 60fps" },
+  { icon: GitBranch, title: "DevOps Setup", text: "Docker builds, CI/CD pipelines and Cloudflare WAF hardening on every release.", output: "Docker · CI/CD · Cloudflare WAF" },
+  { icon: TrendingUp, title: "SEO / GEO / AEO", text: "Schema, sitemaps and AI-citation structure baked into every page.", output: "Schema · Sitemaps · AI citations" },
+];
+
 export default function ServicesPage() {
   return (
     <div className="bg-dot-grid">
@@ -79,20 +88,12 @@ export default function ServicesPage() {
         </h2>
         <Reveal delay={0.15}>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-secondary">
-            The graph below is live: drag any node to rearrange it, or grab a
-            wire from a price tier&apos;s dot and drop it onto any engineering
-            module to sketch the exact stack you&apos;d get. Then scope it
+            Every tier maps to the modules it needs. See which engineering
+            modules your tier includes, then scope the exact combination
             precisely in the calculator further down.
           </p>
         </Reveal>
-        <Reveal delay={0.25} className="mt-10">
-          <ServiceStackFlow />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="mt-3 text-center font-mono text-[11px] text-muted">
-            INTERACTIVE GRAPH · DRAG NODES · WIRE TIERS TO MODULES
-          </p>
-        </Reveal>
+        <BentoPipeline layout="grid3" stages={SERVICE_MODULE_STAGES} />
       </section>
 
       {/* Architecture blueprint */}

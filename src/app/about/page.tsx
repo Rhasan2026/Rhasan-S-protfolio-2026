@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import {
+import {Monitor, Server, Database, GitBranch, 
   GraduationCap,
   Briefcase,
   Mail,
@@ -14,7 +14,7 @@ import {
 import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/site";
 import { GithubIcon, FacebookIcon } from "@/components/brand/BrandIcons";
 import { Reveal, WordReveal } from "@/components/dynamic/DynamicLayouts";
-import SkillsGraphFlow from "@/components/flow/SkillsGraphFlow";
+import BentoPipeline, { type BentoStage } from "@/components/flow/BentoPipeline";
 
 export const metadata: Metadata = {
   title: "About Rakibul Hasan (Rhasan@dev) | Founder & Lead Architect",
@@ -108,6 +108,13 @@ const SKILLS: { group: string; accent: string; items: string[] }[] = [
     accent: "border-accent-emerald/50 text-accent-emerald",
     items: ["Docker", "Linux VPS", "Cloudflare DNS/WAF", "GitHub Actions CI/CD", "Technical SEO", "GEO / AEO"],
   },
+];
+
+const SKILL_GROUP_STAGES: BentoStage[] = [
+  { icon: Monitor, title: "Frontend & 3D", text: "Interfaces and interactive scenes customers actually enjoy using.", points: ["Next.js 16", "Three.js / R3F"] },
+  { icon: Server, title: "Backend & Systems", text: "Fast, typed services from API design to real-time events.", points: ["Rust + Axum", "Python FastAPI"] },
+  { icon: Database, title: "Database & AI", text: "Data modeling, retrieval and grounded AI answers.", points: ["PostgreSQL + pgvector", "RAG Pipelines"] },
+  { icon: GitBranch, title: "DevOps & Search", text: "Pipelines, infrastructure and being found.", points: ["Docker + CI/CD", "SEO / GEO / AEO"] },
 ];
 
 export default function AboutPage() {
@@ -330,14 +337,9 @@ export default function AboutPage() {
         </h2>
 
         {/* Founder capability graph: n8n-style node map */}
-        <Reveal delay={0.15} className="mt-8">
-          <SkillsGraphFlow />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="mt-3 text-center font-mono text-[11px] text-muted">
-            INTERACTIVE CAPABILITY MAP · DRAG NODES · WIRE YOUR OWN PATHS
-          </p>
-        </Reveal>
+        <div className="mt-8">
+          <BentoPipeline layout="grid2" stages={SKILL_GROUP_STAGES} />
+        </div>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {SKILLS.map((s) => (
