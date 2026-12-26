@@ -98,7 +98,7 @@ export default function ArchitectureSection() {
               <ShieldCheck size={18} strokeWidth={1.75} className="text-accent-emerald" />
               Every layer covered by the 60-day free maintenance warranty.
             </p>
-            <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-cyan-300">
+            <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-primary">
               See software tiers &amp; calculator 
             </Link>
           </motion.div>

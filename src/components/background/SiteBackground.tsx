@@ -78,17 +78,17 @@ export default function SiteBackground() {
           style={isDark ? undefined : { opacity: 0.03, mixBlendMode: "multiply" }}
         />
 
-        {/* Daybreak veil (light theme): a dusk-toned translucency that keeps
-            every obsidian-designed headline, paragraph and card perfectly
-            readable while the calm sky, sun bloom and gradient seas glow
-            through. The result: a bright "sunrise over the sea" atmosphere
-            that is clearly distinct from Obsidian Midnight. */}
+        {/* Daybreak veil (light theme): a white wash over the calm sky.
+            Light-mode text tokens are dark slate, so the veil must lighten
+            (never darken): it keeps the pastel canvas behind the page
+            uniformly bright at every scroll position — no dark bands
+            repeating through full-page captures, no washed-out copy. */}
         {!isDark && (
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(11,18,34,0.62) 0%, rgba(11,18,34,0.40) 42%, rgba(11,18,34,0.65) 100%)",
+                "linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(248,250,252,0.45) 42%, rgba(255,255,255,0.60) 100%)",
             }}
           />
         )}
@@ -100,7 +100,7 @@ export default function SiteBackground() {
           style={{
             background: isDark
               ? "radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(5,5,7,0.55) 100%)"
-              : "radial-gradient(ellipse 120% 90% at 50% 40%, transparent 58%, rgba(11,18,34,0.30) 100%)",
+              : "radial-gradient(ellipse 120% 90% at 50% 40%, transparent 58%, rgba(100,116,139,0.14) 100%)",
           }}
         />
 
@@ -110,7 +110,7 @@ export default function SiteBackground() {
           style={{
             background: isDark
               ? "linear-gradient(180deg, transparent 0%, rgba(5,5,7,0.35) 100%)"
-              : "linear-gradient(180deg, transparent 0%, rgba(11,18,34,0.18) 100%)",
+              : "linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.38) 100%)",
           }}
         />
       </div>

@@ -88,7 +88,7 @@ export default function ServiceGallery() {
               className={`flex items-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs font-semibold transition-all duration-200 ${
                 isActive
                   ? "bg-accent-solid text-obsidian shadow-[0_0_20px_-3px_rgba(6,182,212,0.5)]"
-                  : "text-secondary hover:bg-white/5 hover:text-primary"
+                  : "text-secondary hover:bg-primary/[0.06] hover:text-primary"
               }`}
             >
               <Icon size={15} strokeWidth={2} />

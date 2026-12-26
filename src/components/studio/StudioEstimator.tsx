@@ -276,7 +276,7 @@ export default function StudioEstimator() {
               <button type="button"
                 onClick={() => setShowExportUI(false)}
                 aria-label="Close export panel"
-                className="rounded-lg p-2 text-muted hover:bg-white/5 hover:text-primary"
+                className="rounded-lg p-2 text-muted hover:bg-primary/[0.06] hover:text-primary"
               >
                 <X size={18} />
               </button>

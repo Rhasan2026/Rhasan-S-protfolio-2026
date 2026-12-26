@@ -82,7 +82,7 @@ export default function CrmDashboard() {
             >
               <div className="mb-3 flex items-center justify-between">
                 <h3 className="font-mono text-[11px] font-bold tracking-widest text-muted uppercase">{stage}</h3>
-                <span className="rounded-full bg-white/5 px-2 py-0.5 font-mono text-[10px] text-secondary">
+                <span className="rounded-full bg-primary/[0.06] px-2 py-0.5 font-mono text-[10px] text-secondary">
                   {columnDeals.length} · {money(columnTotal)}
                 </span>
               </div>

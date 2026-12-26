@@ -148,7 +148,7 @@ export function BarRow({
           {suffix}
         </span>
       </div>
-      <div className="h-2.5 overflow-hidden rounded-full bg-white/5" role="img" aria-label={`${label}: ${value}${suffix}`}>
+      <div className="h-2.5 overflow-hidden rounded-full bg-primary/[0.08]" role="img" aria-label={`${label}: ${value}${suffix}`}>
         <div
           className="h-full rounded-full transition-[width] duration-500"
           style={{ width: `${pct}%`, backgroundColor: color }}

@@ -120,7 +120,7 @@ export default function WorkPage() {
         </Reveal>
         <p className="mt-4 text-sm text-secondary">
           Want this for your company?{" "}
-          <Link href="/services#quote" className="font-semibold text-accent underline underline-offset-4 transition-colors hover:text-cyan-300">
+          <Link href="/services#quote" className="font-semibold text-accent underline underline-offset-4 transition-colors hover:text-primary">
             Scope it in 60 seconds
           </Link>
         </p>
@@ -138,7 +138,7 @@ export default function WorkPage() {
         </Reveal>
         <p className="mt-4 text-sm text-secondary">
           Want this for your company?{" "}
-          <Link href="/services#quote" className="font-semibold text-accent underline underline-offset-4 transition-colors hover:text-cyan-300">
+          <Link href="/services#quote" className="font-semibold text-accent underline underline-offset-4 transition-colors hover:text-primary">
             Scope it in 60 seconds
           </Link>
         </p>
@@ -156,7 +156,7 @@ export default function WorkPage() {
         </Reveal>
         <p className="mt-4 text-sm text-secondary">
           Want this for your company?{" "}
-          <Link href="/services#quote" className="font-semibold text-accent underline underline-offset-4 transition-colors hover:text-cyan-300">
+          <Link href="/services#quote" className="font-semibold text-accent underline underline-offset-4 transition-colors hover:text-primary">
             Scope it in 60 seconds
           </Link>
         </p>

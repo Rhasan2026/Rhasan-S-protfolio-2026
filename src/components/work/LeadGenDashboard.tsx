@@ -96,7 +96,7 @@ export default function LeadGenDashboard() {
       ? "bg-accent-emerald/15 text-accent-emerald"
       : score >= 70
         ? "bg-accent/15 text-accent"
-        : "bg-white/5 text-secondary";
+        : "bg-primary/[0.06] text-secondary";
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
@@ -134,7 +134,7 @@ export default function LeadGenDashboard() {
                 aria-pressed={selected.id === lead.id}
                 onClick={() => setSelectedId(lead.id)}
                 className={`flex w-full items-center gap-4 px-5 py-4 text-left transition-colors sm:px-6 ${
-                  selected.id === lead.id ? "bg-accent/[0.07]" : "hover:bg-white/[0.03]"
+                  selected.id === lead.id ? "bg-accent/[0.07]" : "hover:bg-primary/[0.04]"
                 }`}
               >
                 <span aria-hidden className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-mono text-sm font-extrabold ${scoreClass(lead.score)}`}>

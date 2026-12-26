@@ -124,7 +124,7 @@ const AURORA_RIBBONS_LIGHT: AuroraRibbon[] = [
     speed: 0.0004,
     phase: 0.4,
     thickness: 210,
-    colors: ["rgba(56, 189, 248, 0.32)", "rgba(45, 212, 191, 0.22)", "rgba(224, 242, 254, 0)"],
+    colors: ["rgba(56, 189, 248, 0.20)", "rgba(45, 212, 191, 0.14)", "rgba(224, 242, 254, 0)"],
   },
   {
     yRatio: 0.72,
@@ -133,7 +133,7 @@ const AURORA_RIBBONS_LIGHT: AuroraRibbon[] = [
     speed: -0.00034,
     phase: 2.4,
     thickness: 230,
-    colors: ["rgba(14, 116, 144, 0.26)", "rgba(15, 118, 110, 0.20)", "rgba(224, 242, 254, 0)"],
+    colors: ["rgba(14, 116, 144, 0.16)", "rgba(15, 118, 110, 0.13)", "rgba(224, 242, 254, 0)"],
   },
   {
     yRatio: 0.82,
@@ -142,7 +142,7 @@ const AURORA_RIBBONS_LIGHT: AuroraRibbon[] = [
     speed: 0.00048,
     phase: 4.7,
     thickness: 210,
-    colors: ["rgba(217, 119, 6, 0.12)", "rgba(13, 148, 136, 0.24)", "rgba(224, 242, 254, 0)"],
+    colors: ["rgba(217, 119, 6, 0.10)", "rgba(13, 148, 136, 0.16)", "rgba(224, 242, 254, 0)"],
   },
 ];
 
@@ -313,10 +313,10 @@ export function NeonNightSky3D({
         grad.addColorStop(1, "#07070A");
       } else {
  // Calm Light Blue Sky transitioning into soft aqua horizon
-        grad.addColorStop(0, "#CBE4F6");
-        grad.addColorStop(0.45, "#DCEEFB");
-        grad.addColorStop(0.72, "#E4F4F3");
-        grad.addColorStop(1, "#B8E1E6");
+        grad.addColorStop(0, "#D7EBFA");
+        grad.addColorStop(0.45, "#E4F1FC");
+        grad.addColorStop(0.72, "#E9F7F3");
+        grad.addColorStop(1, "#CDEDF0");
       }
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, height);
