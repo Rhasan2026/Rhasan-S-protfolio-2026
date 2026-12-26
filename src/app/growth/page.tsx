@@ -3,7 +3,7 @@ import FinalCta from "@/components/ui/FinalCta";
 import { PageHero } from "@/components/dynamic/DynamicLayouts";
 import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import { SeoGrowthIcon } from "@/components/brand/ServiceIcons";
-import {TrendingUp, Sparkles, MessageCircle,  Check, Gauge, Bot, MessageSquareQuote } from "lucide-react";
+import {TrendingUp, Globe, MessageCircle,  Check, Gauge, Bot, MessageSquareQuote } from "lucide-react";
 import BentoPipeline, { type BentoStage } from "@/components/flow/BentoPipeline";
 
 export const metadata: Metadata = {
@@ -107,7 +107,7 @@ const FAQ = [
 
 const VISIBILITY_STAGES: BentoStage[] = [
   { icon: TrendingUp, title: "SEO Layer", text: "Rank pages in Google with technical foundations, keyword architecture and internal linking that compounds.", points: ["Technical SEO", "Programmatic SEO"], output: "Google SERP · Rankings · Map pack" },
-  { icon: Sparkles, title: "GEO Layer", text: "Get cited by AI engines with entity-grounded, consistent facts across the web.", points: ["Entity grounding", "JSON-LD schema"], output: "ChatGPT & Perplexity · Citations" },
+  { icon: Globe, title: "GEO Layer", text: "Get cited by AI engines with entity-grounded, consistent facts across the web.", points: ["Entity grounding", "JSON-LD schema"], output: "ChatGPT & Perplexity · Citations" },
   { icon: MessageCircle, title: "AEO Layer", text: "Own the answer boxes with answer-ready content in Q&A format that snippets and voice assistants lift verbatim.", points: ["Answer-ready content", "FAQ schema"], output: "Featured snippets · Voice assistants" },
 ];
 

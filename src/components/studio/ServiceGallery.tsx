@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import BeforeAfterSlider from "./BeforeAfterSlider";
-import { Layers, Sparkles, Shirt, Gem, PersonStanding } from "lucide-react";
+import { Layers, Cpu, Shirt, Gem, PersonStanding } from "lucide-react";
 
 const CATEGORIES = [
   {
@@ -44,7 +44,7 @@ const CATEGORIES = [
   {
     id: "tech",
     label: "Tech & Products",
-    icon: Sparkles,
+    icon: Cpu,
     desc: "Multi-layer color balance, dust cleanup, and custom drop shadow creation.",
     beforeImg: "/images/opt/espresso-before.webp",
     afterImg: "/images/opt/espresso-after.webp",

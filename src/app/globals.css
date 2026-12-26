@@ -405,12 +405,41 @@ body {
    brighter pastel gradients + elevated secondary text keep every
    obsidian-designed surface readable over the veiled sky. */
 html.sky-light {
-  --color-secondary: #dbe4f0;
-  --color-muted: #9aa8bd;
+  /* Full light token set: dark slate text on white/slate surfaces.
+     Accent darkened to cyan-700/emerald-700/orange-700 so small mono
+     labels meet WCAG AA on light surfaces (indigo #6366F1 already does). */
+  --color-primary: #0f172a;
+  --color-secondary: #334155;
+  --color-muted: #5b6b82;
+  --color-card: #ffffff;
+  --color-elevated: #f1f5f9;
+  --border-subtle: rgba(15, 23, 42, 0.12);
+  --color-accent: #0e7490;
+  --color-accent-emerald: #047857;
+  --color-accent-rust: #c2410c;
+}
+
+/* Dark-glass islands stay dark in light mode: the fixed header bar and
+   icon-glass chips keep light text on their dark glass surfaces. */
+html.sky-light header,
+html.sky-light .icon-glass {
+  --color-primary: #fafafa;
+  --color-secondary: #d4d4d8;
+  --color-muted: #a1a1aa;
+}
+
+html.sky-light .bento-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.94) 100%);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html.sky-light .bento-card:hover {
+  border-color: rgba(14, 116, 144, 0.5);
+  box-shadow: 0 12px 32px -16px rgba(14, 116, 144, 0.35);
 }
 
 html.sky-light .text-gradient-brand {
-  background: linear-gradient(135deg, #f8fafc 0%, #a5f3fc 55%, #c7d2fe 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #0e7490 55%, #4f46e5 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -420,11 +449,11 @@ html.sky-light .text-gradient-brand {
 html.sky-light .text-gradient-aurora {
   background: linear-gradient(
     110deg,
-    #f8fafc 10%,
-    #a5f3fc 35%,
-    #c7d2fe 55%,
-    #fcd34d 75%,
-    #f8fafc 95%
+    #0f172a 10%,
+    #0e7490 35%,
+    #4f46e5 55%,
+    #b45309 75%,
+    #0f172a 95%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;

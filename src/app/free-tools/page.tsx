@@ -6,7 +6,7 @@ import AiImageGenerator from "@/components/tools/AiImageGenerator";
 import EbookVault from "@/components/tools/EbookVault";
 import ImageCompressor from "@/components/tools/ImageCompressor";
 import BentoPipeline, { type BentoStage } from "@/components/flow/BentoPipeline";
-import { Sparkles, BookOpen, Gauge, Workflow, Zap } from "lucide-react";
+import { ImagePlus, BookOpen, Gauge, Workflow, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Free Tools | AI Image Generator, E-Books & WebP Optimizer",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 const SECTIONS = [
   {
-    icon: Sparkles,
+    icon: ImagePlus,
     label: "Free AI Image Generator",
     desc: "Prompt it, style it, download the PNG, powered by the same multi-model gateway used in client SaaS builds.",
   },
@@ -40,7 +40,7 @@ const SECTIONS = [
 ];
 
 const TOOL_STAGES: BentoStage[] = [
-  { icon: Sparkles, title: "AI Image Generator", href: "#ai-image-generator", text: "Prompt to a styled 1024px PNG in three aspect ratios, generated on demand.", output: "1024px PNG · 3 aspect ratios" },
+  { icon: ImagePlus, title: "AI Image Generator", href: "#ai-image-generator", text: "Prompt to a styled 1024px PNG in three aspect ratios, generated on demand.", output: "1024px PNG · 3 aspect ratios" },
   { icon: Gauge, title: "WebP Optimizer", href: "#image-optimizer", text: "On-device batch compression. Your images never leave the browser.", output: "On-device · Batch" },
   { icon: BookOpen, title: "E-Book Vault", href: "#ebook-vault", text: "Three production engineering playbooks as free PDFs, no account needed.", output: "3 PDFs · Free download" },
   { icon: Workflow, title: "Your workflow", full: true, text: "Wire any tool into production: an e-commerce catalog pipeline, your own website media workflow, or a client project built around you. Sketch it below, we ship it.", output: "Store · Your site · Client project" },
@@ -92,7 +92,7 @@ export default function FreeToolsPage() {
       <section id="ai-image-generator" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12 sm:px-6">
         <Reveal>
           <div className="mb-6 flex items-center gap-3">
-            <Sparkles size={22} strokeWidth={1.75} className="text-accent" />
+            <ImagePlus size={22} strokeWidth={1.75} className="text-accent" />
             <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
               AI Image Generator
             </h2>

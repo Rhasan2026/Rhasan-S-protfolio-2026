@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Download, Loader2, AlertTriangle, Wand2 } from "lucide-react";
+import { ImagePlus, Download, Loader2, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 
 const STYLES = ["Photorealistic Product", "3D Isometric", "Cyberpunk UI", "Minimalist Logo"] as const;
@@ -124,7 +124,7 @@ export default function AiImageGenerator() {
             </>
           ) : (
             <>
-              <Wand2 size={16} strokeWidth={2.2} /> Generate image, free
+              <ImagePlus size={16} strokeWidth={2.2} /> Generate image, free
             </>
           )}
         </button>
@@ -183,7 +183,7 @@ export default function AiImageGenerator() {
                 {busy ? (
                   <Loader2 size={26} className="animate-spin text-accent" />
                 ) : (
-                  <Sparkles size={26} strokeWidth={1.75} className="text-accent" />
+                  <ImagePlus size={26} strokeWidth={1.75} className="text-accent" />
                 )}
               </span>
               <p className="max-w-xs text-sm text-muted">

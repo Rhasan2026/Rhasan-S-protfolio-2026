@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Sparkles,
+  FileText, Activity, Globe,
   Zap,
   Gauge,
   Database,
@@ -45,7 +45,7 @@ const TABS = [
     metrics: [
       { icon: Database, text: "pgvector HNSW hybrid retrieval" },
       { icon: Zap, text: "26-model LLM gateway · 38ms proxy latency" },
-      { icon: Sparkles, text: "Citation-grounded answers, by design" },
+      { icon: FileText, text: "Citation-grounded answers, by design" },
     ],
     terminal: [
       { prompt: "> ", cmd: "rag.search('enterprise pricing policy')", out: "→ 3 passages retrieved · 12ms" },
@@ -62,7 +62,7 @@ const TABS = [
     metrics: [
       { icon: Gauge, text: "Sub-5ms p95 API response times" },
       { icon: Database, text: "Memory-safe multithreaded execution" },
-      { icon: Sparkles, text: "REA event bus & recommendation agents" },
+      { icon: Activity, text: "REA event bus & recommendation agents" },
     ],
     terminal: [
       { prompt: "$ ", cmd: "cargo run --release --bin rea-core", out: "→ axum::server bound on 0.0.0.0:8080" },
@@ -79,7 +79,7 @@ const TABS = [
     metrics: [
       { icon: Gauge, text: "Core Web Vitals budgets enforced" },
       { icon: Search, text: "Featured snippets & answer surfaces" },
-      { icon: Sparkles, text: "Cited by ChatGPT, Gemini & Perplexity" },
+      { icon: Globe, text: "Cited by ChatGPT, Gemini & Perplexity" },
     ],
     terminal: [
       { prompt: "$ ", cmd: "lighthouse --preset=desktop", out: "→ Performance 100 · SEO 100 · A11y 100" },

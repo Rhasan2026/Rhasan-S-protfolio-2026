@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Moon, Sun, RotateCcw } from "lucide-react";
+import { SlidersHorizontal, Moon, Sun, RotateCcw } from "lucide-react";
 import type { SkySettings, SkyTheme } from "@/lib/sky-settings";
 
 /**
@@ -189,7 +189,7 @@ export function SkyConsole({
           open ? "border-accent/50 bg-accent/10" : ""
         }`}
       >
-        <Sparkles
+        <SlidersHorizontal
           size={17}
           strokeWidth={1.9}
           className={isDark ? "text-accent" : "text-accent-rust"}

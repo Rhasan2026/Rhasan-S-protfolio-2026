@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     template: "%s | RhasanStudio",
   },
   description:
-    "Full-stack developer studio in Chirirbandar, Dinajpur, Bangladesh (Rhasan@dev). Next.js web apps, AI/RAG SaaS, Rust, Three.js, SEO/GEO/AEO and $0.25/image editing from $650, 60-day warranty.",
+    "Full-stack developer studio in Chirirbandar, Dinajpur, Bangladesh (Rhasan@dev). Next.js web apps, AI/RAG SaaS, Rust, Three.js, HRM/CRM systems, SEO/GEO/AEO and $0.25/image editing from $650, 60-day warranty.",
   keywords: [
     "full-stack development agency",
     "Next.js agency",
