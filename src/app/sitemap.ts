@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/growth", priority: 0.8, changeFrequency: "monthly" },
     { path: "/free-tools", priority: 0.8, changeFrequency: "weekly" },
     { path: "/about", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/brand", priority: 0.5, changeFrequency: "monthly" },
   ];
 
   // No lastModified: stamping `new Date()` on every build tells crawlers
