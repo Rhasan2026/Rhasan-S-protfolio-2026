@@ -6,8 +6,8 @@ import ArchitectureSection from "@/components/home/ArchitectureSection";
 import FounderSpotlight from "@/components/home/FounderSpotlight";
 import FaqSection from "@/components/home/FaqSection";
 import TrustStrip from "@/components/ui/TrustStrip";
-import DeliveryPipelineFlow from "@/components/flow/DeliveryPipelineFlow";
-import { ScrollFadeScale, SectionShell } from "@/components/dynamic/DynamicLayouts";
+import DeliveryPipelineBento from "@/components/home/DeliveryPipelineBento";
+import { ScrollFadeScale } from "@/components/dynamic/DynamicLayouts";
 
 export const metadata: Metadata = {
   title: "RhasanStudio | Full-Stack Web, Rust & AI SaaS Engineering + Visual Studio",
@@ -32,25 +32,8 @@ export default function HomePage() {
       <BentoCapabilities />
       <CaseStudies />
 
-      {/* Interactive delivery pipeline: n8n-style node graph */}
-      <SectionShell
-        eyebrow="/ The Pipeline, Live"
-        title="One brief in. One"
-        accentTitle="maintained launch out."
-        description={
-          <>
-            This is how every project actually ships, three parallel
-            engineering tracks converging on one hardened deployment. Drag any
-            node to rearrange the stages, or drag between the dots to wire your
-            own version of the pipeline.
-          </>
-        }
-      >
-        <DeliveryPipelineFlow />
-        <p className="mt-3 text-center font-mono text-[11px] text-muted">
-          INTERACTIVE GRAPH · DRAG NODES · DRAG FROM A DOT TO CONNECT
-        </p>
-      </SectionShell>
+      {/* Delivery pipeline (bento, zero-dependency) */}
+      <DeliveryPipelineBento />
 
       <ArchitectureSection />
       <FounderSpotlight />

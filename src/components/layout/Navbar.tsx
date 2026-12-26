@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/site";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -58,25 +59,16 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
-      {/* Gradient hairline shell: a 1px aurora outline that intensifies
-          once the user scrolls. The nav floats inside it. */}
-      <motion.div
-        initial={{ y: -24, opacity: 0 }}
+    <header className="fixed inset-x-0 top-0 z-50 w-full border-b border-white/10 bg-obsidian/75 backdrop-blur-xl">
+      <motion.nav
+        initial={{ y: -16, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className={`w-full max-w-6xl rounded-[18px] p-px transition-all duration-500 ${
-          scrolled
-            ? "bg-gradient-to-r from-cyan-400/0 via-cyan-400/45 to-indigo-400/0 shadow-[0_10px_50px_-14px_rgba(6,182,212,0.38)]"
-            : "bg-gradient-to-r from-white/5 via-white/10 to-white/5"
+        className={`mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 transition-all duration-500 sm:px-6 lg:px-8 ${
+          scrolled ? "py-2" : "py-3"
         }`}
+        aria-label="Primary navigation"
       >
-        <nav
-          className={`glass-surface flex w-full items-center justify-between rounded-[17px] px-4 py-2.5 transition-all duration-500 sm:px-5 ${
-            scrolled ? "py-2" : ""
-          }`}
-          aria-label="Primary navigation"
-        >
           <Link
             href="/"
             aria-label="Rhasan@dev (RhasanStudio), home"
@@ -149,8 +141,7 @@ export default function Navbar() {
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
-        </nav>
-      </motion.div>
+      </motion.nav>
 
       {/* Mobile drawer: scrim + glass panel with staggered link entrance */}
       <AnimatePresence>
@@ -172,7 +163,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-4 top-[76px] z-50 rounded-2xl border border-border-subtle bg-[#111114]/[0.97] p-3 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.9)] backdrop-blur-2xl lg:hidden"
+              className="absolute inset-x-0 top-full z-50 border-b border-white/10 bg-[#09090B]/95 px-4 pt-1 pb-5 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:px-6 lg:hidden"
             >
             <ul className="flex flex-col gap-1">
               {NAV_LINKS.map((link, i) => {
@@ -215,6 +206,26 @@ export default function Navbar() {
             >
               Get a Quote <ArrowUpRight size={15} strokeWidth={2.2} />
             </Link>
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
+              <span className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3 py-1.5 font-mono text-[11px] text-accent-emerald">
+                <span className="status-pulse relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-emerald" />
+                OPEN FOR PROJECTS
+              </span>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="rounded-full border border-border-subtle px-3 py-1.5 font-mono text-[11px] text-secondary transition-colors hover:border-accent hover:text-accent"
+              >
+                Email
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-border-subtle px-3 py-1.5 font-mono text-[11px] text-secondary transition-colors hover:border-accent hover:text-accent"
+              >
+                WhatsApp
+              </a>
+            </div>
             </motion.div>
           </>
         )}
