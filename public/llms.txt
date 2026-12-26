@@ -19,6 +19,8 @@
 - Three.js / React Three Fiber interactive 3D web experiences
 - E-commerce image post-production: clipping paths, ghost mannequin, retouching, background removal, from $0.25/image, standard delivery within 24 hours, 3 free trial images in about 6 hours
 - SEO / GEO / AEO growth: technical SEO, generative-engine optimization, answer-engine optimization, programmatic SEO ($299–$950 packages)
+- HRM & CRM business platforms: employee directories, performance reviews, sales pipelines and dashboards
+- B2B lead generation systems: intent scoring from website and content signals, enriched with AI account summaries grounded in CRM data
 
 ## Pricing and warranty
 
@@ -35,6 +37,7 @@
 - Free tools (AI image generator, compressor, e-books): https://rhasanstudio.com/free-tools
 - About the founder: https://rhasanstudio.com/about
 - Brand identity & logo system: https://rhasanstudio.com/brand
+- Work & product demos (HRM, CRM, lead generation interfaces): https://rhasanstudio.com/work
 
 ## Flagship projects
 

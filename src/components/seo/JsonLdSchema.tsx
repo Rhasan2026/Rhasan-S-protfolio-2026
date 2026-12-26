@@ -71,6 +71,14 @@ export const organization = {
     },
     {
       "@type": "Offer",
+      itemOffered: { "@type": "Service", name: "HRM & CRM Business Platforms" },
+    },
+    {
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: "B2B Lead Generation Systems" },
+    },
+    {
+      "@type": "Offer",
       itemOffered: {
         "@type": "Service",
         name: "Professional Image Post-Production",
@@ -123,6 +131,9 @@ export const person = {
     "Generative Engine Optimization",
     "Answer Engine Optimization (AEO)",
     "Conversion Rate Optimization (CRO)",
+    "HRM Systems",
+    "CRM Development",
+    "B2B Lead Generation",
   ],
 };
 

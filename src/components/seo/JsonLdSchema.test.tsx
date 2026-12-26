@@ -96,6 +96,9 @@ describe("Person JSON-LD Schema", () => {
       "Generative Engine Optimization",
       "Answer Engine Optimization (AEO)",
       "Conversion Rate Optimization (CRO)",
+      "HRM Systems",
+      "CRM Development",
+      "B2B Lead Generation",
     ]);
   });
 });
