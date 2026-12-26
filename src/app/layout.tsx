@@ -7,6 +7,8 @@ import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 import SiteBackground from "@/components/background/SiteBackground";
 import { BackToTop } from "@/components/dynamic/DynamicLayouts";
+import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
+import StickyMobileCta from "@/components/layout/StickyMobileCta";
 import { JsonLdSchema } from "@/components/seo/JsonLdSchema";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -117,6 +119,8 @@ export default function RootLayout({
           <Footer />
         </div>
         <BackToTop />
+        <FloatingWhatsApp />
+        <StickyMobileCta />
       </body>
     </html>
   );

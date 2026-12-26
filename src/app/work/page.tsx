@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHero, Reveal } from "@/components/dynamic/DynamicLayouts";
 import FinalCta from "@/components/ui/FinalCta";
 import KnowledgeGraph from "@/components/work/KnowledgeGraph";
@@ -97,6 +98,12 @@ export default function WorkPage() {
         <Reveal delay={0.1} className="mt-8">
           <HrmDashboard />
         </Reveal>
+        <p className="mt-4 text-sm text-secondary">
+          Want this for your company?{" "}
+          <Link href="/services#quote" className="font-semibold text-accent underline underline-offset-4 transition-colors hover:text-cyan-300">
+            Scope it in 60 seconds
+          </Link>
+        </p>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="crm-heading">
@@ -109,6 +116,12 @@ export default function WorkPage() {
         <Reveal delay={0.1} className="mt-8">
           <CrmDashboard />
         </Reveal>
+        <p className="mt-4 text-sm text-secondary">
+          Want this for your company?{" "}
+          <Link href="/services#quote" className="font-semibold text-accent underline underline-offset-4 transition-colors hover:text-cyan-300">
+            Scope it in 60 seconds
+          </Link>
+        </p>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="leads-heading">
@@ -121,6 +134,12 @@ export default function WorkPage() {
         <Reveal delay={0.1} className="mt-8">
           <LeadGenDashboard />
         </Reveal>
+        <p className="mt-4 text-sm text-secondary">
+          Want this for your company?{" "}
+          <Link href="/services#quote" className="font-semibold text-accent underline underline-offset-4 transition-colors hover:text-cyan-300">
+            Scope it in 60 seconds
+          </Link>
+        </p>
       </section>
 
       <FinalCta />

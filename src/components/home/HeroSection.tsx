@@ -271,6 +271,9 @@ export default function HeroSection() {
               
             </a>
           </motion.div>
+          <motion.p variants={fadeUp} className="mt-3 font-mono text-[11px] text-muted">
+            Replies within 24 hours · Fixed-price proposal, no obligation
+          </motion.p>
 
           {/* Trust strip */}
           <motion.dl variants={fadeUp} className="mt-9 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border-subtle bg-border-subtle sm:grid-cols-4">

@@ -34,7 +34,7 @@ export default function Footer() {
       <div className="hairline-glow absolute inset-x-0 top-0" aria-hidden />
 
       <div className="border-t border-border-subtle bg-card/40">
-        <div className="mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 pb-24 pt-14 sm:px-6 lg:px-8 lg:pb-10">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.85fr_0.95fr_0.85fr_1.2fr]">
             {/* Brand column */}
             <div>
