@@ -77,6 +77,25 @@ export default function KnowledgeGraph() {
         </span>
       </div>
 
+      <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Select a discipline">
+        {GROUPS.map((group) => (
+          <button
+            key={group.id}
+            type="button"
+            aria-pressed={activeId === group.id}
+            onClick={() => setActiveId(group.id)}
+            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 font-mono text-[11px] font-bold tracking-widest uppercase transition-colors ${
+              activeId === group.id
+                ? "border-accent bg-accent text-obsidian"
+                : "border-border-subtle text-secondary hover:border-accent hover:text-accent"
+            }`}
+          >
+            <span aria-hidden className="h-2 w-2 rounded-full" style={{ backgroundColor: group.color }} />
+            {group.title}
+          </button>
+        ))}
+      </div>
+
       <svg viewBox="0 0 800 440" className="mt-2 h-auto w-full" role="group" aria-label="Knowledge graph of Rakibul Hasan skills">
         {GROUPS.map((group) => {
           const gp = pos(group.angle, groupR);

@@ -69,10 +69,15 @@ function initials(name: string) {
 export default function HrmDashboard() {
   const [tab, setTab] = useState<Tab>("overview");
   const [dept, setDept] = useState<(typeof DEPARTMENTS)[number]>("All");
-  const filtered = useMemo(
-    () => (dept === "All" ? EMPLOYEES : EMPLOYEES.filter((e) => e.dept === dept)),
-    [dept],
-  );
+  const [query, setQuery] = useState("");
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return EMPLOYEES.filter(
+      (e) =>
+        (dept === "All" || e.dept === dept) &&
+        (q === "" || `${e.name} ${e.role} ${e.dept}`.toLowerCase().includes(q)),
+    );
+  }, [dept, query]);
 
   return (
     <div className="space-y-6">
@@ -147,9 +152,21 @@ export default function HrmDashboard() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle px-5 py-4 sm:px-6">
           <div>
             <h3 className="font-display text-base font-bold">Directory &amp; Performance</h3>
-            <p className="text-xs text-muted">Filter by department</p>
+            <p className="text-xs text-muted">
+              Showing {filtered.length} of {EMPLOYEES.length} team members
+            </p>
           </div>
-          <div className="flex flex-wrap gap-1.5" aria-label="Filter employees by department">
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="sr-only" htmlFor="hrm-search">Search employees</label>
+            <input
+              id="hrm-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search name or role…"
+              className="w-48 rounded-xl border border-border-subtle bg-elevated px-3.5 py-2 text-sm text-primary placeholder:text-muted focus:border-accent/60 focus:outline-none"
+            />
+            <div className="flex flex-wrap gap-1.5" aria-label="Filter employees by department">
             {DEPARTMENTS.map((d) => (
               <button
                 key={d}
@@ -165,6 +182,7 @@ export default function HrmDashboard() {
                 {d}
               </button>
             ))}
+            </div>
           </div>
         </div>
         <div className="overflow-x-auto">

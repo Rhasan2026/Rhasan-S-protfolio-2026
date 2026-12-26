@@ -45,9 +45,16 @@ export default function CrmDashboard() {
         <span>
           Open pipeline <strong className="text-accent">{money(totalPipeline)}</strong>
         </span>
-        <span>
+        <span aria-live="polite">
           Closed won <strong className="text-accent-emerald">{money(won)}</strong>
         </span>
+        <button
+          type="button"
+          onClick={() => setDeals(INITIAL_DEALS)}
+          className="rounded-full border border-border-subtle px-3 py-1.5 font-mono text-[11px] font-bold tracking-widest text-secondary uppercase transition-colors hover:border-accent hover:text-accent"
+        >
+          Reset demo
+        </button>
         <span className="text-muted">Drag a card, or use its stage selector</span>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

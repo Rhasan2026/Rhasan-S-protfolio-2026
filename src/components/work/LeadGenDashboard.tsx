@@ -123,6 +123,9 @@ export default function LeadGenDashboard() {
             ))}
           </div>
         </div>
+        <p className="border-b border-border-subtle/60 px-5 py-2.5 font-mono text-[11px] tracking-widest text-muted uppercase sm:px-6">
+          Showing {visible.length} of {LEADS.length} accounts
+        </p>
         <ul className="divide-y divide-border-subtle/60">
           {visible.map((lead) => (
             <li key={lead.id}>

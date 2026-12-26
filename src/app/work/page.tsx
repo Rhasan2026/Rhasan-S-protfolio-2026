@@ -62,6 +62,19 @@ export default function WorkPage() {
     <div className="bg-dot-grid">
       <PageHero
         eyebrow="/ Work & Product Demos"
+        badges={
+          <>
+            <span className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3.5 py-2 font-mono text-[12px] text-accent">
+              NEXT.JS 16 + REACT 19
+            </span>
+            <span className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3.5 py-2 font-mono text-[12px] text-accent">
+              PRISMA + SUPABASE POSTGRES
+            </span>
+            <span className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3.5 py-2 font-mono text-[12px] text-accent">
+              CLOUDFLARE WORKERS
+            </span>
+          </>
+        }
         title="Interfaces clients can reach,"
         accentTitle="not slideware."
         description={
@@ -75,7 +88,14 @@ export default function WorkPage() {
         }
       />
 
-      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="graph-heading">
+      <nav aria-label="Demo sections" className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-4 pb-2 font-mono text-[11px] font-bold tracking-widest text-muted uppercase sm:px-6">
+        <a href="#graph" className="transition-colors hover:text-accent">Knowledge Graph</a>
+        <a href="#hrm" className="transition-colors hover:text-accent">HRM</a>
+        <a href="#crm" className="transition-colors hover:text-accent">CRM</a>
+        <a href="#leads" className="transition-colors hover:text-accent">Lead Generation</a>
+      </nav>
+
+      <section id="graph" className="mx-auto max-w-6xl scroll-mt-28 px-4 pb-16 sm:px-6" aria-labelledby="graph-heading">
         <SectionHeader eyebrow="01 // Knowledge Graph" headingId="graph-heading" title="Every discipline, one graph.">
           <p>
             Frontend, backend, database &amp; AI, and DevOps &amp; search, mapped
@@ -88,7 +108,7 @@ export default function WorkPage() {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="hrm-heading">
+      <section id="hrm" className="mx-auto max-w-6xl scroll-mt-28 px-4 pb-16 sm:px-6" aria-labelledby="hrm-heading">
         <SectionHeader eyebrow="02 // HRM Dashboard" headingId="hrm-heading" title="HRM: people, attendance, performance.">
           <p>
             Workforce analytics with tabbed charts (donut, attendance bars,
@@ -106,7 +126,7 @@ export default function WorkPage() {
         </p>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="crm-heading">
+      <section id="crm" className="mx-auto max-w-6xl scroll-mt-28 px-4 pb-16 sm:px-6" aria-labelledby="crm-heading">
         <SectionHeader eyebrow="03 // CRM Pipeline" headingId="crm-heading" title="CRM: every deal, one pipeline.">
           <p>
             Drag deal cards between stages (or use each card&apos;s selector):
@@ -124,7 +144,7 @@ export default function WorkPage() {
         </p>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6" aria-labelledby="leads-heading">
+      <section id="leads" className="mx-auto max-w-6xl scroll-mt-28 px-4 pb-16 sm:px-6" aria-labelledby="leads-heading">
         <SectionHeader eyebrow="04 // B2B Lead Generation" headingId="leads-heading" title="Leads scored by signals, not guesswork.">
           <p>
             Filter hot and warm accounts, select one, and read its grounded AI
