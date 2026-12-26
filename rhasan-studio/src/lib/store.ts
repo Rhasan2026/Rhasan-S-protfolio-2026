@@ -1,14 +1,29 @@
 // ── RhasanStudio data store via Prisma ORM (Supabase PostgreSQL) ─
-// Production: Supabase PostgreSQL via DATABASE_URL / DIRECT_URL env vars.
+// Production: Supabase PostgreSQL via Cloudflare Hyperdrive (HYPERDRIVE binding).
 // Local QA: override DATABASE_URL with a local Postgres instance.
 // Preserves model structures 1:1 with prisma/schema.prisma.
 
 import { PrismaClient } from "@prisma/client";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
 function createPrismaClient(): PrismaClient {
-  return new PrismaClient({ log: ["error", "warn"] });
+  // In Cloudflare Workers, use Hyperdrive connection string if available
+  let databaseUrl: string | undefined;
+  try {
+    const ctx = getCloudflareContext();
+    databaseUrl = (ctx.env as { HYPERDRIVE?: { connectionString?: string } })?.HYPERDRIVE?.connectionString;
+  } catch {
+    // Not in Cloudflare Workers context (local dev) — fall back to env var
+  }
+  if (!databaseUrl) {
+    databaseUrl = process.env.DATABASE_URL;
+  }
+  return new PrismaClient({
+    datasources: { db: { url: databaseUrl } },
+    log: ["error", "warn"],
+  });
 }
 
 export const prisma =

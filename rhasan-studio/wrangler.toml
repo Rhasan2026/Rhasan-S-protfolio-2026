@@ -8,9 +8,9 @@ compatibility_flags = ["nodejs_compat"]
 directory = ".open-next/assets"
 binding = "ASSETS"
 
-# Database: Supabase PostgreSQL — set DATABASE_URL and DIRECT_URL as secrets:
-# wrangler secret put DATABASE_URL
-# wrangler secret put DIRECT_URL
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "73b413360e1e4ed5965ecffeffc9213e"
 
 [observability]
 enabled = true

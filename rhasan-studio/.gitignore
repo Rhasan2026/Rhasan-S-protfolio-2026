@@ -56,3 +56,6 @@ prisma/*.db-shm
 
 # OpenNext build output
 .open-next/
+
+# Cloudflare wrangler local state
+.wrangler/
