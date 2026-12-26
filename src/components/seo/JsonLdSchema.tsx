@@ -89,7 +89,7 @@ export const person = {
   jobTitle: "Senior Full-Stack Developer, AI/RAG Systems Architect & Studio Lead",
   email: `mailto:${CONTACT_EMAIL}`,
   telephone: CONTACT_PHONE,
-  image: `${SITE}/images/rakibul-hasan.webp`,
+  image: `${SITE}/images/opt/rakibul-hasan.webp`,
   url: `${SITE}/about`,
   worksFor: { "@type": "Organization", name: "RhasanStudio" },
   address: {

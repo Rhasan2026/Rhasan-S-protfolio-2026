@@ -34,7 +34,7 @@ export default function FounderSpotlight() {
             }}
           />
           <Image
-            src="/images/rakibul-hasan.webp"
+            src="/images/opt/rakibul-hasan.webp"
             alt="Rakibul Hasan (Rhasan@dev), Senior Full-Stack Developer, AI/RAG Systems Architect & Studio Lead"
             width={450}
             height={450}
