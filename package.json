@@ -21,7 +21,7 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
-    "@prisma/adapter-pg": "^6.4.0",
+    "@prisma/adapter-pg": "6.4.0",
     "@prisma/client": "6.4.0",
     "@react-three/fiber": "^9.8.2",
     "@xyflow/react": "^13.1.0",
