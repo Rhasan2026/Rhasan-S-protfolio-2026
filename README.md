@@ -367,7 +367,6 @@ Production runs on **Cloudflare Workers** via [vinext](https://github.com/cloudf
 ### Domain status
 
 - **Main (canonical) domain today:** `https://rhasanstudio.rakibul-kimi-batch.workers.dev` — serving, with canonical/sitemap/robots/schema all pointing at it.
-- **Free domain `rhasanstudio.is-a.dev`:** registration PR [#68144](https://github.com/is-a-dev/register/pull/68144) is open (NS delegation to the owner's Cloudflare zone, which is already created and pre-provisioned with the Worker route + proxied apex record). It becomes canonical only **after** it actually serves the site post-merge — one-line switch in `src/lib/site.ts` plus the mirrored test constant and `llms.txt` URLs, documented in [`docs/free-domain/`](docs/free-domain/README.md). The earlier `rhasanstudio.com` canonical never resolved (NXDOMAIN) and was abandoned.
 
 ### Node.js (alternative)
 
@@ -398,7 +397,7 @@ Pages render statically from code catalogs. To change content:
 
 Code-side work is complete and deployed; these need the owner's accounts/dashboard access:
 
-- [ ] **is-a.dev registration PR #68144** — watch for maintainer merge; on merge, verify `https://rhasanstudio.is-a.dev/api/health` returns JSON, then switch `SITE_URL` (one line + test const + llms.txt) and deploy (procedure in `docs/free-domain/README.md`)
+
 - [ ] **Supabase database password rotation** — Dashboard → Settings → Database → Reset database password; then update `DATABASE_URL`/`DIRECT_URL` in `.env`, the Worker `DATABASE_URL` secret, and the Hyperdrive origin connection string (the pre-purge `DATABASE_URL` from git history stays valid until this is done)
 - [ ] **Google Business Profile** — create + verify per the Local Visibility checklist above, then collect reviews
 - [ ] **Google Search Console** — verify property, submit `sitemap.xml`, request indexing for `/`, `/work`, `/free-tools`
