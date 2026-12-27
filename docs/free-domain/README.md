@@ -71,6 +71,13 @@ and delete the idle zone from the owner's Cloudflare account afterwards.
 - No Worker-side configuration is needed for the CNAME fallback path;
   for the NS path the zone must be active before the custom domain can
   attach (Cloudflare API returns no domains while pending — verified).
-- The canonical site URL in code is already
-  `https://rhasanstudio.is-a.dev` (`src/lib/site.ts`, the single source
-  for metadata/sitemap/robots/schema), so activation needs no code change.
+- Canonical policy (updated 2026-12-27): the canonical URL in code
+  (`src/lib/site.ts`, single source for metadata/sitemap/robots/schema)
+  is the serving host `https://rhasanstudio.rakibul-kimi-batch.workers.dev`.
+  It was briefly pointed at this is-a.dev domain the same day, then
+  reverted because this domain does not serve the site until the
+  delegation above merges. If/when PR #68144 merges and the domain
+  actually serves the Worker, switch `SITE_URL` back to
+  `https://rhasanstudio.is-a.dev` in that one place (plus the mirrored
+  test constant and llms.txt URLs) in the same deploy that verifies
+  activation.
