@@ -10,7 +10,7 @@ const CREDENTIALS = [
   "20+ production apps delivered",
   "26+ AI models integrated (OpenAI, DeepSeek, Gemini, Groq, Anthropic)",
   "BSc CSE @ United International University (UIU), Class of 2027",
-  "Ex-Developer @ ClippingBD · Full-Stack @ CODERSOFT",
+  "Ex-Developer @ ClippingBD · Full-Stack @ CODERSOFT / CoderNestHQ · DevOps",
 ];
 
 export default function FounderSpotlight() {
@@ -59,7 +59,7 @@ export default function FounderSpotlight() {
           <p className="mt-4 text-[15px] leading-relaxed text-secondary">
             <span className="font-semibold text-primary">Rakibul Hasan (Rhasan@dev)</span>{" "}
             is a Senior Full-Stack Developer, AI/RAG Systems Architect and Studio
-            Lead based in Dhaka, Bangladesh, serving global remote clients. He
+            Lead based in Chirirbandar, Dinajpur, Bangladesh, serving global remote clients. He
             personally architects every system, from the PostgreSQL schema to the
             last shader uniform.
           </p>
