@@ -1,5 +1,7 @@
 # International SEO Playbook — Abroad Clients, Local Roots
 
+> **Status (2026-12-28):** On-site implementation shipped (commit `83bc894`: Services remote-delivery section, Studio bulk-retouching section, Growth AI-search section, solutions remote-delivery strip, llms.txt international lines). The outreach/promotion steps below remain owner-executed.
+
 Dual-track positioning: **Chirirbandar/Dinajpur owns local search**
 (schema locality, About map, footer, GBP — see
 `docs/local-seo-chirirbandar.md`) while **technical specialization +

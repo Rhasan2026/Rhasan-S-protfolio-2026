@@ -339,7 +339,7 @@ npx vitest run     # unit/component tests
 npm run build      # production build (Turbopack)
 ```
 
-Plus per-change browser QA in both themes (computed-style contrast checks, overflow/broken-image scans, console-error checks) and live route verification after deploys. One auth test is timing-sensitive under parallel load (bcrypt cost 12 in jsdom) and may flake when the full suite runs hot — it passes consistently alone.
+Plus per-change browser QA in both themes (computed-style contrast checks, overflow/broken-image scans, console-error checks) and live route verification after deploys. Final sweep 2026-12-28: zero-warning build, light-theme border-token fixes, both production hosts verified live. One auth test is timing-sensitive under parallel load (bcrypt cost 12 in jsdom) and may flake when the full suite runs hot — it passes consistently alone.
 
 ## Google Maps & Local Visibility
 

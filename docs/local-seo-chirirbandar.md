@@ -1,5 +1,7 @@
 # Local SEO Pack — Chirirbandar / Dinajpur (Google Business Profile)
 
+> **Status (2026-12-28):** GBP created + verified by the owner. Remaining dashboard steps: post the Q&A seeds (§4), upload geo-tagged photos with captions (§5), and send review asks (§6). Website-side local layer (About areas/sectors/Q&A, schema, footer) is already live.
+
 Copy-paste ready content for the RhasanStudio (Rhasan@dev) Google Business
 Profile. Built around the hyper-local keyword set for Chirirbandar 5240,
 Ranirbandar, and neighboring hubs (Parbatipur, Dinajpur Sadar, Khansama,
