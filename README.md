@@ -343,7 +343,7 @@ Plus per-change browser QA in both themes (computed-style contrast checks, overf
 
 On-site signals are in place: `ProfessionalService` + `Person` schema with geo coordinates (25.64583, 88.77866, Chirirbandar, Dinajpur 5240, Rangpur — the DevVortex Global pin), a `hasMap` Google Maps link, a visible map embed on `/about`, footer MapPin link, and an entity summary in `/llms.txt`.
 
-**Remaining owner-only step**: create a free Google Business Profile at [business.google.com](https://business.google.com):
+**Done (2026-12-28):** Google Business Profile created and verified following this checklist (kept as the record of what was set up) at [business.google.com](https://business.google.com):
 
 1. Business name: `RhasanStudio (Rhasan@dev)`
 2. Categories: Web designer (primary), Software company
@@ -400,8 +400,8 @@ Code-side work is complete and deployed; these need the owner's accounts/dashboa
 
 
 - [ ] **Supabase database password rotation** — Dashboard → Settings → Database → Reset database password; then update `DATABASE_URL`/`DIRECT_URL` in `.env`, the Worker `DATABASE_URL` secret, and the Hyperdrive origin connection string (the pre-purge `DATABASE_URL` from git history stays valid until this is done)
-- [ ] **Google Business Profile** — create + verify per the Local Visibility checklist above, then collect reviews
-- [ ] **Google Search Console** — ownership of `https://rhasan.codernesthq.online` verified via HTML file (served 2026-12-27); submit `sitemap.xml` in GSC (Indexing → Sitemaps) and request indexing for `/`, `/work`, `/free-tools` (Bing/IndexNow submitted automatically on the canonical host)
+- [x] **Google Business Profile** — created + verified 2026-12-28 per the Local Visibility checklist above (collecting client reviews is ongoing)
+- [x] **Google Search Console (done 2026-12-28)** — ownership of `https://rhasan.codernesthq.online` verified via HTML file (served 2026-12-27); `sitemap.xml` submitted in GSC (Indexing → Sitemaps) and indexing requested for `/`, `/work`, `/free-tools` (Bing/IndexNow submitted automatically on the canonical host)
 - [ ] **Google API credentials** — set `GOOGLE_API_KEY` (or the claude-seo config file) to enable field CWV (CrUX) and GSC measured reporting in future audits
 
 ---
