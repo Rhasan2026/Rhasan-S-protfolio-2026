@@ -13,7 +13,7 @@ const SERVICE_LINKS = [
   { href: "/free-tools", label: "Free Tools & E-Books" },
 ];
 
-const SOLUTION_LINKS = SOLUTIONS.slice(0, 4).map((s) => ({
+const SOLUTION_LINKS = SOLUTIONS.map((s) => ({
   href: `/solutions/${s.slug}`,
   label: s.keyword.replace(/\b\w/g, (c) => c.toUpperCase()),
 }));
