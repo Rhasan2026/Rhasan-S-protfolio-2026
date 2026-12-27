@@ -9,7 +9,11 @@ site's **canonical main domain** (`SITE_URL` in `src/lib/site.ts` since
 - The zone **`rhasanstudio.is-a.dev` exists in the owner's Cloudflare
   account** with status **pending**, nameservers
   `leia.ns.cloudflare.com` + `lloyd.ns.cloudflare.com` (verified via the
-  Cloudflare API). No Worker custom domain is attached yet.
+  Cloudflare API). The zone is **fully pre-provisioned** for activation:
+  Worker route `rhasanstudio.is-a.dev/*` → script `rhasanstudio` and a
+  proxied apex A record are already created (2026-12-27, via API), so
+  the domain serves the site automatically the moment delegation lands
+  — no dashboard steps remain after the PR merge.
 - **Public DNS still serves is-a.dev's "Available Domain" parking page**
   (Server: GitHub.com). Adding the zone in one's own Cloudflare account
   does not change public DNS — only the parent zone (`is-a.dev`) can
@@ -42,10 +46,12 @@ and delete the idle zone from the owner's Cloudflare account afterwards.
 
 ## After the zone is active (attach the Worker)
 
-1. Cloudflare Dashboard → **Workers & Pages → `rhasanstudio` → Settings →
-   Domains & Routes → Add → Custom Domain** → `rhasanstudio.is-a.dev`.
-   Cloudflare creates the proxied DNS record for the zone apex pointing
-   at the Worker; HTTPS is automatic via the zone certificate.
+1. Nothing to click: the Worker route and proxied apex record were
+   pre-created in the zone on 2026-12-27 (see Status above), so the
+   domain serves the Worker as soon as the zone activates. If for any
+   reason it does not, fall back to Dashboard → **Workers & Pages →
+   `rhasanstudio` → Settings → Domains & Routes → Add → Custom Domain**
+   → `rhasanstudio.is-a.dev` (HTTPS is automatic via the zone certificate).
 2. Verify the app (not a parking page) with
    `curl https://rhasanstudio.is-a.dev/api/health` — expect JSON with
    `"dataStore":"ok"`, plus `200` on `/`, `/work` and `/services`.
