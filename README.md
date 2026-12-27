@@ -119,7 +119,7 @@ All three widgets are heavy client islands, loaded lazily (see Performance):
 - **Before/After slider** — draggable (pointer + keyboard) comparison over real retouching pairs (clipping-path cutout, ghost mannequin, jewelry, color grade, background swap), with BEFORE/AFTER chips.
 - **Service gallery** — tabbed categories (E-commerce / Apparel / Jewelry / Beauty) switching slider content, accessibility-tested.
 - **Estimator + free-trial form** — quantity/pricing estimator; trial requests (category, sample link restricted to `https://`, instructions) validated with Zod and stored.
-- **Scope calculator** (`/services#quote`) — tiered fixed-price estimator with persisted localStorage draft; submissions (name, contact, tier, modules, budget, brief) stored in `ProjectQuote`.
+- **Scope calculator** (`/services#quote`) — fixed-base tier estimator ($490 / $1,490 / $2,490 / $4,900+ tiers with optional paid add-ons) with persisted localStorage draft; submissions (name, contact, tier, modules, budget, brief) stored in `ProjectQuote`.
 
 ### Growth, about & brand
 
@@ -156,8 +156,8 @@ One token system drives both themes — **Obsidian Midnight** (dark) and **Calm 
 
 - Per-page metadata (titles rendered at 52–63 chars via the layout template, descriptions 132–160 chars), canonicals, OpenGraph, Twitter cards.
 - **Schema** (`src/components/seo/`): `ProfessionalService` + `Organization`, `Person` (founder, geo pin 25.64583/88.77866, `hasMap`), `Service` + `Offer` catalog, `FAQPage` (visible FAQ mirrors it), flagship `SoftwareApplication` ×2. JSON-LD serialized with `<`/`>` escaping (no `</script>` breakout). `HowTo` deliberately not used (Google retired it).
-- **Sitemap** — all core routes + 8 solution pages (no fake `lastModified`). **Robots** — search + AI crawlers (GPTBot, ChatGPT-User, ClaudeBot, PerplexityBot) allowed; `/api/` and `/admin/` disallowed. **`/llms.txt`** — entity summary for AI engines (identity, pin coords, services, links).
-- Programmatic long-tail pages from `src/lib/solutions.ts` (also seeded into the `Solution` table). Full findings history: [`docs/seo-audit-2026-12-27.md`](docs/seo-audit-2026-12-27.md).
+- **Sitemap** — all core routes + 8 solution pages (no fake `lastModified`). **Robots** — search + AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended) allowed; `/api/` and `/admin/` disallowed. **`/llms.txt`** — entity summary for AI engines (identity, pin coords, services, links). **Agentic discovery** — `/.well-known/ard.json` ARD manifest (host plus tool/service entries with `urn:air:` ids and representative queries), and IndexNow submission of all sitemap URLs (key file at root; accepted by Bing/IndexNow).
+- Programmatic long-tail pages from `src/lib/solutions.ts` (also seeded into the `Solution` table). Full findings history: [`docs/seo-audit-2026-12-27.md`](docs/seo-audit-2026-12-27.md) and the 2026-12-28 delta audit [`docs/seo-audit-2026-12-28.md`](docs/seo-audit-2026-12-28.md).
 
 ### Performance system
 
@@ -165,6 +165,7 @@ One token system drives both themes — **Obsidian Midnight** (dark) and **Calm 
 - **Prerender + PPR:** `cacheComponents` (Partial Prerender) and `partialPrefetching`; vinext prerenders all routes (`prerender: { routes: "*" }` in `vite.config.ts`).
 - **Lazy loading, two stages:** heavy client islands use `next/dynamic` with `ssr: false` from client wrappers (`LazyTools`, `LazyWork`), gated by an IntersectionObserver `LazyMount` (480px root margin) with reserved-height skeletons — chunks download only when scrolled near. The Three.js sky mounts on `requestIdleCallback`; the 901KB three chunk is never in initial HTML script tags.
 - **Measured baselines (2026-12-27 build output):** home initial JS 814KB uncompressed across 15 scripts (three.js excluded), free-tools 763KB, work 763KB after lazy splits; Maps iframe `loading="lazy"`; preview images `loading="lazy" decoding="async"`.
+- **Canvas paint budget:** the sky backdrop (full-screen gradients + nebulae) is painted once per resize/theme into an offscreen cache and blitted per frame; draws are capped at 30fps and skipped when the tab is hidden; the aurora headline gradient is static (no per-frame repaint) and word reveals animate transform/opacity only. Browserslist is pinned to modern targets to cut legacy-JS transforms.
 - **Images/fonts:** all 11 photos resized to WebP under `public/images/opt/` (5.87MB → 0.80MB) served via `next/image`; AVIF/WebP formats + 1-year cache TTL configured; fonts via `next/font` (Inter, Plus Jakarta Sans, JetBrains Mono) with display swap.
 - **Package imports:** `optimizePackageImports` for framer-motion/lucide-react; production `removeConsole` excluding error/warn (server security logs preserved).
 - **Button system:** primary CTAs share the clipped-shine + press-feedback `.btn-premium` treatment; secondary elevated buttons gain a soft shadow/border lift in light mode so they stay defined on pale surfaces; floating controls (back-to-top, SkyConsole) clear the sticky mobile CTA bar.
@@ -367,7 +368,7 @@ Production runs on **Cloudflare Workers** via [vinext](https://github.com/cloudf
 
 ### Domain status
 
-- **Main (canonical) domain:** `https://rhasan.codernesthq.online` — served via Vercel from this repo (same build also deployed to Cloudflare Workers at the workers.dev mirror URL below; canonicals/sitemap/robots/schema all point at the codernesthq domain). Note: the Vercel deployment needs the same env vars as `.env.example` (DATABASE_URL etc.) for DB-backed forms/health to return ok there.
+- **Main (canonical) domain:** `https://rhasan.codernesthq.online` — served via Vercel from this repo (same build also deployed to Cloudflare Workers at the workers.dev mirror URL below; canonicals/sitemap/robots/schema all point at the codernesthq domain). The Vercel deployment is configured with the same env vars as `.env.example` (verified: `/api/health` returns DB-ok on both hosts).
 
 ### Node.js (alternative)
 
@@ -387,6 +388,8 @@ Pages render statically from code catalogs. To change content:
 ## CI/CD
 
 `.github/workflows/ci.yml` runs on every push and pull request (Node 22): `npm ci` → lint → `tsc --noEmit` → Vitest → production build. The build needs no secrets, since it never connects to the database at build time. Cloudflare Workers Builds deploys `main` pushes independently.
+
+**Dependabot** (`.github/dependabot.yml`): weekly grouped minor/patch updates for npm (next-react, prisma-database, testing, build-tooling, runtime-libs groups), GitHub Actions, and pip (`scripts/requirements.txt` — Pillow/numpy/reportlab for the asset scripts); major bumps arrive as individual PRs. Vulnerability alerts and automated security fixes are enabled on the repository.
 
 ## Flagship Projects
 
