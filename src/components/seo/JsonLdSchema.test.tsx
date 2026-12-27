@@ -2,7 +2,7 @@ import { describe, test, expect } from "vitest";
 import { person, organization, FAQ_ITEMS } from "./JsonLdSchema";
 
 describe("Person JSON-LD Schema", () => {
-  const SITE = "https://rhasanstudio.rakibul-kimi-batch.workers.dev";
+  const SITE = "https://rhasan.codernesthq.online";
 
   test("has required Schema.org Person fields", () => {
     expect(person["@context"]).toBe("https://schema.org");

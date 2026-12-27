@@ -15,7 +15,7 @@ Fixed-price builds **$650–$20,000** · Image post-production from **$0.25/imag
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-4.3.3-06B6D4)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020)
 
-[Website](https://rhasanstudio.rakibul-kimi-batch.workers.dev/) · [Services](https://rhasanstudio.rakibul-kimi-batch.workers.dev/services) · [Studio](https://rhasanstudio.rakibul-kimi-batch.workers.dev/studio) · [Work demos](https://rhasanstudio.rakibul-kimi-batch.workers.dev/work) · [Free Tools](https://rhasanstudio.rakibul-kimi-batch.workers.dev/free-tools)
+[Website](https://rhasan.codernesthq.online/) · [Services](https://rhasan.codernesthq.online/services) · [Studio](https://rhasan.codernesthq.online/studio) · [Work demos](https://rhasan.codernesthq.online/work) · [Free Tools](https://rhasan.codernesthq.online/free-tools)
 
 </div>
 
@@ -366,7 +366,7 @@ Production runs on **Cloudflare Workers** via [vinext](https://github.com/cloudf
 
 ### Domain status
 
-- **Main (canonical) domain today:** `https://rhasanstudio.rakibul-kimi-batch.workers.dev` — serving, with canonical/sitemap/robots/schema all pointing at it.
+- **Main (canonical) domain:** `https://rhasan.codernesthq.online` — served via Vercel from this repo (same build also deployed to Cloudflare Workers at the workers.dev mirror URL below; canonicals/sitemap/robots/schema all point at the codernesthq domain). Note: the Vercel deployment needs the same env vars as `.env.example` (DATABASE_URL etc.) for DB-backed forms/health to return ok there.
 
 ### Node.js (alternative)
 
@@ -400,7 +400,7 @@ Code-side work is complete and deployed; these need the owner's accounts/dashboa
 
 - [ ] **Supabase database password rotation** — Dashboard → Settings → Database → Reset database password; then update `DATABASE_URL`/`DIRECT_URL` in `.env`, the Worker `DATABASE_URL` secret, and the Hyperdrive origin connection string (the pre-purge `DATABASE_URL` from git history stays valid until this is done)
 - [ ] **Google Business Profile** — create + verify per the Local Visibility checklist above, then collect reviews
-- [ ] **Google Search Console** — ownership verified 2026-12-27 (HTML file at root); submit `sitemap.xml` in GSC (Indexing → Sitemaps) and request indexing for `/`, `/work`, `/free-tools` (Bing/IndexNow submission of all 16 sitemap URLs already done automatically)
+- [ ] **Google Search Console** — ownership of `https://rhasan.codernesthq.online` verified via HTML file (served 2026-12-27); submit `sitemap.xml` in GSC (Indexing → Sitemaps) and request indexing for `/`, `/work`, `/free-tools` (Bing/IndexNow submitted automatically on the canonical host)
 - [ ] **Google API credentials** — set `GOOGLE_API_KEY` (or the claude-seo config file) to enable field CWV (CrUX) and GSC measured reporting in future audits
 
 ---
