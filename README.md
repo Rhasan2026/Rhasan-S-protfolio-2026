@@ -14,7 +14,7 @@ Fixed-price builds **$650–$20,000** · Image post-production from **$0.25/imag
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-4169E1)
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-4.3.3-06B6D4)
 
-[Website](https://rhasanstudio.com) · [Services](https://rhasanstudio.com/services) · [Studio](https://rhasanstudio.com/studio) · [Free Tools](https://rhasanstudio.com/free-tools)
+[Website](https://rhasanstudio.is-a.dev) · [Services](https://rhasanstudio.is-a.dev/services) · [Studio](https://rhasanstudio.is-a.dev/studio) · [Free Tools](https://rhasanstudio.is-a.dev/free-tools)
 
 </div>
 
@@ -331,7 +331,7 @@ Production runs on **Cloudflare Workers** via [vinext](https://github.com/cloudf
 - **Secrets** (values live in `.env`, never in git): declared with `bindings.secret()` in the config and uploaded once:
   `cf workers secrets update ADMIN_EMAIL --worker rhasanstudio --text <value>` (same for `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, `DATABASE_URL`)
 - **Deploy:** `npm run deploy:vinext` (requires `cf auth login` or `CLOUDFLARE_API_TOKEN`)
-- **Free domain (pending owner PR):** `rhasanstudio.is-a.dev` via is-a.dev — registration file and step-by-step submission in [`docs/free-domain/`](docs/free-domain/README.md). The name was rechecked free on 2026-12-27; is-a.dev requires the GitHub account owner to open the PR personally. After merge the proxied CNAME serves this Worker with no Worker-side configuration; the canonical URL stays `https://rhasanstudio.com` (`src/lib/site.ts`).
+- **Free domain (pending owner PR):** `rhasanstudio.is-a.dev` via is-a.dev — registration file and step-by-step submission in [`docs/free-domain/`](docs/free-domain/README.md). The name was rechecked free on 2026-12-27; is-a.dev requires the GitHub account owner to open the PR personally. After merge the proxied CNAME serves this Worker with no Worker-side configuration; the canonical URL stays `https://rhasanstudio.is-a.dev` (`src/lib/site.ts`).
 - **Local Worker preview:** `npm run build:vinext && npm run start:vinext`, with `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` set to your session-pooler URL (`?sslmode=require`) so the local Hyperdrive binding can reach the database. Copy `.dev.vars.example` to `.dev.vars` for local secret values. (In vinext dev/preview the admin login may report “not configured”, test auth locally with `npm run dev` (Next.js), which reads `.env` directly; deployed secrets are authoritative.)
 
 ### Node.js (alternative)

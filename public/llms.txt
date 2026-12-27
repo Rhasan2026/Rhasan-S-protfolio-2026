@@ -30,15 +30,15 @@
 
 ## Key pages
 
-- Home: https://rhasanstudio.com/
-- Services and pricing: https://rhasanstudio.com/services
-- Visual studio (image editing, free trial): https://rhasanstudio.com/studio
-- Growth (SEO/GEO/AEO): https://rhasanstudio.com/growth
-- Free tools (AI image generator, compressor, e-books): https://rhasanstudio.com/free-tools
-- About the founder: https://rhasanstudio.com/about
-- Brand identity & logo system: https://rhasanstudio.com/brand
-- Work & product demos (HRM, CRM, lead generation interfaces): https://rhasanstudio.com/work
-- Free-domain mirror (registration pending, same site once merged): https://rhasanstudio.is-a.dev/
+- Home: https://rhasanstudio.is-a.dev/
+- Services and pricing: https://rhasanstudio.is-a.dev/services
+- Visual studio (image editing, free trial): https://rhasanstudio.is-a.dev/studio
+- Growth (SEO/GEO/AEO): https://rhasanstudio.is-a.dev/growth
+- Free tools (AI image generator, compressor, e-books): https://rhasanstudio.is-a.dev/free-tools
+- About the founder: https://rhasanstudio.is-a.dev/about
+- Brand identity & logo system: https://rhasanstudio.is-a.dev/brand
+- Work & product demos (HRM, CRM, lead generation interfaces): https://rhasanstudio.is-a.dev/work
+- Main domain (free is-a.dev subdomain, canonical since 2026-12-27): https://rhasanstudio.is-a.dev/
 
 ## Flagship projects
 

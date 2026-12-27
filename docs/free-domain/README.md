@@ -31,6 +31,10 @@ delegate the PR itself.
 - Nothing else to configure on the Worker: no custom-domain attachment is
   needed (or possible) for an externally-managed zone; requests reach this
   Worker via the CNAME target.
-- The canonical site URL in metadata remains `https://rhasanstudio.com`
-  (see `src/app/layout.tsx`) — change it there only if/when that domain is
-  actually attached.
+- The canonical site URL in code was switched to
+  `https://rhasanstudio.is-a.dev` on 2026-12-27 (`src/lib/site.ts`, the
+  single source for metadata/sitemap/robots/schema; the previous
+  `rhasanstudio.com` canonical did not resolve at all). Until the merge
+  above, the site is served at the worker host
+  `rhasanstudio.rakibul-kimi-batch.workers.dev` with canonicals already
+  pointing at this domain, so DNS activation needs no code change.

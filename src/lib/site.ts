@@ -5,7 +5,7 @@
  * between copies. (public/llms.txt repeats them in plain text by design:
  * it is a static file for AI crawlers, with no build step.)
  */
-export const SITE_URL = "https://rhasanstudio.com";
+export const SITE_URL = "https://rhasanstudio.is-a.dev"; // main domain (free is-a.dev subdomain; DNS activates on registration merge, see docs/free-domain/)
 export const SITE_NAME = "RhasanStudio";
 export const CONTACT_EMAIL = "rbkhan00009@gmail.com";
 export const CONTACT_PHONE = "+880-1774-471120";
