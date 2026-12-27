@@ -10,6 +10,8 @@
 - Service areas (in person): Chirirbandar unions and bazars (Ranirbandar, Chirirbandar Bazar/Ghughuratali, Ambaria, Punotti, Fatejangpur, Isabpur, Nasratpur, Saitara, Abdulpur, Alokdihi, Tentulia, Bhiail), Parbatipur, Dinajpur Sadar, Khansama and Saidpur; remote worldwide. Bangla: চিরিরবন্দর ওয়েব ডেভেলপার, চিরিরবন্দর সফটওয়্যার কোম্পানি, রাণীরবন্দর ওয়েবসাইট ডিজাইন, দিনাজপুর চিরিরবন্দর আইটি ফার্ম, ওয়েবসাইট তৈরি চিরিরবন্দর দিনাজপুর.
 - Education: BSc in Computer Science & Engineering, United International University (UIU), Dhaka
 - Contact: rbkhan00009@gmail.com · +880-1774-471120 (WhatsApp available)
+- International delivery: remote-first from Bangladesh for the US, Canada, UK/Europe, Australia and GCC (UAE/Saudi Arabia); USD fixed pricing ($490-$20,000 builds, $0.25/image retouching), direct architect access, 60-day warranty
+- Specializations: fixed-price SaaS MVP development, custom RAG pipeline development, pgvector hybrid search, multi-LLM gateway integration, Rust Axum API development, Three.js product configurators, outsourced clipping path and bulk product photo editing, programmatic SEO and GEO/AEO implementation including llms.txt
 - Code ownership: clients receive 100% of source code and infrastructure in their own Git repositories
 
 ## Services

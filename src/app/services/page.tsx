@@ -197,6 +197,50 @@ export default function ServicesPage() {
       </section>
 
       {/* Quote calculator */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="remote-heading">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / Remote Delivery
+          </p>
+          <h2 id="remote-heading" className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            Senior engineering without the $150/hr agency overhead.
+          </h2>
+          <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-secondary">
+            We work as a remote Next.js and AI development partner for teams in the US, Canada, UK,
+            Europe, Australia and the GCC — fixed USD pricing, direct access to the lead architect
+            (no handoffs to juniors), 100% code ownership, and a 60-day free maintenance warranty
+            on every build.
+          </p>
+        </Reveal>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              title: "United States & Canada",
+              body: "Remote Next.js agency for US startups — fixed-price SaaS MVPs with async updates across US time zones.",
+            },
+            {
+              title: "United Kingdom & Europe",
+              body: "Remote full-stack engineering studio for UK and EU teams, with GDPR-ready development practices and EU-overlapping hours.",
+            },
+            {
+              title: "UAE & Saudi Arabia (GCC)",
+              body: "SaaS and AI web development for Dubai and Riyadh teams — e-commerce builds and photo-studio retouching from one partner.",
+            },
+            {
+              title: "Australia",
+              body: "Remote web app and AI agency delivery overlapping APAC mornings — the same direct-architect model, USD fixed pricing.",
+            },
+          ].map((r, i) => (
+            <Reveal key={r.title} delay={i * 0.06}>
+              <div className="bento-card h-full rounded-2xl p-5">
+                <h3 className="font-display text-base font-bold text-primary">{r.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-secondary">{r.body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       <section id="quote" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12 sm:px-6">
         <Reveal>
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">

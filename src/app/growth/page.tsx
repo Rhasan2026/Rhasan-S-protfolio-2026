@@ -237,6 +237,46 @@ export default function GrowthPage() {
           ))}
         </div>
       </section>
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="ai-search-heading">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / AI Search Visibility
+          </p>
+          <h2 id="ai-search-heading" className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            Rank in Google, ChatGPT and Perplexity.
+          </h2>
+          <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-secondary">
+            Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) for SaaS and
+            B2B brands: entity-grounded content, llms.txt implementation, and JSON-LD schema audits
+            that help AI answer engines cite you accurately — the same stack this site runs on.
+          </p>
+        </Reveal>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {[
+            {
+              title: "GEO / AEO audit",
+              body: "A technical audit of how ChatGPT, Perplexity, Gemini and Google AI Overviews currently read your brand — schema, entity and citation gaps included.",
+            },
+            {
+              title: "llms.txt + schema implementation",
+              body: "We implement llms.txt, structured data and passage-level citability on your Next.js site, then verify crawler access end to end.",
+            },
+            {
+              title: "Programmatic SEO builds",
+              body: "Template-driven landing systems (like our 8 solution pages) engineered for long-tail search and AI citation at scale.",
+            },
+          ].map((s, i) => (
+            <Reveal key={s.title} delay={i * 0.06}>
+              <div className="bento-card h-full rounded-2xl p-5">
+                <p className="font-mono text-[11px] font-bold tracking-widest text-accent">0{i + 1}</p>
+                <h3 className="mt-2 font-display text-base font-bold text-primary">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-secondary">{s.body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       <FinalCta />
     </div>
   );

@@ -176,6 +176,24 @@ async function SolutionContent({
         </div>
       </section>
 
+      {/* Remote delivery: international buyers */}
+      <section className="mx-auto max-w-6xl px-4 pb-4 sm:px-6" aria-labelledby="remote-delivery-heading">
+        <div className="bento-card rounded-2xl p-6">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / Remote Delivery
+          </p>
+          <h2 id="remote-delivery-heading" className="mt-3 font-display text-2xl font-extrabold tracking-[-0.03em] text-primary">
+            Direct architect access, from Bangladesh to your timezone.
+          </h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-secondary">
+            We deliver remotely for founders and teams in the United States, Canada, the United
+            Kingdom and Europe, Australia, and the GCC (UAE and Saudi Arabia): fixed USD pricing,
+            async daily updates plus scheduled calls in your hours, 100% code ownership, and a
+            60-day free maintenance warranty — no agency middlemen, no junior handoffs.
+          </p>
+        </div>
+      </section>
+
       {/* Internal links: programmatic SEO mesh */}
       <section className="mx-auto max-w-6xl px-4 pb-8 pt-8 sm:px-6">
         <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted">

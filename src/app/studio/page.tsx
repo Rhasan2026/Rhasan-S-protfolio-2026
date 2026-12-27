@@ -154,6 +154,50 @@ export default function StudioPage() {
       </section>
 
       {/* Volume estimator */}
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="bulk-heading">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / Bulk Retouching
+          </p>
+          <h2 id="bulk-heading" className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            Outsourced clipping paths for global e-commerce brands.
+          </h2>
+          <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-secondary">
+            Shopify, Amazon and WooCommerce sellers outsource bulk product photo editing to our
+            Bangladesh studio for hand-drawn quality at $0.25/image — with a free trial edit to
+            prove it before you commit.
+          </p>
+        </Reveal>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              title: "Hand-drawn clipping paths",
+              body: "Pixel-accurate paths drawn by hand for complex products, jewelry and apparel — Amazon-ready background removal included.",
+            },
+            {
+              title: "Ghost mannequin",
+              body: "Invisible-mannequin editing for apparel brands that need structured, high-volume catalogs fast.",
+            },
+            {
+              title: "Jewelry retouching",
+              body: "Metal shine, stone sparkle and color correction for jewelry and luxury product shoots.",
+            },
+            {
+              title: "High-volume catalogs",
+              body: "Bulk background removal and image cleanup for stores shipping hundreds of SKUs a week, worldwide.",
+            },
+          ].map((s, i) => (
+            <Reveal key={s.title} delay={i * 0.06}>
+              <div className="bento-card h-full rounded-2xl p-5">
+                <p className="font-mono text-[11px] font-bold tracking-widest text-accent">0{i + 1}</p>
+                <h3 className="mt-2 font-display text-base font-bold text-primary">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-secondary">{s.body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       <section id="estimator" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12 sm:px-6">
         <Reveal>
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
