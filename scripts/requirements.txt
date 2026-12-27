@@ -1,5 +1,5 @@
 # Asset-generation scripts (make_ebooks.py, make_before_after.py).
 # Kept current by Dependabot (pip ecosystem, /.github/dependabot.yml).
 Pillow>=10.0
-numpy>=1.26
+numpy>=2.5.5
 reportlab>=4.0
