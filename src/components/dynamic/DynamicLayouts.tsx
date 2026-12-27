@@ -549,7 +549,7 @@ export function BackToTop() {
             })
           }
           aria-label="Back to top"
-          className="icon-glass fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-40 h-11 w-11 cursor-pointer rounded-full text-primary"
+          className="icon-glass fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-40 h-11 w-11 cursor-pointer rounded-full text-primary lg:bottom-[calc(1.25rem+env(safe-area-inset-bottom))]"
         >
           <svg
             width="16"

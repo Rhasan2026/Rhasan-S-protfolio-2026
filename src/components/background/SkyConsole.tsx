@@ -38,7 +38,7 @@ export function SkyConsole({
   }
 
   return (
-    <div className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-[max(1.25rem,env(safe-area-inset-left))] z-40">
+    <div className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] left-[max(1.25rem,env(safe-area-inset-left))] z-40 lg:bottom-[calc(1.25rem+env(safe-area-inset-bottom))]">
       {/* Mobile scrim: dims content while tuning, tap anywhere to dismiss */}
       <AnimatePresence>
         {open && (

@@ -320,6 +320,14 @@ body {
 
 /* Premium CTA — light sweep glides across the button on hover.
    Requires `relative overflow-hidden` on the element. */
+.btn-premium {
+  overflow: hidden;
+}
+
+.btn-premium:active {
+  transform: scale(0.98);
+}
+
 .btn-premium::after {
   content: "";
   position: absolute;
