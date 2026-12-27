@@ -1,0 +1,117 @@
+# Dependabot — keeps npm, GitHub Actions, and Python (scripts/) dependencies
+# current with grouped, low-noise weekly PRs. Major updates arrive as
+# individual PRs for review; minor/patch updates are grouped by area.
+version: 2
+updates:
+  # JavaScript / TypeScript (Next.js 16 + React 19 app, Prisma, tooling)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Dhaka"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      next-react:
+        patterns:
+          - "next"
+          - "eslint-config-next"
+          - "react"
+          - "react-dom"
+          - "react-server-dom-webpack"
+          - "@types/react"
+          - "@types/react-dom"
+        update-types:
+          - "minor"
+          - "patch"
+      prisma-database:
+        patterns:
+          - "prisma"
+          - "@prisma/*"
+          - "pg"
+          - "@types/pg"
+        update-types:
+          - "minor"
+          - "patch"
+      testing:
+        patterns:
+          - "vitest"
+          - "@testing-library/*"
+          - "jsdom"
+        update-types:
+          - "minor"
+          - "patch"
+      build-tooling:
+        patterns:
+          - "vite"
+          - "vinext"
+          - "@vitejs/*"
+          - "@vinext/*"
+          - "@cloudflare/*"
+          - "@tailwindcss/*"
+          - "tailwindcss"
+          - "typescript"
+          - "eslint"
+          - "tsx"
+          - "cf"
+        update-types:
+          - "minor"
+          - "patch"
+      runtime-libs:
+        patterns:
+          - "framer-motion"
+          - "lucide-react"
+          - "three"
+          - "@react-three/fiber"
+          - "@types/three"
+          - "zod"
+          - "jose"
+          - "bcryptjs"
+          - "z-ai-web-dev-sdk"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # CI workflows (.github/workflows/ci.yml)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Dhaka"
+    open-pull-requests-limit: 3
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      actions:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Python asset-generation scripts (scripts/make_ebooks.py,
+  # scripts/make_before_after.py — see scripts/requirements.txt)
+  - package-ecosystem: "pip"
+    directory: "/scripts"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Dhaka"
+    open-pull-requests-limit: 3
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
