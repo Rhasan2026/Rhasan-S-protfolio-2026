@@ -121,12 +121,11 @@ export function WordReveal({
 }) {
   const words = text.split(" ");
   return (
-    <span className={className} aria-label={text}>
+    <span className={className}>
       {words.map((word, i) => (
         <motion.span
           key={`${word}-${i}`}
           className="inline-block overflow-hidden pb-[0.12em] align-bottom"
-          aria-hidden
           initial="hidden"
           whileInView="visible"
           viewport={inViewViewport}

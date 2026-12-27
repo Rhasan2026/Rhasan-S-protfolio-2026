@@ -61,6 +61,7 @@ export default function BeforeAfterSlider({
       aria-valuenow={Math.round(pos)}
       aria-valuemin={0}
       aria-valuemax={100}
+      aria-valuetext={`${Math.round(pos)}%`}
       tabIndex={0}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") setPos((p) => Math.max(0, p - 5));

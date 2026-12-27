@@ -148,7 +148,7 @@ export default function AiImageGenerator() {
               className="flex flex-1 flex-col"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img loading="lazy" decoding="async"
+              <img loading="lazy" decoding="async" width={1024} height={1024}
                 src={image}
                 alt={`AI-generated result for prompt: ${prompt}`}
                 className={`w-full rounded-xl border border-border-subtle ${

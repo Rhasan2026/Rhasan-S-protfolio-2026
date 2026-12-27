@@ -16,7 +16,6 @@ export default function NotFound() {
         / 404, Route Not Found
       </p>
       <h1
-        aria-label="404"
         className="text-gradient-aurora relative mt-4 font-display text-[22vw] font-extrabold leading-none tracking-[-0.05em] sm:text-[10rem]"
       >
         404

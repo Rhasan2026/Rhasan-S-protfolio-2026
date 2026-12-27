@@ -67,9 +67,9 @@ export default function Footer() {
 
             {/* Services */}
             <nav aria-label="Services">
-              <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-secondary">
+              <h2 className="font-mono text-[11px] font-bold uppercase tracking-widest text-secondary">
                 Services
-              </h3>
+              </h2>
               <ul className="mt-4 space-y-2.5">
                 {SERVICE_LINKS.map((l) => (
                   <li key={l.href}>
@@ -86,9 +86,9 @@ export default function Footer() {
 
             {/* Solutions (programmatic SEO mesh) */}
             <nav aria-label="Solutions">
-              <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-secondary">
+              <h2 className="font-mono text-[11px] font-bold uppercase tracking-widest text-secondary">
                 Solutions
-              </h3>
+              </h2>
               <ul className="mt-4 space-y-2.5">
                 {SOLUTION_LINKS.map((l) => (
                   <li key={l.href}>
@@ -105,9 +105,9 @@ export default function Footer() {
 
             {/* Company */}
             <nav aria-label="Company">
-              <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-secondary">
+              <h2 className="font-mono text-[11px] font-bold uppercase tracking-widest text-secondary">
                 Company
-              </h3>
+              </h2>
               <ul className="mt-4 space-y-2.5">
                 {COMPANY_LINKS.map((l) => (
                   <li key={l.href}>
@@ -124,9 +124,9 @@ export default function Footer() {
 
             {/* Contact */}
             <div>
-              <h3 className="font-mono text-[11px] font-bold uppercase tracking-widest text-secondary">
+              <h2 className="font-mono text-[11px] font-bold uppercase tracking-widest text-secondary">
                 Direct Contact
-              </h3>
+              </h2>
               <ul className="mt-4 space-y-3 text-sm">
                 <li>
                   <a

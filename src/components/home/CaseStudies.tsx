@@ -95,6 +95,7 @@ export default function CaseStudies() {
                   href={c.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Visit live deployment: ${c.name}`}
                   className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-secondary transition-colors group-hover:text-primary"
                 >
                   Visit live deployment

@@ -105,7 +105,7 @@ export default function LeadGenDashboard() {
           <h3 className="flex items-center gap-2 font-display text-base font-bold text-primary">
             <TrendingUp size={16} strokeWidth={2} className="text-accent" /> Hot accounts this week
           </h3>
-          <div className="flex flex-wrap gap-1.5" aria-label="Filter leads by intent score">
+          <div role="group" className="flex flex-wrap gap-1.5" aria-label="Filter leads by intent score">
             {FILTERS.map((f) => (
               <button
                 key={f.id}

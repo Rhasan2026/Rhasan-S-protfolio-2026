@@ -166,7 +166,7 @@ export default function HrmDashboard() {
               placeholder="Search name or role…"
               className="w-48 rounded-xl border border-border-subtle bg-elevated px-3.5 py-2 text-sm text-primary placeholder:text-muted focus:border-accent/60 focus:outline-none"
             />
-            <div className="flex flex-wrap gap-1.5" aria-label="Filter employees by department">
+            <div role="group" className="flex flex-wrap gap-1.5" aria-label="Filter employees by department">
             {DEPARTMENTS.map((d) => (
               <button
                 key={d}

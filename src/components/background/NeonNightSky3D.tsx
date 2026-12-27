@@ -236,6 +236,7 @@ export function NeonNightSky3D({
     let lastTheme = propsRef.current.theme;
     let lastScrollY = window.scrollY;
     let lastTime = performance.now();
+    let lastDraw = 0;
     let nextMeteorAt = performance.now() + 3200 + Math.random() * 4200;
     const meteors: Meteor[] = [];
 
@@ -565,8 +566,13 @@ export function NeonNightSky3D({
     };
 
     const animate = (time: number) => {
+      rafId = requestAnimationFrame(animate);
       const dt = Math.min(time - lastTime, 50);
       lastTime = time;
+      // 30fps cap + hidden-tab skip: the starfield stays smooth while
+      // halving main-thread canvas work (audits measure this loop).
+      if (document.hidden || time - lastDraw < 33) return;
+      lastDraw = time;
       const frameScale = dt / 16.67;
       const damp = 1 - Math.exp(-0.08 * frameScale);
 
@@ -597,8 +603,6 @@ export function NeonNightSky3D({
       drawAuroraSeas(time);
       drawStars(time, dt);
       drawMeteors(dt);
-
-      rafId = requestAnimationFrame(animate);
     };
 
  // Reduced-motion: the canvas shows one static frame: repaint it

@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FileText, Activity, Globe,
@@ -203,6 +203,29 @@ function SystemPreviewTabs() {
 }
 
 export default function HeroSection() {
+  const [canvasReady, setCanvasReady] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    const start = () => {
+      if (!cancelled) setCanvasReady(true);
+    };
+    const w = window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(start, { timeout: 1800 });
+      return () => {
+        cancelled = true;
+        w.cancelIdleCallback?.(id);
+      };
+    }
+    const timer = setTimeout(start, 900);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, []);
   return (
     <section className="bg-dot-grid relative overflow-hidden">
       {/* Ambient glows */}
@@ -294,7 +317,18 @@ export default function HeroSection() {
           className="flex flex-col gap-5"
         >
           <div className="relative h-[300px] sm:h-[340px]">
-            <NeuralCoreCanvas />
+            {canvasReady ? (
+              <NeuralCoreCanvas />
+            ) : (
+              <div
+                aria-hidden
+                className="h-full w-full"
+                style={{
+                  background:
+                    "radial-gradient(circle at 50% 45%, rgba(99,102,241,0.28) 0%, rgba(6,182,212,0.12) 42%, transparent 70%)",
+                }}
+              />
+            )}
           </div>
           <SystemPreviewTabs />
         </motion.div>
