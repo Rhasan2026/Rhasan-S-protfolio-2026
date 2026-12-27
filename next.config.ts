@@ -26,6 +26,19 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // Production builds already run on Turbopack (Next 16 default, made
+  // explicit in package.json scripts). Strip console noise in prod
+  // while keeping server-side error/warn logging intact.
+  compiler: {
+    removeConsole: { exclude: ["error", "warn"] },
+  },
+  experimental: {
+    optimizePackageImports: ["framer-motion", "lucide-react"],
+  },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 31536000,
+  },
   cacheComponents: true,
   partialPrefetching: true,
   // The dev-tools indicator lives bottom-left — exactly where the SkyConsole

@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, Reveal } from "@/components/dynamic/DynamicLayouts";
 import FinalCta from "@/components/ui/FinalCta";
-import KnowledgeGraph from "@/components/work/KnowledgeGraph";
-import HrmDashboard from "@/components/work/HrmDashboard";
-import CrmDashboard from "@/components/work/CrmDashboard";
-import LeadGenDashboard from "@/components/work/LeadGenDashboard";
+import { CrmDashboard, HrmDashboard, KnowledgeGraph, LeadGenDashboard } from "@/components/work/LazyWork";
 
 export const metadata: Metadata = {
   title: "Work & Product Demos | HRM, CRM & B2B Lead Generation",

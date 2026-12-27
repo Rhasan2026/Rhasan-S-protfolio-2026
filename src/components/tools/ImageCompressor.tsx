@@ -183,7 +183,7 @@ export default function ImageCompressor() {
               className="flex flex-wrap items-center gap-3 rounded-2xl border border-border-subtle bg-card px-4 py-3"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={i.blobUrl} alt="" className="h-11 w-11 rounded-lg object-cover" />
+              <img loading="lazy" decoding="async" src={i.blobUrl} alt="" className="h-11 w-11 rounded-lg object-cover" />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[13px] font-semibold text-primary">{i.name}</p>
                 <p className="font-mono text-[11px] text-muted">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { useMounted } from "@/components/dynamic/DynamicLayouts";
 
@@ -51,6 +51,34 @@ export default function SiteBackground() {
   );
   const mounted = useMounted();
 
+  // The Three.js sky (900KB chunk) mounts on idle so it never competes
+  // with hydration/INP on first load; the solid themed page background
+  // shows until the canvas fades in. Fallback timer covers engines
+  // without requestIdleCallback.
+  const [skyReady, setSkyReady] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    const start = () => {
+      if (!cancelled) setSkyReady(true);
+    };
+    const w = window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(start, { timeout: 1800 });
+      return () => {
+        cancelled = true;
+        w.cancelIdleCallback?.(id);
+      };
+    }
+    const timer = setTimeout(start, 900);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, []);
+
  // Theme-aware CSS hook: flips gradient text tones & secondary text for
  // the daybreak sky via `html.sky-light` overrides in globals.css.
   useEffect(() => {
@@ -62,7 +90,7 @@ export default function SiteBackground() {
   return (
     <>
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
-        {mounted && (
+        {skyReady && (
           <NeonNightSky3D
             starCount={settings.stars}
             auroraIntensity={settings.aurora}

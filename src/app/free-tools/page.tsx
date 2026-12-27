@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import FinalCta from "@/components/ui/FinalCta";
 import { PageHero } from "@/components/dynamic/DynamicLayouts";
 import { Reveal } from "@/components/dynamic/DynamicLayouts";
-import AiImageGenerator from "@/components/tools/AiImageGenerator";
-import EbookVault from "@/components/tools/EbookVault";
-import ImageCompressor from "@/components/tools/ImageCompressor";
+import { AiImageGenerator, EbookVault, ImageCompressor } from "@/components/tools/LazyTools";
 import BentoPipeline, { type BentoStage } from "@/components/flow/BentoPipeline";
 import { ImagePlus, BookOpen, Gauge, Workflow, Zap } from "lucide-react";
 
