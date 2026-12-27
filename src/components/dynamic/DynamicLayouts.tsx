@@ -138,11 +138,10 @@ export function WordReveal({
             className={`inline-block will-change-transform ${wordClassName ?? ""}`}
             custom={i}
             variants={{
-              hidden: { y: "110%", opacity: 0, filter: "blur(10px)" },
+              hidden: { y: "110%", opacity: 0 },
               visible: (idx: number) => ({
                 y: "0%",
                 opacity: 1,
-                filter: "blur(0px)",
                 transition: {
                   duration: 0.75,
                   delay: delay + idx * stagger,

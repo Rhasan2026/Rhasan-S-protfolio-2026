@@ -1,6 +1,12 @@
 {
   "name": "rhasan-studio",
   "version": "0.1.0",
+  "browserslist": [
+    "last 2 versions",
+    "not dead",
+    "not op_mini all",
+    "safari >= 15"
+  ],
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",

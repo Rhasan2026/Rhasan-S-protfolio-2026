@@ -303,9 +303,9 @@ export function NeonNightSky3D({
       if (stars.length === 0) syncStarCount();
     };
 
-    const drawBackdrop = () => {
+    const drawBackdrop = (targetCtx: CanvasRenderingContext2D = ctx) => {
       const isDark = propsRef.current.theme === "dark";
-      const grad = ctx.createLinearGradient(0, 0, 0, height);
+      const grad = targetCtx.createLinearGradient(0, 0, 0, height);
 
       if (isDark) {
  // Obsidian base: matches --background #09090B
@@ -319,11 +319,11 @@ export function NeonNightSky3D({
         grad.addColorStop(0.72, "#E9F7F3");
         grad.addColorStop(1, "#CDEDF0");
       }
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
+      targetCtx.fillStyle = grad;
+      targetCtx.fillRect(0, 0, width, height);
 
  // Atmospheric glow near the horizon
-      const radial = ctx.createRadialGradient(
+      const radial = targetCtx.createRadialGradient(
         width * 0.5 + camX * 0.2,
         height * (isDark ? 0.46 : 0.32),
         20,
@@ -340,28 +340,65 @@ export function NeonNightSky3D({
         radial.addColorStop(0, "rgba(255, 251, 235, 0.45)");
         radial.addColorStop(1, "rgba(224, 242, 254, 0)");
       }
-      ctx.fillStyle = radial;
-      ctx.fillRect(0, 0, width, height);
+      targetCtx.fillStyle = radial;
+      targetCtx.fillRect(0, 0, width, height);
     };
 
     /** Slowly drifting nebula clouds: dark theme only. */
-    const drawNebulae = (time: number) => {
+    const drawNebulae = (time: number, targetCtx: CanvasRenderingContext2D = ctx) => {
       const seconds = time / 1000;
-      ctx.save();
-      ctx.globalCompositeOperation = "screen";
+      targetCtx.save();
+      targetCtx.globalCompositeOperation = "screen";
       for (const n of NEBULAE) {
         const nx =
           width * (n.xRatio + Math.sin(seconds * n.driftX + n.phase) * 0.06);
         const ny =
           height * (n.yRatio + Math.cos(seconds * n.driftY + n.phase * 1.7) * 0.05);
         const r = Math.min(width, height) * n.radiusRatio;
-        const grad = ctx.createRadialGradient(nx, ny, 0, nx, ny, r);
+        const grad = targetCtx.createRadialGradient(nx, ny, 0, nx, ny, r);
         grad.addColorStop(0, n.color);
         grad.addColorStop(1, "rgba(9, 9, 11, 0)");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
+        targetCtx.fillStyle = grad;
+        targetCtx.fillRect(0, 0, width, height);
       }
-      ctx.restore();
+      targetCtx.restore();
+    };
+
+    // Backdrop cache: the full-screen linear+radial gradients (and the
+    // dark-only nebulae) are painted ONCE per resize/theme into an
+    // offscreen canvas, then blitted per frame. This removes the most
+    // expensive paint work from the 30fps loop (audits measure this).
+    let backdropCache: HTMLCanvasElement | null = null;
+    let backdropTheme: string | null = null;
+    const paintBackdropCache = () => {
+      const c = document.createElement("canvas");
+      c.width = canvas.width;
+      c.height = canvas.height;
+      const off = c.getContext("2d");
+      if (!off) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      off.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawBackdrop(off);
+      if (propsRef.current.theme === "dark") {
+        drawNebulae(performance.now(), off);
+      }
+      backdropCache = c;
+      backdropTheme = propsRef.current.theme;
+    };
+    const drawBackdropCached = () => {
+      if (
+        !backdropCache ||
+        backdropTheme !== propsRef.current.theme ||
+        backdropCache.width !== canvas.width ||
+        backdropCache.height !== canvas.height
+      ) {
+        paintBackdropCache();
+      }
+      if (backdropCache) {
+        ctx.drawImage(backdropCache, 0, 0, width, height);
+      } else {
+        drawBackdrop();
+      }
     };
 
     const drawAuroraSeas = (time: number) => {
@@ -559,8 +596,7 @@ export function NeonNightSky3D({
     const drawStaticFrame = () => {
       resize();
       syncStarCount();
-      drawBackdrop();
-      if (propsRef.current.theme === "dark") drawNebulae(performance.now());
+      drawBackdropCached();
       drawAuroraSeas(performance.now());
       drawStars(performance.now(), 16.67);
     };
@@ -598,8 +634,7 @@ export function NeonNightSky3D({
         nextMeteorAt = time + 3800 + Math.random() * 5600;
       }
 
-      drawBackdrop();
-      if (propsRef.current.theme === "dark") drawNebulae(time);
+      drawBackdropCached();
       drawAuroraSeas(time);
       drawStars(time, dt);
       drawMeteors(dt);

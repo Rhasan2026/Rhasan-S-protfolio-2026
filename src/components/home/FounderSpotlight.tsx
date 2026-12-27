@@ -38,6 +38,7 @@ export default function FounderSpotlight() {
             alt="Rakibul Hasan (Rhasan@dev), Senior Full-Stack Developer, AI/RAG Systems Architect & Studio Lead"
             width={450}
             height={450}
+            sizes="(max-width: 640px) 80vw, 450px"
             priority
             className="relative rounded-3xl border border-accent/25 object-cover shadow-[0_0_60px_-18px_rgba(6,182,212,0.5)]"
           />

@@ -256,14 +256,14 @@ export default function HeroSection() {
             variants={fadeUp}
             className="mt-5 font-display text-[34px] font-extrabold leading-[1.08] tracking-[-0.03em] text-primary sm:text-5xl lg:text-[54px]"
           >
-            <WordReveal text="We Engineer" stagger={0.07} />
+            <WordReveal text="We Engineer" stagger={0.045} />
             <WordReveal
               text="Production-Grade Web Apps, Rust & AI SaaS,"
               wordClassName="text-gradient-brand"
               delay={0.35}
               stagger={0.05}
             />{" "}
-            <WordReveal text="3D Experiences & Visual Studios." delay={1.15} stagger={0.05} wordClassName="text-gradient-aurora" />
+            <WordReveal text="3D Experiences & Visual Studios." delay={0.4} stagger={0.035} wordClassName="text-gradient-aurora" />
           </motion.h1>
 
           <motion.p

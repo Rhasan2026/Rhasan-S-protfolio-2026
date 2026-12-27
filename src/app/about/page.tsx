@@ -137,6 +137,7 @@ export default function AboutPage() {
               alt="Rakibul Hasan (Rhasan@dev), founder of RhasanStudio"
               width={480}
               height={480}
+              sizes="(max-width: 640px) 80vw, 480px"
               priority
               className="relative rounded-3xl border border-accent/30 object-cover ring-4 ring-accent/15"
             />
