@@ -263,7 +263,7 @@ export default function BrandPage() {
             <div className="bento-card min-w-0 rounded-2xl p-6">
               <p className="font-mono text-[11px] font-bold tracking-widest text-accent-emerald">MONO &amp; METRICS • JETBRAINS MONO</p>
               <p className="mt-4 font-mono text-3xl font-bold">&lt;5ms API</p>
-              <p className="mt-3 text-sm text-secondary">Used for <code className="font-mono text-xs">$0.25/img</code>, <code className="font-mono text-xs">$650–$20,000</code>, and REA stream telemetry.</p>
+              <p className="mt-3 text-sm text-secondary">Used for <code className="font-mono text-xs">$0.25/img</code>, <code className="font-mono text-xs">$490–$20,000</code>, and REA stream telemetry.</p>
             </div>
           </div>
         </section>

@@ -371,7 +371,7 @@ export default function AboutPage() {
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-secondary">
               Fixed prices, full code ownership, 60-day free maintenance, from a
-              $650 landing page to a $20,000 Rust ecosystem.
+              $490 landing page to a $20,000 Rust ecosystem.
             </p>
           </div>
           <a

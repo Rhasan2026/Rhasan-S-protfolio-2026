@@ -4,7 +4,7 @@
 
 **Obsidian Cyber-Minimalist AI & Engineering Agency (Rhasan@dev): website design, development, DevOps & CI/CD, Rust, AI SaaS, 3D experiences, SEO/GEO/AEO and image post-production.**
 
-Fixed-price builds **$650–$20,000** · Image post-production from **$0.25/image** · **60-day free maintenance warranty**
+Fixed-price builds **$490–$20,000** · Image post-production from **$0.25/image** · **60-day free maintenance warranty**
 
 [![CI](https://github.com/Rhasan2026/Rhasan-S-protfolio-2026/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Rhasan2026/Rhasan-S-protfolio-2026/actions/workflows/ci.yml)
 ![Next.js](https://img.shields.io/badge/Next.js-16.5.3-000000)

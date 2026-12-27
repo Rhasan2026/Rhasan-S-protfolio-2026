@@ -272,7 +272,7 @@ export default function HeroSection() {
           >
             From domain &amp; Cloudflare setup to Next.js, Prisma PostgreSQL, RAG
             pipelines and full SEO/GEO/AEO. Fixed-price builds from{" "}
-            <span className="font-mono text-[13.5px] text-primary">$650 to $20,000</span>{" "}
+            <span className="font-mono text-[13.5px] text-primary">$490 to $20,000</span>{" "}
             with <span className="font-semibold text-primary">2 months free maintenance</span>,{" "}
             and e-commerce post-production from{" "}
             <span className="font-mono text-[13.5px] text-accent">$0.25/image</span>.

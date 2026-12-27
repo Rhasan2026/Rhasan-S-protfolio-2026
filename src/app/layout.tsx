@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     template: "%s | RhasanStudio",
   },
   description:
-    "Full-stack developer studio in Chirirbandar, Dinajpur, Bangladesh (Rhasan@dev). Next.js web apps, AI/RAG SaaS, Rust, Three.js, HRM/CRM systems, SEO/GEO/AEO and $0.25/image editing from $650, 60-day warranty.",
+    "Full-stack developer studio in Chirirbandar, Dinajpur, Bangladesh (Rhasan@dev). Next.js web apps, AI/RAG SaaS, Rust, Three.js, HRM/CRM systems, SEO/GEO/AEO and $0.25/image editing from $490, 60-day warranty.",
   keywords: [
     "full-stack development agency",
     "Next.js agency",
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "RhasanStudio | Web, Rust, AI SaaS & Visual Studio",
     description:
-      "Fixed-price builds from $650 to $20,000 with 2 months free maintenance.",
+      "Fixed-price builds from $490 to $20,000 with 2 months free maintenance.",
   },
   robots: {
     index: true,

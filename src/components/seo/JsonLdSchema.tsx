@@ -150,7 +150,7 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: "How much does RhasanStudio charge?",
-    a: "Software projects range from $650 (landing pages and 3D experiences) to $20,000 (enterprise Rust + full-stack ecosystems). Image post-production starts at $0.25 per image, and SEO/GEO/AEO growth packages run $299–$950.",
+    a: "Software projects range from $490 (landing pages and 3D experiences) to $20,000 (enterprise Rust + full-stack ecosystems). Image post-production starts at $0.25 per image, and SEO/GEO/AEO growth packages run $299–$950.",
   },
   {
     q: "Who owns the code after the project is delivered?",

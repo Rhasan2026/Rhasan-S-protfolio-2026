@@ -9,11 +9,11 @@ import { RustSystemsIcon, ReaEngineIcon, FullStackIcon, RagPipelineIcon } from "
 import { Palette, Code, GitBranch, Check, Server, Cpu, Box, TrendingUp } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Services & Quote Calculator from $650",
-  description: "Build production-ready B2B SaaS, AI RAG systems and custom web apps with Next.js, TypeScript, FastAPI and PostgreSQL. Fixed pricing from $650.",
+  title: "Services & Quote Calculator from $490",
+  description: "Build production-ready B2B SaaS, AI RAG systems and custom web apps with Next.js, TypeScript, FastAPI and PostgreSQL. Fixed pricing from $490.",
   alternates: { canonical: "/services" },
   openGraph: {
-    title: "RhasanStudio Services | Software Engineering $650–$20,000",
+    title: "RhasanStudio Services | Software Engineering $490–$20,000",
     description:
       "Four fixed-price tiers plus an interactive scope calculator. 2 months free maintenance on every build.",
     url: "/services",
@@ -58,11 +58,12 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="/ Services & Pricing"
         title="Transparent engineering,"
-        accentTitle="fixed prices."
+        accentTitle="predictable prices."
         description={
           <>
-            Pick a tier, add optional modules, and get an instant estimate, every
-            software build includes domain &amp; DevOps setup options and the{" "}
+            Pick a fixed-price base tier, add optional modules in the configurator,
+            and get an instant estimate. Every software build includes domain &amp;
+            DevOps setup and the{" "}
             <span className="font-semibold text-primary">60-day free maintenance warranty</span>.
           </>
         }

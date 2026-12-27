@@ -1,6 +1,6 @@
 # RhasanStudio
 
-> RhasanStudio (Rhasan@dev) is a full-stack development studio led by Rakibul Hasan, based in Chirirbandar, Dinajpur 5240, Bangladesh, serving clients in Bangladesh and worldwide remotely. Fixed-price software builds from $650 to $20,000, image post-production from $0.25 per image, and a 60-day free maintenance warranty on every web/software tier.
+> RhasanStudio (Rhasan@dev) is a full-stack development studio led by Rakibul Hasan, based in Chirirbandar, Dinajpur 5240, Bangladesh, serving clients in Bangladesh and worldwide remotely. Fixed-price software builds from $490 to $20,000, image post-production from $0.25 per image, and a 60-day free maintenance warranty on every web/software tier.
 
 ## About
 
@@ -24,7 +24,7 @@
 
 ## Pricing and warranty
 
-- Software: $650 (landing pages/3D experiences) to $20,000 (enterprise Rust + full-stack ecosystems)
+- Software: $490 (landing pages/3D experiences) to $20,000 (enterprise Rust + full-stack ecosystems)
 - Image post-production: from $0.25 per image
 - Every web/software tier includes 2 months (60 days) of free post-launch maintenance: bug fixes, uptime monitoring, dependency security patches, minor tweaks
 

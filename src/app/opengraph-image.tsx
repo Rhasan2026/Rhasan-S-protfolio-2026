@@ -114,7 +114,7 @@ export default function OpenGraphImage() {
               marginRight: 4,
             }}
           />
-          Open for projects · Fixed prices $650–$20,000 · 60-day free maintenance
+          Open for projects · Fixed prices $490–$20,000 · 60-day free maintenance
         </div>
       </div>
     ),

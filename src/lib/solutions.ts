@@ -44,7 +44,7 @@ export const SOLUTIONS: Solution[] = [
     faqs: [
       {
         q: "How much does a Next.js development project cost?",
-        a: "Fixed-price Next.js builds range from $650 for a high-converting landing page to $20,000 for an enterprise full-stack ecosystem. Most production SaaS web apps land in the $1,800–$5,500 Growth tier.",
+        a: "Fixed-price Next.js builds range from $490 for a high-converting landing page to $20,000 for an enterprise full-stack ecosystem. Most production SaaS web apps land in the $1,800–$5,500 Growth tier.",
       },
       {
         q: "How long does a Next.js SaaS build take?",
@@ -198,7 +198,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         heading: "Where 3D pays for itself",
-        body: "Product configurators lift add-to-cart rates, and interactive heroes hold attention on landing pages. We ship 3D as an add-on ($900) or as the centerpiece of a Starter Launchpad build ($650–$1,800).",
+        body: "Product configurators lift add-to-cart rates, and interactive heroes hold attention on landing pages. We ship 3D as an add-on ($900) or as the centerpiece of a Starter Launchpad build ($490–$1,800).",
       },
     ],
     faqs: [
@@ -208,7 +208,7 @@ export const SOLUTIONS: Solution[] = [
       },
       {
         q: "How much does a custom 3D experience cost?",
-        a: "A single interactive Three.js scene is $900 as an add-on; full 3D-led landing experiences run within the $650–$1,800 Starter Launchpad tier.",
+        a: "A single interactive Three.js scene is $900 as an add-on; full 3D-led landing experiences run within the $490 Starter Launchpad tier.",
       },
       {
         q: "Does 3D work on mobile?",
