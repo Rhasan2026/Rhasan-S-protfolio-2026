@@ -1,5 +1,7 @@
 # Founder Profile Enhancements Implementation Plan
 
+> **Status (2026-12-27): Implemented.** Person schema extension and Founder Spotlight/About redesign shipped. Historical plan retained as a record — note it predates the XYFlow removal and test-suite growth (now 41 tests in 8 files); `README.md` is the current truth.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Enhance the JSON-LD Person schema with complete structured data and redesign the Founder Spotlight / About page with better visual design, layout, new content sections, and mobile responsiveness.

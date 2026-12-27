@@ -1,6 +1,6 @@
 # Client Conversion Layer — Design
 
-Date: 2026-12-27 · Status: approved by owner ("Build it now")
+Date: 2026-12-27 · Status: implemented 2026-12-27 (commit 85fad85, deployed); approved by owner ("Build it now")
 
 ## Intent
 

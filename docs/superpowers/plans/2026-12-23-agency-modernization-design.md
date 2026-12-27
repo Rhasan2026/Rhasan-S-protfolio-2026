@@ -1,5 +1,7 @@
 # Agency Expansion & Modernization Implementation Plan
 
+> **Status (2026-12-27): Implemented.** Shipped in the December 2026 build-out (bento delivery diagrams, expanded services, docs modernization). Historical plan retained as a record — current shipped state lives in `README.md`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Modernize documentation, expand service offerings (AI Audits, Visual APIs, UI Systems), implement interactive capability heatmaps, and fortify existing AI tools.
