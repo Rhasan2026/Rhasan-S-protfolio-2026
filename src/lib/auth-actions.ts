@@ -51,7 +51,7 @@ export async function loginAction(input: {
     (await cookies()).set(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
+      secure: process.env.NODE_ENV !== "development",
       path: "/",
       maxAge: SESSION_MAX_AGE_SECONDS,
     });
