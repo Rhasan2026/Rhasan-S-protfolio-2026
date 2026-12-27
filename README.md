@@ -400,7 +400,7 @@ Code-side work is complete and deployed; these need the owner's accounts/dashboa
 
 - [ ] **Supabase database password rotation** — Dashboard → Settings → Database → Reset database password; then update `DATABASE_URL`/`DIRECT_URL` in `.env`, the Worker `DATABASE_URL` secret, and the Hyperdrive origin connection string (the pre-purge `DATABASE_URL` from git history stays valid until this is done)
 - [ ] **Google Business Profile** — create + verify per the Local Visibility checklist above, then collect reviews
-- [ ] **Google Search Console** — verify property, submit `sitemap.xml`, request indexing for `/`, `/work`, `/free-tools`
+- [ ] **Google Search Console** — ownership verified 2026-12-27 (HTML file at root); submit `sitemap.xml` in GSC (Indexing → Sitemaps) and request indexing for `/`, `/work`, `/free-tools` (Bing/IndexNow submission of all 16 sitemap URLs already done automatically)
 - [ ] **Google API credentials** — set `GOOGLE_API_KEY` (or the claude-seo config file) to enable field CWV (CrUX) and GSC measured reporting in future audits
 
 ---
