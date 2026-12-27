@@ -507,6 +507,14 @@ html.sky-light .hero-terminal {
   box-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.28);
 }
 
+/* Secondary elevated buttons lift off pale light surfaces instead of
+   blending into the sky (cards keep their own border treatment). */
+html.sky-light a.bg-elevated,
+html.sky-light button.bg-elevated {
+  border-color: rgba(15, 23, 42, 0.18);
+  box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.35);
+}
+
 html.sky-light .bento-card {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.94) 100%);
   border-color: rgba(15, 23, 42, 0.1);

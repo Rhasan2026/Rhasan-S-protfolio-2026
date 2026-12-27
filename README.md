@@ -167,6 +167,7 @@ One token system drives both themes — **Obsidian Midnight** (dark) and **Calm 
 - **Measured baselines (2026-12-27 build output):** home initial JS 814KB uncompressed across 15 scripts (three.js excluded), free-tools 763KB, work 763KB after lazy splits; Maps iframe `loading="lazy"`; preview images `loading="lazy" decoding="async"`.
 - **Images/fonts:** all 11 photos resized to WebP under `public/images/opt/` (5.87MB → 0.80MB) served via `next/image`; AVIF/WebP formats + 1-year cache TTL configured; fonts via `next/font` (Inter, Plus Jakarta Sans, JetBrains Mono) with display swap.
 - **Package imports:** `optimizePackageImports` for framer-motion/lucide-react; production `removeConsole` excluding error/warn (server security logs preserved).
+- **Button system:** primary CTAs share the clipped-shine + press-feedback `.btn-premium` treatment; secondary elevated buttons gain a soft shadow/border lift in light mode so they stay defined on pale surfaces; floating controls (back-to-top, SkyConsole) clear the sticky mobile CTA bar.
 
 ### Security system
 
@@ -203,17 +204,17 @@ Full audit 2026-12-27 (see git history) — highlights:
 ## Architecture
 
 ```mermaid
-graph TD
-    Visitor((Visitor)) -->|HTTPS| Next["Next.js 16<br/>App Router · Proxy guard + legacy redirects"]
-    Admin((Admin)) -->|/admin/login| Next
-    Next -->|Server Actions + Prisma| DB[("Supabase PostgreSQL 17")]
-    Next -->|Node runtime<br/>transaction pooler :6543| DB
-    Next -->|Migrations (dev only)<br/>session pooler :5432| DB
-    Next -->|Workers runtime<br/>Hyperdrive binding (session pooler origin)| DB
-    Next -->|POST /api/generate-image<br/>rate-limited, 60s deadline| AI["Z-AI image gateway"]
-    Visitor -->|client-side| Tools["WebP compressor · localStorage drafts · lazy tool chunks"]
-    Next --> SEO["Static SEO:<br/>metadata · JSON-LD · sitemap · robots · llms.txt"]
-    Next -->|prerendered routes, idle-deferred 3D sky| Edge["Cloudflare edge cache"]
+flowchart TD
+    Visitor(["Visitor"]) -->|"HTTPS"| Next["Next.js 16 App Router"]
+    Admin(["Admin"]) -->|"/admin/login"| Next
+    Next -->|"Server Actions + Prisma"| DB[("Supabase PostgreSQL 17")]
+    Next -->|"Node runtime - transaction pooler"| DB
+    Next -->|"Migrations - session pooler"| DB
+    Next -->|"Workers runtime - Hyperdrive"| DB
+    Next -->|"POST /api/generate-image"| AI["Z-AI image gateway"]
+    Visitor -->|"client-side"| Tools["WebP compressor and lazy tool chunks"]
+    Next --> SEO["Static SEO and llms.txt"]
+    Next -->|"Prerendered routes"| Edge["Cloudflare edge cache"]
 ```
 
 Runtime queries use `DATABASE_URL` (transaction-mode pooler, `pgbouncer=true`); migrations use `DIRECT_URL` (session-mode pooler), which the transaction pooler cannot run. On Cloudflare Workers the same Prisma client runs on the pg driver adapter over the **Hyperdrive** binding (session-pooler origin) with a fresh pool per request (pooled sockets hang across requests in workerd — verified live); on Node a cached client serves the pooler URL. See `src/lib/prisma.ts`.

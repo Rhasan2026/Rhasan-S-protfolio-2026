@@ -112,7 +112,7 @@ export default function LeadGenDashboard() {
                 type="button"
                 aria-pressed={filter === f.id}
                 onClick={() => setFilter(f.id)}
-                className={`rounded-full border px-3 py-1.5 font-mono text-[11px] font-bold transition-colors ${
+                className={`rounded-full border px-3 py-2 font-mono text-[11px] font-bold transition-colors ${
                   filter === f.id
                     ? "border-accent bg-accent-solid text-obsidian"
                     : "border-border-subtle text-secondary hover:border-accent hover:text-accent"
