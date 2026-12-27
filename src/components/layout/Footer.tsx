@@ -176,10 +176,10 @@ export default function Footer() {
                       rel="noopener noreferrer"
                       className="transition-colors hover:text-accent"
                     >
-                      Dhaka &amp; Chirirbandar, Dinajpur 5240, Bangladesh
+                      Chirirbandar, Dinajpur 5240, Bangladesh
                     </a>
                     <br />
-                    <span className="text-secondary">Serving global remote clients</span>
+                    <span className="text-secondary">Serving Ranirbandar, Parbatipur, Dinajpur Sadar, Khansama, Saidpur &amp; worldwide</span>
                   </span>
                 </li>
                 <li>

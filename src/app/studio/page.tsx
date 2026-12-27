@@ -72,6 +72,10 @@ export default function StudioPage() {
     <div className="bg-dot-grid">
       <PageHero
         eyebrow="/ Pro Image Post-Production Studio"
+        breadcrumbs={[
+          { name: "Home", href: "/" },
+          { name: "Studio", href: "/studio" },
+        ]}
         title="Pixel-perfect visuals,"
         accentTitle="at e-commerce scale."
         description="The same pipeline behind ClippingBD's enterprise workflow, manual hand-drawn clipping paths, ghost mannequin, and studio retouching, with automated Python FastAPI delivery for catalogs of any size."

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LogoMark } from "@/components/brand/Logo";
 import { Reveal } from "@/components/dynamic/DynamicLayouts";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 /**
  * Brand identity page: the RhasanStudio (Rhasan@dev) visual system in one
@@ -97,6 +98,7 @@ export default function BrandPage() {
         <section className="relative overflow-hidden rounded-3xl border border-border-subtle bg-elevated/60 p-8 sm:p-12">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7">
+              <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Brand", href: "/brand" }]} className="mb-5" />
               <p className="font-mono text-[11px] font-bold tracking-[0.2em] text-accent uppercase">
                 / Brand Identity
               </p>

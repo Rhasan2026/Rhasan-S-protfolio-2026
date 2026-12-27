@@ -45,7 +45,7 @@ describe("Person JSON-LD Schema", () => {
   test("has address with postalCode", () => {
     expect(person.address).toEqual({
       "@type": "PostalAddress",
-      addressLocality: "Dhaka & Chirirbandar, Dinajpur",
+      addressLocality: "Chirirbandar",
       addressRegion: "Rangpur",
       postalCode: "5240",
       addressCountry: "BD",

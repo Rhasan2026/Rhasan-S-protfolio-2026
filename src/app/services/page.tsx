@@ -57,6 +57,10 @@ export default function ServicesPage() {
     <div className="bg-dot-grid">
       <PageHero
         eyebrow="/ Services & Pricing"
+        breadcrumbs={[
+          { name: "Home", href: "/" },
+          { name: "Services", href: "/services" },
+        ]}
         title="Transparent engineering,"
         accentTitle="predictable prices."
         description={

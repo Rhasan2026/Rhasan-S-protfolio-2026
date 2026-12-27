@@ -7,6 +7,7 @@ import {
   useTransform,
   type Variants,
 } from "framer-motion";
+import Breadcrumbs, { type Crumb } from "@/components/seo/Breadcrumbs";
 import {
   useEffect,
   useMemo,
@@ -355,6 +356,7 @@ export function PageHero({
   accentTitle,
   description,
   badges,
+  breadcrumbs,
   accent = "accent",
 }: {
   eyebrow: string;
@@ -362,6 +364,7 @@ export function PageHero({
   accentTitle?: string;
   description: ReactNode;
   badges?: ReactNode;
+  breadcrumbs?: Crumb[];
   accent?: "accent" | "accent-emerald" | "accent-rust" | "accent-indigo";
 }) {
   const accentText: Record<string, string> = {
@@ -382,6 +385,7 @@ export function PageHero({
         }}
       />
       <Container className="relative pb-8 pt-12 sm:pt-16">
+        {breadcrumbs && <Breadcrumbs items={breadcrumbs} className="mb-5" />}
         <motion.p
           initial={{ opacity: 0, y: 12, filter: "blur(8px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}

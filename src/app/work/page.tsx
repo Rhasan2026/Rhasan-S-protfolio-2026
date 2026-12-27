@@ -58,6 +58,10 @@ export default function WorkPage() {
     <div className="bg-dot-grid">
       <PageHero
         eyebrow="/ Work & Product Demos"
+        breadcrumbs={[
+          { name: "Home", href: "/" },
+          { name: "Work", href: "/work" },
+        ]}
         badges={
           <>
             <span className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3.5 py-2 font-mono text-[12px] text-accent">

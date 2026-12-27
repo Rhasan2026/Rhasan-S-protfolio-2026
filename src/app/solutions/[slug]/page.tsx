@@ -7,6 +7,7 @@ import { Check, ShieldCheck } from "lucide-react";
 import { SOLUTIONS, getSolution } from "@/lib/solutions";
 import { SITE_URL } from "@/lib/site";
 import { JsonLd } from "@/components/seo/JsonLd";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import { Reveal, WordReveal } from "@/components/dynamic/DynamicLayouts";
 
 const SITE = SITE_URL;
@@ -94,6 +95,14 @@ async function SolutionContent({
 
       {/* Hero */}
       <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+        <Breadcrumbs
+          items={[
+            { name: "Home", href: "/" },
+            { name: "Services", href: "/services" },
+            { name: solution.keyword, href: `/solutions/${solution.slug}` },
+          ]}
+          className="mb-5"
+        />
         <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
           / Solutions · {solution.keyword}
         </p>

@@ -48,6 +48,10 @@ export default function FreeToolsPage() {
     <div className="bg-dot-grid">
       <PageHero
         eyebrow="/ Free Tools, No Sign-Up Required"
+        breadcrumbs={[
+          { name: "Home", href: "/" },
+          { name: "Free Tools", href: "/free-tools" },
+        ]}
         title="Useful tools first."
         accentTitle="Pitches second."
         description="The same engines that power our client platforms, unlocked for free. If they save you time, imagine what a full build would do."

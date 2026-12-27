@@ -14,6 +14,7 @@ import {Monitor, Server, Database, GitBranch,
 import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/site";
 import { GithubIcon, FacebookIcon } from "@/components/brand/BrandIcons";
 import { Reveal, WordReveal } from "@/components/dynamic/DynamicLayouts";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import BentoPipeline, { type BentoStage } from "@/components/flow/BentoPipeline";
 
 export const metadata: Metadata = {
@@ -144,6 +145,13 @@ export default function AboutPage() {
           </div>
 
           <div>
+            <Breadcrumbs
+              items={[
+                { name: "Home", href: "/" },
+                { name: "About", href: "/about" },
+              ]}
+              className="mb-5"
+            />
             <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
               / Founder &amp; Lead Architect
             </p>
@@ -166,7 +174,7 @@ export default function AboutPage() {
                 className="flex items-center gap-2 rounded-full border border-border-subtle bg-elevated px-3.5 py-2 text-[12.5px] text-secondary transition-colors hover:border-accent hover:text-accent"
               >
                 <MapPin size={14} strokeWidth={1.75} className="text-accent" />
-                Dhaka &amp; Chirirbandar, Dinajpur 5240, BD
+                Chirirbandar, Dinajpur 5240, BD
               </a>
               <span className="flex items-center gap-2 rounded-full border border-accent-emerald/30 bg-accent-emerald/10 px-3.5 py-2 font-mono text-[11px] text-accent-emerald">
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-emerald" />
@@ -275,7 +283,7 @@ export default function AboutPage() {
                 <li className="flex items-start gap-3">
                   <MapPin size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-accent" />
                   <span>
-                    <span className="font-semibold text-primary">Dhaka &amp; Chirirbandar, Dinajpur 5240</span>
+                    <span className="font-semibold text-primary">Chirirbandar, Dinajpur 5240</span>
                     <br />
                     Rangpur Division, Bangladesh
                   </span>
@@ -326,6 +334,153 @@ export default function AboutPage() {
               allowFullScreen
               className="h-full min-h-[320px] w-full rounded-2xl border border-border-subtle"
             />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Local service areas + sectors */}
+      <section id="local-areas" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-16 sm:px-6">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / Local Service Areas
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            Web developer in Chirirbandar, serving Dinajpur and beyond.
+          </h2>
+          <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-secondary">
+            Looking for a <span className="font-semibold text-primary">web developer in Chirirbandar</span> or a
+            software company in Chirirbandar, Dinajpur? RhasanStudio (Rhasan@dev) is based in
+            Chirirbandar 5240 and builds websites, business software and AI systems for local
+            institutes, mills, traders, clinics and shops — with in-person consultations across
+            the area and remote delivery worldwide.
+          </p>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <div className="mt-6 flex flex-wrap gap-2" aria-label="Areas served near Chirirbandar">
+            {[
+              "Chirirbandar Bazar",
+              "Ranirbandar",
+              "Ghughuratali",
+              "Ambaria",
+              "Punotti",
+              "Fatejangpur",
+              "Isabpur",
+              "Nasratpur",
+              "Saitara",
+              "Abdulpur",
+              "Alokdihi",
+              "Tentulia",
+              "Bhiail",
+            ].map((area) => (
+              <span
+                key={area}
+                className="rounded-full border border-border-subtle bg-elevated px-3.5 py-2 text-[12px] font-medium text-secondary"
+              >
+                {area}
+              </span>
+            ))}
+          </div>
+          <p className="mt-4 text-sm text-secondary">
+            Also serving nearby hubs in person:{" "}
+            <span className="font-semibold text-primary">Parbatipur · Dinajpur Sadar · Khansama · Saidpur</span>{" "}
+            (10–25 km), plus remote clients worldwide.
+          </p>
+        </Reveal>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              title: "Schools, colleges & madrasahs",
+              body: "School management software, madrasah website and result portals, and college admission websites for institutes in Chirirbandar and Ranirbandar.",
+            },
+            {
+              title: "Rice mills, traders & dealers",
+              body: "Rice mill accounting and inventory software, POS systems for shops and dealers, and dealer management software across Dinajpur.",
+            },
+            {
+              title: "Clinics, pharmacies & diagnostics",
+              body: "Diagnostic center software, pharmacy POS, and clinic websites with appointment and report workflows.",
+            },
+            {
+              title: "Shops, showrooms & F-commerce",
+              body: "E-commerce websites, Facebook shop and product catalogue setup, and product photo editing (clipping paths, background removal) for local sellers.",
+            },
+            {
+              title: "NGOs & coaching centers",
+              body: "NGO websites with programme listings, and coaching center management software for admissions, fees and results.",
+            },
+          ].map((s, i) => (
+            <Reveal key={s.title} delay={i * 0.06}>
+              <div className="bento-card h-full rounded-2xl p-5">
+                <p className="font-mono text-[11px] font-bold tracking-widest text-accent">
+                  0{i + 1}
+                </p>
+                <h3 className="mt-2 font-display text-base font-bold text-primary">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-secondary">{s.body}</p>
+              </div>
+            </Reveal>
+          ))}
+          <Reveal delay={0.3}>
+            <div className="bento-card flex h-full flex-col justify-between rounded-2xl p-5">
+              <div>
+                <p className="font-mono text-[11px] font-bold tracking-widest text-accent">06</p>
+                <h3 className="mt-2 font-display text-base font-bold text-primary">Your business, your system</h3>
+                <p className="mt-2 text-sm leading-relaxed text-secondary">
+                  Tell us the workflow slowing you down in Chirirbandar or Ranirbandar — we scope a fixed-price
+                  build (from $490) and ship it with 2 months free maintenance.
+                </p>
+              </div>
+              <a
+                href="/services#quote"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-primary"
+              >
+                Get a free quote
+              </a>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal delay={0.1}>
+          <p lang="bn" className="mt-8 text-sm leading-relaxed text-muted">
+            বাংলায় খুঁজুন: চিরিরবন্দর ওয়েব ডেভেলপার · চিরিরবন্দর সফটওয়্যার কোম্পানি · রাণীরবন্দর ওয়েবসাইট ডিজাইন ·
+            দিনাজপুর চিরিরবন্দর আইটি ফার্ম · ওয়েবসাইট তৈরি চিরিরবন্দর দিনাজপুর
+          </p>
+        </Reveal>
+        <div className="mt-8 space-y-3">
+          <Reveal>
+            <details className="group rounded-xl border border-border-subtle bg-elevated/60 px-5 py-4 open:border-accent/50">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-primary marker:hidden [&::-webkit-details-marker]:hidden">
+                Do you offer in-person website and software consultation in Chirirbandar and Ranirbandar?
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-secondary">
+                Yes — RhasanStudio is based in Chirirbandar, Dinajpur 5240, and provides direct in-person
+                consultations across Chirirbandar, Ranirbandar, Parbatipur and Dinajpur Sadar, as well as
+                remote service worldwide.
+              </p>
+            </details>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <details className="group rounded-xl border border-border-subtle bg-elevated/60 px-5 py-4 open:border-accent/50">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-primary marker:hidden [&::-webkit-details-marker]:hidden">
+                Which areas do you serve in person around Dinajpur?
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-secondary">
+                Chirirbandar unions and bazars (Ranirbandar, Chirirbandar Bazar, Ghughuratali, Ambaria,
+                Punotti, Fatejangpur, Isabpur, Nasratpur, Saitara, Abdulpur, Alokdihi, Tentulia, Bhiail)
+                plus Parbatipur, Dinajpur Sadar, Khansama and Saidpur (10–25 km). Everything else is
+                delivered remotely, worldwide.
+              </p>
+            </details>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <details className="group rounded-xl border border-border-subtle bg-elevated/60 px-5 py-4 open:border-accent/50">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-primary marker:hidden [&::-webkit-details-marker]:hidden">
+                What do local businesses usually start with?
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-secondary">
+                Most start with a fixed-price website or landing page from $490 (3–5 days, domain, hosting
+                and full SEO included), then add the system behind it — inventory/POS, admissions, fees,
+                or a customer pipeline — scoped in the free quote calculator.
+              </p>
+            </details>
           </Reveal>
         </div>
       </section>

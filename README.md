@@ -353,6 +353,8 @@ On-site signals are in place: `ProfessionalService` + `Person` schema with geo c
 5. Add photos (workspace, founder, project screenshots) and complete Google's verification
 6. Ask happy clients for Google reviews — profile completeness + reviews are the main local ranking levers beyond this codebase
 
+Ready-to-paste GBP pack (description, services tab, Q&A seeds, photo captions, review templates, local posts): [`docs/local-seo-chirirbandar.md`](docs/local-seo-chirirbandar.md).
+
 ## Deployment
 
 ### Cloudflare Workers (live)

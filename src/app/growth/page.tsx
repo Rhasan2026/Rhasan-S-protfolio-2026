@@ -115,6 +115,10 @@ export default function GrowthPage() {
     <div className="bg-dot-grid">
       <PageHero
         eyebrow="/ Growth, SEO · GEO · AEO"
+        breadcrumbs={[
+          { name: "Home", href: "/" },
+          { name: "Growth", href: "/growth" },
+        ]}
         title="Be found in Google."
         accentTitle="Be cited by AI."
         description="In 2026, buyers ask ChatGPT and Perplexity before they search Google. Winning means dominating all three layers of search visibility, and it starts with engineering, not content mills."

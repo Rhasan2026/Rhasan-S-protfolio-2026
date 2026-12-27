@@ -30,7 +30,7 @@ export const organization = {
   },
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Dhaka & Chirirbandar, Dinajpur",
+    addressLocality: "Chirirbandar",
     addressRegion: "Rangpur",
     postalCode: "5240",
     addressCountry: "BD",
@@ -42,7 +42,16 @@ export const organization = {
     longitude: 88.77866,
   },
   hasMap: "https://www.google.com/maps/search/?api=1&query=Chirirbandar%2C%20Dinajpur%2C%20Bangladesh",
-  areaServed: "Worldwide",
+  areaServed: [
+    { "@type": "City", name: "Chirirbandar" },
+    { "@type": "Place", name: "Ranirbandar, Chirirbandar" },
+    { "@type": "City", name: "Parbatipur" },
+    { "@type": "City", name: "Dinajpur Sadar" },
+    { "@type": "City", name: "Khansama" },
+    { "@type": "City", name: "Saidpur" },
+    { "@type": "Country", name: "Bangladesh" },
+    "Worldwide",
+  ],
   sameAs: [
     "https://github.com/rbkhan007",
     "https://rhasan-dev-bd-com.vercel.app/",
@@ -102,7 +111,7 @@ export const person = {
   worksFor: { "@type": "Organization", name: SITE_NAME },
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Dhaka & Chirirbandar, Dinajpur",
+    addressLocality: "Chirirbandar",
     addressRegion: "Rangpur",
     postalCode: "5240",
     addressCountry: "BD",
