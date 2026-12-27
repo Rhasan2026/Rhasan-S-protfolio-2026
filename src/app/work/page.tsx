@@ -5,9 +5,8 @@ import FinalCta from "@/components/ui/FinalCta";
 import { CrmDashboard, HrmDashboard, KnowledgeGraph, LeadGenDashboard } from "@/components/work/LazyWork";
 
 export const metadata: Metadata = {
-  title: "Work & Product Demos | HRM, CRM & B2B Lead Generation",
-  description:
-    "Interactive HRM, CRM and B2B lead generation demos by Rakibul Hasan (Rhasan@dev), Senior Full-Stack Developer in Dinajpur, Bangladesh. Charts, pipelines and AI summaries you can click, drag and filter.",
+  title: "Work & Product Demos | HRM, CRM, Lead-Gen",
+  description: "Live HRM, CRM and lead-gen demos plus OllamoMUI and GradBridge case studies, alongside before-and-after retouching for global e-commerce brands.",
   alternates: { canonical: "/work" },
   openGraph: {
     title: "RhasanStudio Work | Interactive HRM, CRM & Lead-Gen Demos",

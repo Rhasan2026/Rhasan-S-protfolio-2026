@@ -9,9 +9,8 @@ import FreeTrialForm from "@/components/studio/FreeTrialForm";
 import BentoPipeline, { type BentoStage } from "@/components/flow/BentoPipeline";
 
 export const metadata: Metadata = {
-  title: "Pro Image Post-Production Studio | $0.25/image + Free Trial",
-  description:
-    "Hand-drawn clipping paths from $0.25/image, multi-layer color correction $0.50, ghost mannequin $0.85 and high-end jewelry masking $1.50. Get 3 images edited free in 6 hours, e-commerce retouching at studio scale.",
+  title: "Clipping Path & Photo Retouching | $0.25/image",
+  description: "Hand-drawn clipping paths, ghost mannequin, jewelry retouching and bulk background removal for Amazon & Shopify brands. Free trial edit today.",
   alternates: { canonical: "/studio" },
   openGraph: {
     title: "RhasanStudio | Pro Image Post-Production from $0.25/image",

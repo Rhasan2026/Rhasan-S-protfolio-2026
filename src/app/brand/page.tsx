@@ -10,9 +10,8 @@ import { Reveal } from "@/components/dynamic/DynamicLayouts";
  */
 
 export const metadata: Metadata = {
-  title: "Brand Identity & Logo System",
-  description:
-    "The RhasanStudio (Rhasan@dev) brand identity system: isometric RH logo suite, dual-tone service icons, Obsidian color tokens, typography rules and collateral mockups.",
+  title: "Brand Identity & Logo System (Rhasan@dev)",
+  description: "The RhasanStudio (Rhasan@dev) identity system: isometric RH logo suite, dual-tone service icons, obsidian and cyan tokens, and typography.",
   alternates: { canonical: "/brand" },
   openGraph: {
     title: "RhasanStudio Brand Identity & Logo System",

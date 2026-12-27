@@ -192,3 +192,42 @@ export function JsonLdSchema() {
     </>
   );
 }
+
+/**
+ * Flagship live products (home page): SoftwareApplication entities so
+ * answer engines can ground OllamoMUI / GradBridge as real, free,
+ * deployed web applications by the studio. Facts mirror CaseStudies.
+ */
+export function FlagshipSoftwareJsonLd() {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            name: "OllamoMUI",
+            url: "https://ollamomui.vercel.app/",
+            applicationCategory: "WebApplication",
+            operatingSystem: "Web",
+            description:
+              "Free local LLM proxy and RAG workspace routing 26+ AI models with PostgreSQL pgvector retrieval, persistent memory and a live analytics dashboard.",
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            publisher: { "@id": `${SITE}/#organization` },
+          },
+          {
+            "@type": "SoftwareApplication",
+            name: "GradBridge",
+            url: "https://grad-bridge-beta.vercel.app/",
+            applicationCategory: "WebApplication",
+            operatingSystem: "Web",
+            description:
+              "Multi-user AI agent workspace for CS graduates with RAG-powered chat, diff-approved file editing and persistent career memory.",
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            publisher: { "@id": `${SITE}/#organization` },
+          },
+        ],
+      }}
+    />
+  );
+}

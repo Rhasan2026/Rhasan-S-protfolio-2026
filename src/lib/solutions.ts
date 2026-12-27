@@ -102,7 +102,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "rag-pipeline-development",
     keyword: "RAG pipeline development company",
     h1: "RAG Pipeline Development with pgvector Hybrid Retrieval",
-    title: "RAG Pipeline Development | pgvector Hybrid Retrieval from $2,000",
+    title: "RAG Pipeline Development | pgvector Retrieval from $2,000",
     description:
       "RAG pipeline development company: pgvector HNSW hybrid retrieval, reranking, citation grounding and a 26-model LLM gateway, production RAG SaaS with usage billing, built from $5,500.",
     intro:

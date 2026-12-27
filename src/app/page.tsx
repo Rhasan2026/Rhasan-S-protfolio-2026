@@ -5,18 +5,19 @@ import CaseStudies from "@/components/home/CaseStudies";
 import ArchitectureSection from "@/components/home/ArchitectureSection";
 import FounderSpotlight from "@/components/home/FounderSpotlight";
 import FaqSection from "@/components/home/FaqSection";
+import { FlagshipSoftwareJsonLd } from "@/components/seo/JsonLdSchema";
 import TrustStrip from "@/components/ui/TrustStrip";
 import BentoPipeline, { type BentoStage } from "@/components/flow/BentoPipeline";
 import { Compass, Palette, Code, Plug, ShieldCheck, Rocket } from "lucide-react";
 import { ScrollFadeScale } from "@/components/dynamic/DynamicLayouts";
 
 export const metadata: Metadata = {
-  title: "RhasanStudio | Full-Stack Web, Rust & AI SaaS Engineering + Visual Studio",
+  title: "RhasanStudio (Rhasan@dev) | Full-Stack SaaS & Photo Studio",
   alternates: { canonical: "/" },
   openGraph: {
     title: "RhasanStudio | From Pixel-Perfect Visuals to Production AI, Rust & REA Systems",
     description:
-      "Fixed-price builds from $650 to $20,000 with 2 months free maintenance.",
+        "Next.js & AI RAG SaaS engineering plus studio-grade photo retouching. Fixed-price builds from $650 with a 60-day warranty, remote worldwide.",
     url: "/",
   },
 };
@@ -61,6 +62,7 @@ export default function HomePage() {
       <ArchitectureSection />
       <FounderSpotlight />
       <FaqSection />
+      <FlagshipSoftwareJsonLd />
     </>
   );
 }

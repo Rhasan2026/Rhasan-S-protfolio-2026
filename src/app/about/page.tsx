@@ -17,9 +17,8 @@ import { Reveal, WordReveal } from "@/components/dynamic/DynamicLayouts";
 import BentoPipeline, { type BentoStage } from "@/components/flow/BentoPipeline";
 
 export const metadata: Metadata = {
-  title: "About Rakibul Hasan (Rhasan@dev) | Founder & Lead Architect",
-  description:
-    "Rakibul Hasan (Rhasan@dev), Senior Full-Stack Developer, AI/RAG Systems Architect & Studio Lead. 20+ production apps, 26+ AI models integrated, BSc CSE at United International University, Dhaka. Open for agency projects & enterprise consulting.",
+  title: "About Rakibul Hasan, Founder (Rhasan@dev)",
+  description: "Senior Full-Stack Architect Rakibul Hasan (Rhasan@dev) leads our engineering and retouching teams: fast execution, fixed pricing, 2 months free maintenance.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "Rakibul Hasan (Rhasan@dev) | Founder of RhasanStudio",

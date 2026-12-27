@@ -7,9 +7,8 @@ import {TrendingUp, Globe, MessageCircle,  Check, Gauge, Bot, MessageSquareQuote
 import BentoPipeline, { type BentoStage } from "@/components/flow/BentoPipeline";
 
 export const metadata: Metadata = {
-  title: "SEO, GEO & AEO Search Dominance | from $299",
-  description:
-    "Three-layer search visibility: technical & programmatic SEO (99+ Core Web Vitals), Generative Engine Optimization to get cited by ChatGPT, Gemini & Perplexity, and Answer Engine Optimization with FAQ/HowTo JSON-LD. Packages from $299 to $950.",
+  title: "Programmatic SEO, GEO & AI Search Services",
+  description: "Rank on Google, ChatGPT and Perplexity with programmatic SEO, schema markup and AI-ready content systems that drive qualified leads.",
   alternates: { canonical: "/growth" },
   openGraph: {
     title: "RhasanStudio Growth | SEO, GEO & AEO Search Dominance",

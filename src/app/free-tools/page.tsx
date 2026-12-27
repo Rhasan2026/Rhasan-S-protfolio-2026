@@ -7,9 +7,8 @@ import BentoPipeline, { type BentoStage } from "@/components/flow/BentoPipeline"
 import { ImagePlus, BookOpen, Gauge, Workflow, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Free Tools | AI Image Generator, E-Books & WebP Optimizer",
-  description:
-    "Three genuinely free tools: an AI image generator with style presets and instant PNG download, three engineering e-books (Full-Stack + RAG SaaS, SEO/GEO/AEO, Rust & Three.js), and a 100% browser-based image-to-WebP optimizer. No sign-up required.",
+  title: "Free AI Tools, E-Books & WebP Optimizer",
+  description: "Free WebP optimizer and AI image generator, plus the 2026 Full-Stack + RAG SaaS Architecture Playbook and two more engineering e-books.",
   alternates: { canonical: "/free-tools" },
   openGraph: {
     title: "RhasanStudio Free Tools | AI Image Generator, E-Books & WebP Optimizer",

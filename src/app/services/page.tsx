@@ -9,9 +9,8 @@ import { RustSystemsIcon, ReaEngineIcon, FullStackIcon, RagPipelineIcon } from "
 import { Palette, Code, GitBranch, Check, Server, Cpu, Box, TrendingUp } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Services & Quote Calculator | Software from $650 to $20,000",
-  description:
-    "Website design, full-stack Next.js development, Rust & REA backends, AI/RAG SaaS, Three.js 3D, DevOps & CI/CD pipelines and programmatic SEO. Fixed prices from $650 to $20,000 with a 60-day free maintenance warranty.",
+  title: "Services & Quote Calculator from $650",
+  description: "Build production-ready B2B SaaS, AI RAG systems and custom web apps with Next.js, TypeScript, FastAPI and PostgreSQL. Fixed pricing from $650.",
   alternates: { canonical: "/services" },
   openGraph: {
     title: "RhasanStudio Services | Software Engineering $650–$20,000",

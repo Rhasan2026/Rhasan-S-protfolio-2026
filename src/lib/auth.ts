@@ -34,10 +34,10 @@ export async function isAdminConfigured(): Promise<boolean> {
  * response timing can't reveal whether the email exists. Lazily created
  * once at the same cost (12) as real admin hashes.
  */
-let dummyHash: string | undefined;
-function getDummyHash(): string {
-  dummyHash ??= bcrypt.hashSync(crypto.randomUUID(), 12);
-  return dummyHash;
+let dummyHashPromise: Promise<string> | undefined;
+function getDummyHash(): Promise<string> {
+  dummyHashPromise ??= bcrypt.hash(crypto.randomUUID(), 12);
+  return dummyHashPromise;
 }
 
 /**
@@ -51,7 +51,7 @@ export async function verifyAdminCredentials(email: string, password: string): P
 
   const emailMatches = email.trim().toLowerCase() === adminEmail;
   try {
-    const ok = await bcrypt.compare(password, emailMatches ? adminHash : getDummyHash());
+    const ok = await bcrypt.compare(password, emailMatches ? adminHash : await getDummyHash());
     return emailMatches && ok;
   } catch {
     return false;
