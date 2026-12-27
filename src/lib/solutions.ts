@@ -22,7 +22,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "nextjs-development-agency",
     keyword: "Next.js development agency",
     h1: "Next.js Development Agency for Production SaaS & Web Apps",
-    title: "Next.js Development Agency | Production SaaS from $1,800",
+    title: "Next.js Development Agency | SaaS from $1,800",
     description:
       "A Next.js 16 development agency shipping React 19, TypeScript-strict SaaS platforms with Prisma ORM, Supabase PostgreSQL, RBAC and Stripe billing, fixed prices and a 60-day free maintenance warranty.",
     intro:
@@ -62,7 +62,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "rust-api-development-services",
     keyword: "Rust API development services",
     h1: "Rust API Development Services, Sub-5ms p95 Backends",
-    title: "Rust API Development | Axum/Tokio Microservices from $1,500",
+    title: "Rust API Development | Axum/Tokio from $1,500",
     description:
       "Rust API development services: memory-safe Axum/Tokio microservices, WebAssembly image processors and real-time event systems benchmarked at sub-5ms p95 latency under real concurrency.",
     intro:
@@ -102,7 +102,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "rag-pipeline-development",
     keyword: "RAG pipeline development company",
     h1: "RAG Pipeline Development with pgvector Hybrid Retrieval",
-    title: "RAG Pipeline Development | pgvector Retrieval from $2,000",
+    title: "RAG Pipeline Development | pgvector from $2,000",
     description:
       "RAG pipeline development company: pgvector HNSW hybrid retrieval, reranking, citation grounding and a 26-model LLM gateway, production RAG SaaS with usage billing, built from $5,500.",
     intro:
@@ -142,7 +142,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "ai-saas-development-company",
     keyword: "AI SaaS development company",
     h1: "AI SaaS Development Company, Multi-Tenant, Billing Included",
-    title: "AI SaaS Development | Multi-Tenant Platforms from $5,500",
+    title: "AI SaaS Development | Platforms from $5,500",
     description:
       "AI SaaS development company building multi-tenant platforms with pgvector RAG, multi-LLM routing, Stripe usage-based billing, RBAC and admin analytics, fixed-price builds from $5,500 to $12,000.",
     intro:
@@ -182,7 +182,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "threejs-3d-web-development",
     keyword: "Three.js 3D web development",
     h1: "Three.js 3D Web Development at a Locked 60fps",
-    title: "Three.js 3D Web Development | WebGL Experiences from $900",
+    title: "Three.js 3D Web Development | from $900",
     description:
       "Three.js 3D web development: React Three Fiber product configurators, shader backgrounds and interactive storytelling at a locked 60fps with Lighthouse 99+, 3D scenes from $900.",
     intro:
@@ -222,7 +222,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "ecommerce-image-retouching-services",
     keyword: "e-commerce image retouching services",
     h1: "E-Commerce Image Retouching at $0.25 per Image",
-    title: "E-Commerce Image Retouching | $0.25/image, 24h Turnaround",
+    title: "E-Commerce Image Retouching | $0.25/image",
     description:
       "E-commerce image retouching services: hand-drawn clipping paths from $0.25/image, color correction, ghost mannequin and jewelry masking, 2,000+ images/day capacity with a 3-image free trial.",
     intro:
@@ -262,7 +262,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "technical-seo-audit-services",
     keyword: "technical SEO audit services",
     h1: "Technical SEO Audit Services That Fix, Not Just Report",
-    title: "Technical SEO Audit Services | Core Web Vitals 99+",
+    title: "Technical SEO Audit | Core Web Vitals 99+",
     description:
       "Technical SEO audit services with implementation: Core Web Vitals 99+, dynamic sitemaps, SSR/ISR architecture, JSON-LD schema and programmatic long-tail pages, packages from $299.",
     intro:
@@ -302,7 +302,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "geo-generative-engine-optimization",
     keyword: "generative engine optimization agency",
     h1: "GEO Agency, Get Cited by ChatGPT, Gemini & Perplexity",
-    title: "Generative Engine Optimization (GEO) | AI Search Citations",
+    title: "Generative Engine Optimization (GEO)",
     description:
       "Generative Engine Optimization agency: entity grounding, structured citations and schema-engineered content so ChatGPT, Gemini, Perplexity and Claude recommend your brand, GEO packages from $299.",
     intro:

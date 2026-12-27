@@ -158,6 +158,45 @@ export default function WorkPage() {
         </p>
       </section>
 
+      <section id="demo-index" className="mx-auto max-w-6xl scroll-mt-28 px-4 pb-16 sm:px-6" aria-labelledby="demo-index-heading">
+        <SectionHeader eyebrow="Demo Index" headingId="demo-index-heading" title="What each demo proves.">
+          <p>
+            Every panel above is a working interface, not a screenshot. This index
+            summarizes each demo in plain text, including for visitors and crawlers
+            that do not run JavaScript.
+          </p>
+        </SectionHeader>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {[
+            {
+              href: "#graph",
+              title: "Knowledge Graph",
+              body: "An interactive skill map of the studio: frontend and 3D, backend and systems, database and AI, and DevOps and search, each with its concrete tools and production examples.",
+            },
+            {
+              href: "#hrm",
+              title: "HRM Dashboard",
+              body: "A human-resources dashboard with a workforce donut chart, department attendance bars, a six-month performance trend, and a searchable employee directory filtered by department.",
+            },
+            {
+              href: "#crm",
+              title: "CRM Pipeline",
+              body: "A customer-relationship pipeline where deals move between New Lead, Contacted, Proposal and Closed Won by drag and drop or keyboard-accessible selectors, with live pipeline totals.",
+            },
+            {
+              href: "#leads",
+              title: "B2B Lead Generation",
+              body: "An account-based lead explorer: filter companies by intent score, open an account, and read a grounded AI summary built only from CRM data, with a human-approved recommended next action.",
+            },
+          ].map((d) => (
+            <Link key={d.href} href={d.href} className="bento-card block rounded-2xl p-5 transition-colors hover:border-accent/50 sm:p-6">
+              <h3 className="font-display text-base font-bold text-primary">{d.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-secondary">{d.body}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <FinalCta />
     </div>
   );

@@ -129,6 +129,37 @@ export default function FreeToolsPage() {
           <ImageCompressor />
         </Reveal>
       </section>
+      <section aria-labelledby="tools-index-heading" className="mx-auto max-w-6xl scroll-mt-28 px-4 pb-12 sm:px-6">
+        <div className="mb-6 flex items-center gap-3">
+          <Gauge size={22} strokeWidth={1.75} className="text-accent" />
+          <h2 id="tools-index-heading" className="font-display text-2xl font-extrabold tracking-[-0.02em] text-primary">
+            What Each Free Tool Does
+          </h2>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="bento-card rounded-2xl p-5">
+            <h3 className="font-display text-base font-bold text-primary">AI Image Generator</h3>
+            <p className="mt-2 text-sm leading-relaxed text-secondary">
+              Turn a text prompt into a styled 1024px PNG in three aspect ratios, generated on demand
+              through the same model gateway used in client SaaS builds. No sign-up required.
+            </p>
+          </div>
+          <div className="bento-card rounded-2xl p-5">
+            <h3 className="font-display text-base font-bold text-primary">WebP Image Optimizer</h3>
+            <p className="mt-2 text-sm leading-relaxed text-secondary">
+              Batch-compress PNG and JPG images to WebP entirely on your device. Files never leave
+              the browser, there are no uploads and no server cost, and downloads are instant.
+            </p>
+          </div>
+          <div className="bento-card rounded-2xl p-5">
+            <h3 className="font-display text-base font-bold text-primary">Engineering E-Book Vault</h3>
+            <p className="mt-2 text-sm leading-relaxed text-secondary">
+              Three production playbooks as free PDFs: the Full-Stack + RAG SaaS Architecture
+              Playbook, Rust and Three.js Web Engineering, and SEO/GEO/AEO Dominance.
+            </p>
+          </div>
+        </div>
+      </section>
       <FinalCta />
     </div>
   );

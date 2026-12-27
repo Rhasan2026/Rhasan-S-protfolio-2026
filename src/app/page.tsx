@@ -13,6 +13,8 @@ import { ScrollFadeScale } from "@/components/dynamic/DynamicLayouts";
 
 export const metadata: Metadata = {
   title: "RhasanStudio (Rhasan@dev) | Full-Stack SaaS & Photo Studio",
+  description:
+    "Full-stack developer studio in Chirirbandar, Dinajpur, Bangladesh. Next.js & AI RAG SaaS engineering plus studio-grade photo retouching from $650.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "RhasanStudio | From Pixel-Perfect Visuals to Production AI, Rust & REA Systems",
