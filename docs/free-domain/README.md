@@ -22,6 +22,10 @@ site's **canonical main domain** (`SITE_URL` in `src/lib/site.ts` since
   `rhasanstudio.rakibul-kimi-batch.workers.dev` meanwhile, with all
   canonicals/sitemap/robots already pointing at the is-a.dev domain.
 
+- **Registration PR opened 2026-12-27:** [#68144](https://github.com/is-a-dev/register/pull/68144)
+  (branch `register-rhasanstudio` on fork `Rhasan2026/register`, NS delegation file) —
+  pending maintainer review/merge; the steps below are already done.
+
 ## Activate it: submit the registration (manual, ~2 minutes)
 
 is-a.dev requires the GitHub account owner to submit personally — do not
