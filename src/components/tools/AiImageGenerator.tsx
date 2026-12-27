@@ -86,7 +86,7 @@ export default function AiImageGenerator() {
               className={`rounded-xl border px-3 py-2 text-[12.5px] font-medium transition-all duration-200 ${
                 style === s
                   ? "border-accent/60 bg-accent/[0.08] text-primary"
-                  : "border-border-subtle bg-card text-secondary hover:border-white/20"
+                  : "border-border-subtle bg-card text-secondary hover:border-primary/25"
               }`}
             >
               {s}
@@ -105,7 +105,7 @@ export default function AiImageGenerator() {
               className={`rounded-xl border px-4 py-2 font-mono text-[12.5px] transition-all duration-200 ${
                 aspect === a
                   ? "border-accent/60 bg-accent/[0.08] text-primary"
-                  : "border-border-subtle bg-card text-secondary hover:border-white/20"
+                  : "border-border-subtle bg-card text-secondary hover:border-primary/25"
               }`}
             >
               {a}

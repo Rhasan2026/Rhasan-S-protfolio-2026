@@ -107,7 +107,7 @@ export default function FreeTrialForm() {
                 className={`rounded-xl border px-3.5 py-3 text-left text-[12.5px] font-medium leading-snug transition-all duration-200 ${
                   active
                     ? "border-accent/60 bg-accent/[0.08] text-primary"
-                    : "border-border-subtle bg-card text-secondary hover:border-white/20"
+                    : "border-border-subtle bg-card text-secondary hover:border-primary/25"
                 }`}
               >
                 {c.label}

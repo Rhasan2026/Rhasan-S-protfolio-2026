@@ -212,7 +212,7 @@ export default function ScopeCalculator() {
                   className={`rounded-2xl border p-4 text-left transition-all duration-200 ${
                     active
                       ? "border-accent/60 bg-accent/[0.08] shadow-[0_0_28px_-10px_rgba(6,182,212,0.45)]"
-                      : "border-border-subtle bg-card hover:border-white/20"
+                      : "border-border-subtle bg-card hover:border-primary/25"
                   }`}
                 >
                   <span className="flex items-center justify-between">
@@ -245,13 +245,13 @@ export default function ScopeCalculator() {
                   className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[13px] font-medium transition-all duration-200 ${
                     active
                       ? "border-accent-rust/60 bg-accent-rust/[0.08] text-primary"
-                      : "border-border-subtle bg-card text-secondary hover:border-white/20"
+                      : "border-border-subtle bg-card text-secondary hover:border-primary/25"
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
                     <span
                       className={`flex h-4.5 w-4.5 items-center justify-center rounded border ${
-                        active ? "border-accent-rust bg-accent-rust/20" : "border-white/20"
+                        active ? "border-accent-rust bg-accent-rust/20" : "border-primary/20"
                       }`}
                     >
                       {active && <Check size={12} strokeWidth={3} className="text-accent-rust" />}
