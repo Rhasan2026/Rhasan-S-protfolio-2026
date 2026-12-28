@@ -6,7 +6,7 @@ import ScopeCalculator from "@/components/pricing/ScopeCalculator";
 import SystemBlueprintSvg from "@/components/architecture/SystemBlueprintSvg";
 import BentoPipeline, { type BentoStage } from "@/components/flow/BentoPipeline";
 import { RustSystemsIcon, ReaEngineIcon, FullStackIcon, RagPipelineIcon } from "@/components/brand/ServiceIcons";
-import { Palette, Code, GitBranch, Check, Server, Cpu, Box, TrendingUp } from "lucide-react";
+import { Palette, Code, GitBranch, Check, X, Server, Cpu, Box, TrendingUp } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Services & Quote Calculator from $490",
@@ -197,7 +197,74 @@ export default function ServicesPage() {
       </section>
 
       {/* Quote calculator */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="remote-heading">
+            <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="compare-heading">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / Compare
+          </p>
+          <h2 id="compare-heading" className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            Custom Next.js + Rust SaaS vs no-code builders.
+          </h2>
+          <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-secondary">
+            No-code launches fast, custom code compounds. If people will pay for the product
+            itself — accounts, billing, roles, integrations, speed — owning a typed Next.js 16 +
+            Rust codebase you fully own beats renting a builder forever.
+          </p>
+        </Reveal>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <Reveal>
+            <div className="bento-card h-full rounded-2xl p-6 ring-1 ring-accent/25">
+              <h3 className="font-display text-base font-bold text-primary">Custom build (RhasanStudio)</h3>
+              <ul className="mt-4 space-y-2.5">
+                {[
+                  "You own 100% of the code and infrastructure",
+                  "Next.js 16 + Rust: sub-5ms p95 APIs, real scale headroom",
+                  "Multi-tenant SaaS, billing, RBAC and custom integrations",
+                  "Fixed price from $490, 60-day warranty, no per-seat rent",
+                ].map((f) => (
+                  <li key={f} className="flex items-start gap-2.5 text-sm leading-relaxed text-secondary">
+                    <Check size={15} strokeWidth={2.4} className="mt-0.5 shrink-0 text-accent-emerald" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="bento-card h-full rounded-2xl p-6">
+              <h3 className="font-display text-base font-bold text-primary">No-code builders</h3>
+              <ul className="mt-4 space-y-2.5">
+                {[
+                  "Fastest path to a throwaway validation page",
+                  "Monthly platform and per-seat fees that compound",
+                  "Logic, export and performance ceilings hit early",
+                  "Migrating away later means rebuilding anyway",
+                ].map((f) => (
+                  <li key={f} className="flex items-start gap-2.5 text-sm leading-relaxed text-secondary">
+                    <X size={15} strokeWidth={2.4} className="mt-0.5 shrink-0 text-accent-rust" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+          <Reveal delay={0.16}>
+            <div className="bento-card flex h-full flex-col rounded-2xl p-6">
+              <h3 className="font-display text-base font-bold text-primary">The verdict</h3>
+              <p className="mt-4 flex-1 text-sm leading-relaxed text-secondary">
+                Validate a landing page anywhere. The moment revenue depends on the product,
+                custom code pays for itself: own the asset, control the stack, scale past the
+                builder&apos;s limits. We scope it fixed-price in 60 seconds.
+              </p>
+              <a href="#quote" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-primary">
+                Scope your custom build
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+<section className="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="remote-heading">
         <Reveal>
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
             / Remote Delivery

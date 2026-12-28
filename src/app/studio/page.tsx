@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/dynamic/DynamicLayouts";
 import { Reveal } from "@/components/dynamic/DynamicLayouts";
 import { StudioIcon } from "@/components/brand/ServiceIcons";
-import { Upload, Scan, PenTool, BadgeCheck, Package, Palette, Check, Clock, ShieldCheck } from "lucide-react";
+import { Upload, Scan, PenTool, BadgeCheck, Package, Palette, Check, X, Clock, ShieldCheck } from "lucide-react";
 import ServiceGallery from "@/components/studio/ServiceGallery";
 import StudioEstimator from "@/components/studio/StudioEstimator";
 import FreeTrialForm from "@/components/studio/FreeTrialForm";
@@ -196,6 +196,70 @@ export default function StudioPage() {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="cutout-compare-heading">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / Compare
+          </p>
+          <h2 id="cutout-compare-heading" className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            Hand-drawn clipping paths vs automated AI cutouts.
+          </h2>
+          <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-secondary">
+            AI cutouts are instant for simple products on clean backgrounds. Hand-drawn paths are
+            what hero SKUs, apparel and jewelry actually need — every anchor placed where the edge
+            really is, checked by a human before delivery.
+          </p>
+        </Reveal>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          <Reveal>
+            <div className="bento-card h-full rounded-2xl p-6 ring-1 ring-accent/25">
+              <h3 className="font-display text-base font-bold text-primary">Hand-drawn paths (our studio standard)</h3>
+              <ul className="mt-4 space-y-2.5">
+                {[
+                  "Pixel-accurate around hair, fur, glass and jewelry edges",
+                  "Ghost mannequin neck joints shaped by hand",
+                  "Human QC on every image before delivery",
+                  "From $0.25/image with a free 3-image trial",
+                ].map((f) => (
+                  <li key={f} className="flex items-start gap-2.5 text-sm leading-relaxed text-secondary">
+                    <Check size={15} strokeWidth={2.4} className="mt-0.5 shrink-0 text-accent-emerald" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="bento-card h-full rounded-2xl p-6">
+              <h3 className="font-display text-base font-bold text-primary">Automated AI cutouts</h3>
+              <ul className="mt-4 space-y-2.5">
+                {[
+                  "Instant and cheap for simple products, clean backgrounds",
+                  "Edge halos and eroded detail on hair, fur and reflective items",
+                  "No human QC — you find the mistakes in production",
+                  "Fine for drafts; risky for catalogs customers zoom into",
+                ].map((f) => (
+                  <li key={f} className="flex items-start gap-2.5 text-sm leading-relaxed text-secondary">
+                    <X size={15} strokeWidth={2.4} className="mt-0.5 shrink-0 text-accent-rust" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal delay={0.12}>
+          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-secondary">
+            Bulk catalogs get the best of both: automated pre-cuts where they are safe,
+            hand-finished paths where the edge shows.{" "}
+            <a href="#trial-form" className="font-semibold text-accent underline underline-offset-4 transition-colors hover:text-primary">
+              Prove it on your own products — 3 images free
+            </a>
+            .
+          </p>
+        </Reveal>
       </section>
 
       <section id="estimator" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12 sm:px-6">
