@@ -371,7 +371,7 @@ Production runs on **Cloudflare Workers** via [vinext](https://github.com/cloudf
 
 ### Domain status
 
-- **Main (canonical) domain:** `https://rhasan.codernesthq.online` — served via Vercel from this repo (same build also deployed to Cloudflare Workers at the workers.dev mirror URL below; canonicals/sitemap/robots/schema all point at the codernesthq domain). The Vercel deployment is configured with the same env vars as `.env.example` (verified: `/api/health` returns DB-ok on both hosts).
+- **Main (canonical) domain:** `https://rhasan.codernesthq.online` — served via Vercel from this repo (same build also deployed to Cloudflare Workers at the workers.dev mirror URL below; canonicals/sitemap/robots/schema all point at the codernesthq domain). The Vercel deployment is configured with the same env vars as `.env.example` (verified: `/api/health` returns DB-ok on both hosts). Free domain `rhasan.is-a.dev` is registration-pending (PR #68535, proxied CNAME to the Worker; pipeline + one-deploy switch procedure in [`docs/free-domain/`](docs/free-domain/README.md)) and becomes canonical only after it actually serves the site post-merge.
 
 ### Node.js (alternative)
 
