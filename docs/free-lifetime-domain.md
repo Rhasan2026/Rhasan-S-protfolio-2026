@@ -13,8 +13,7 @@ proper Cloudflare pipeline. Verified 2026-12-28.
   schema and `llms.txt` all point at it (`SITE_URL` in `src/lib/site.ts`).
 - **Permanent fallback:** `rhasanstudio.rakibul-kimi-batch.workers.dev`
   — the same build on Cloudflare Workers ($0, account-bound subdomain).
-  Both alias hosts (workers.dev mirror, `www.`) now **308-redirect to
-  the canonical host in `src/proxy.ts`**, so there is exactly one
+  Alias-host 308 redirects to the canonical host in `src/proxy.ts` are **temporarily disabled (2026-12-29)** because codernesthq began returning Vercel `402 DEPLOYMENT_DISABLED`; the mirror serves directly until Vercel reliably returns 200 again, then the redirect is re-enabled in one deploy, so there is exactly one
   indexed URL set. (The `www` hostname additionally needs its Vercel
   domain entry with a redirect to apex — TLS there is terminated by
   Vercel, outside this repo.)

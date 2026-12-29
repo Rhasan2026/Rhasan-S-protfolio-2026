@@ -1,14 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/session";
-import { SITE_URL } from "@/lib/site";
 
 /**
  * Edge proxy (Next.js 16 convention, replaces middleware):
- *  0. Host canonicalization: alias hosts (the workers.dev mirror and the
- *     www subdomain) 308-redirect to the canonical domain
- *     (https://rhasan.codernesthq.online, SITE_URL) preserving path+query,
- *     so the free lifetime domain is the only indexed host. Runs first
- *     so no alias-host response can diverge.
  *  1. Legacy/blueprint URL redirects: older planned routes (/pricing,
  *     /resources, /contact, /services/<topic>) permanently (308) map to
  *     the real pages that cover them, so shared/bookmarked blueprint
@@ -17,12 +11,6 @@ import { SITE_URL } from "@/lib/site";
  *     /admin/login. Defense in depth only: admin pages/actions re-verify
  *     the session server-side via requireAdmin() (src/lib/auth.ts).
  */
-const CANONICAL_HOST = new URL(SITE_URL).hostname;
-const ALIAS_HOSTS = new Set([
-  "rhasanstudio.rakibul-kimi-batch.workers.dev",
-  "www.rhasan.codernesthq.online",
-]);
-
 const LEGACY_REDIRECTS: Record<string, string> = {
   "/pricing": "/services#quote",
   "/resources": "/free-tools",
@@ -49,15 +37,6 @@ export async function proxy(request: NextRequest) {
     pathname === "/favicon.ico"
   ) {
     return NextResponse.next();
-  }
-
-  // 0. Canonical host enforcement (alias hosts → main domain, 308).
-  const host = request.nextUrl.hostname.toLowerCase();
-  if (host !== CANONICAL_HOST && ALIAS_HOSTS.has(host)) {
-    const url = request.nextUrl.clone();
-    url.protocol = "https";
-    url.hostname = CANONICAL_HOST;
-    return NextResponse.redirect(url, 308);
   }
 
   // 1. Legacy blueprint redirects.
