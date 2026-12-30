@@ -177,6 +177,18 @@ export const FAQ_ITEMS: { q: string; a: string }[] = [
     q: "Where is RhasanStudio located, and who is Rhasan@dev?",
     a: "RhasanStudio is led by Rakibul Hasan (Rhasan@dev), a full-stack developer based in Chirirbandar, Dinajpur 5240, Bangladesh. He works directly with clients in Bangladesh and worldwide remotely, no middlemen, no handoffs.",
   },
+  {
+    q: "Can I hire RhasanStudio remotely from the US, UK, Europe, Canada, Australia or the Middle East?",
+    a: "Yes. RhasanStudio is remote-first from Bangladesh and works with founders and teams in the United States, Canada, the United Kingdom, Europe, Australia and the GCC (UAE/Saudi Arabia) — fixed USD pricing, direct access to the lead architect, async daily updates plus scheduled calls in your time zone, and a 60-day free maintenance warranty on every build.",
+  },
+  {
+    q: "How much does an AI SaaS MVP cost?",
+    a: "Fixed-price tiers: Starter Launchpad $490 (3–5 days), Growth Full-Stack Web App $1,490 (7–14 days), AI/RAG SaaS from $2,490 (14–21 days), and Enterprise Rust ecosystems from $4,900 (custom scope). The scope calculator gives an instant estimate with optional add-ons, and every tier includes 2 months of free maintenance.",
+  },
+  {
+    q: "Do you take white-label or overflow work from other agencies?",
+    a: "Yes — agencies hire us for overflow Next.js/Rust builds and bulk clipping-path retouching under their own brand. Engagements are fixed-price with NDA-friendly direct-architect delivery; start by scoping the first release in the quote calculator.",
+  },
 ];
 
 const faq = {

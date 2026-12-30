@@ -54,7 +54,7 @@ export default function FreeToolsPage() {
         ]}
         title="Useful tools first."
         accentTitle="Pitches second."
-        description="The same engines that power our client platforms, unlocked for free. If they save you time, imagine what a full build would do."
+        description="Free browser tools from the same studio behind $490+ client builds: generate product images with AI, compress images to WebP on-device (no uploads, no sign-up), and download three full-stack, RAG and SEO/GEO engineering playbooks."
       />
 
       {/* Tools network: n8n-style hub-and-spoke graph */}
