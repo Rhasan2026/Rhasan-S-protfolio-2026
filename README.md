@@ -15,7 +15,7 @@ Fixed-price builds **$490–$20,000** · Image post-production from **$0.25/imag
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-4.3.3-06B6D4)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020)
 
-[Website](https://rhasan.codernesthq.online/) · [Services](https://rhasan.codernesthq.online/services) · [Studio](https://rhasan.codernesthq.online/studio) · [Work demos](https://rhasan.codernesthq.online/work) · [Free Tools](https://rhasan.codernesthq.online/free-tools)
+[Website](https://rhasan.pages.dev/) · [Services](https://rhasan.pages.dev/services) · [Studio](https://rhasan.pages.dev/studio) · [Work demos](https://rhasan.pages.dev/work) · [Free Tools](https://rhasan.pages.dev/free-tools)
 
 </div>
 
@@ -371,7 +371,7 @@ Production runs on **Cloudflare Workers** via [vinext](https://github.com/cloudf
 
 ### Domain status
 
-- **Main (canonical) domain:** `https://rhasan.codernesthq.online` — served via Vercel from this repo (same build also deployed to Cloudflare Workers at the workers.dev mirror URL below; canonicals/sitemap/robots/schema all point at the codernesthq domain). The Vercel deployment is configured with the same env vars as `.env.example` (verified: `/api/health` returns DB-ok on both hosts). Free-domain pursuit closed 2026-12-29: is-a.dev denied both paths (Workers CNAME unsupported, PR #68535; NS records not granted to first-time contributors, PR #68539) — `rhasan.codernesthq.online` is the permanent canonical domain (closure record in [`docs/free-domain/`](docs/free-domain/README.md)). Alias-host redirects to the canonical host in `src/proxy.ts` are temporarily disabled while codernesthq recovers from a Vercel DEPLOYMENT_DISABLED state (mirror serves directly meanwhile); free-domain evaluation: [`docs/free-lifetime-domain.md`](docs/free-lifetime-domain.md).
+- **Main (canonical) domain:** `https://rhasan.pages.dev` — free Cloudflare Pages subdomain serving the Workers deployment via edge proxy (see [`docs/free-lifetime-domain.md`](docs/free-lifetime-domain.md)); same build also served at codernesthq.online via Vercel and the workers.dev mirror, with canonicals/sitemap/robots/schema all pointing at rhasan.pages.dev. The Vercel deployment is configured with the same env vars as `.env.example` (verified: `/api/health` returns DB-ok on both hosts). Free-domain pursuit for is-a.dev closed 2026-12-29 after both registration paths were denied (closure record in [`docs/free-domain/`](docs/free-domain/README.md)).
 
 ### Node.js (alternative)
 
@@ -407,7 +407,7 @@ Code-side work is complete and deployed; these need the owner's accounts/dashboa
 
 - [ ] **Supabase database password rotation** — Dashboard → Settings → Database → Reset database password; then update `DATABASE_URL`/`DIRECT_URL` in `.env`, the Worker `DATABASE_URL` secret, and the Hyperdrive origin connection string (the pre-purge `DATABASE_URL` from git history stays valid until this is done)
 - [x] **Google Business Profile** — created + verified 2026-12-28 per the Local Visibility checklist above (collecting client reviews is ongoing)
-- [x] **Google Search Console (done 2026-12-28)** — ownership of `https://rhasan.codernesthq.online` verified via HTML file (served 2026-12-27); `sitemap.xml` submitted in GSC (Indexing → Sitemaps) and indexing requested for `/`, `/work`, `/free-tools` (Bing/IndexNow submitted automatically on the canonical host)
+- [x] **Google Search Console (done 2026-12-28)** — ownership of `https://rhasan.pages.dev` verified via HTML file (served 2026-12-27); `sitemap.xml` submitted in GSC (Indexing → Sitemaps) and indexing requested for `/`, `/work`, `/free-tools` (Bing/IndexNow submitted automatically on the canonical host)
 - [ ] **Google API credentials** — set `GOOGLE_API_KEY` (or the claude-seo config file) to enable field CWV (CrUX) and GSC measured reporting in future audits
 
 ---

@@ -3,24 +3,29 @@
 Goal: a $0, lifetime domain to use as the site's canonical URL, with a
 proper Cloudflare pipeline. Verified 2026-12-28.
 
-## Chosen (already live): `rhasan.codernesthq.online`
+## Chosen (live since 2026-12-30): `rhasan.pages.dev`
 
-- **Cost:** $0 marginal — a subdomain of the owner's own
-  `codernesthq.online` domain (DNS at Vercel). Lifetime = as long as the
-  parent domain is kept (the only free model that is actually stable).
-- **Serving:** Vercel production deployment from this repo (`main`
-  pushes auto-deploy, verified repeatedly). Canonical, sitemap, robots,
-  schema and `llms.txt` all point at it (`SITE_URL` in `src/lib/site.ts`).
-- **Permanent fallback:** `rhasanstudio.rakibul-kimi-batch.workers.dev`
-  — the same build on Cloudflare Workers ($0, account-bound subdomain).
-  Alias-host 308 redirects to the canonical host in `src/proxy.ts` are **temporarily disabled (2026-12-29)** because codernesthq began returning Vercel `402 DEPLOYMENT_DISABLED`; the mirror serves directly until Vercel reliably returns 200 again, then the redirect is re-enabled in one deploy, so there is exactly one
-  indexed URL set. (The `www` hostname additionally needs its Vercel
-  domain entry with a redirect to apex — TLS there is terminated by
-  Vercel, outside this repo.)
+- **Cost:** $0 forever — a free Cloudflare Pages subdomain reserved to
+  this account (project `rhasan`). Lifetime = as long as the (also free)
+  Cloudflare account exists; no renewal fees, no registrar, no expiry.
+- **Serving:** a Pages `_worker.js` edge proxy forwards every request to
+  the proven Workers origin
+  (`rhasanstudio.rakibul-kimi-batch.workers.dev`, same git build),
+  rewriting redirect `Location`s and stripping `Domain` from cookies so
+  sessions bind to the pages.dev host. Canonical, sitemap, robots,
+  schema and `llms.txt` all point at `https://rhasan.pages.dev`
+  (`SITE_URL` in `src/lib/site.ts`).
+- **Aliases still serving:** `rhasan.codernesthq.online` (Vercel, same
+  repo auto-deploy) and the workers.dev mirror both serve the identical
+  build with canonicals pointing at rhasan.pages.dev — one indexed URL
+  set, three serving hosts, zero cost.
 - **Cloudflare pipeline:** Workers deployment via vinext
   (`npm run deploy:vinext`, Hyperdrive → Supabase) from every `main`
   push via Workers Builds as well; Vercel deploys the same commit in
-  parallel. Either host alone can serve the full site.
+  parallel. The Pages proxy is deployed separately (source kept in
+  git history / Temp `pages-proxy` at setup time) and only forwards —
+  all application logic lives in the single Workers build, so the two
+  hosts can never drift apart in content.
 
 ## Evaluated and rejected
 
@@ -38,9 +43,4 @@ proper Cloudflare pipeline. Verified 2026-12-28.
 There is no $0 way to *own* a root domain for life; every genuinely
 free option is a subdomain under someone else's zone with rules,
 review queues, or reclaim risk. The strongest free lifetime setup is
-the one already live: **your own `codernesthq.online` subdomain as
-canonical + the Cloudflare Workers subdomain as permanent fallback**,
-with alias hosts redirecting to the canonical. If a root domain is
-ever desired, `rhasanstudio.com` at Cloudflare's at-cost $11.17/yr is
-the upgrade path — switching later is the documented one-line change
-in `src/lib/site.ts` plus mirrors.
+the one already live: **your own free `rhasan.pages.dev` subdomain as canonical** (edge proxy to the Workers origin), with codernesthq.online and the workers.dev subdomain as permanent serving aliases. If a root domain is ever desired, `rhasanstudio.com` at Cloudflare's at-cost $11.17/yr is the upgrade path — switching later is the documented one-line change in `src/lib/site.ts` plus mirrors.

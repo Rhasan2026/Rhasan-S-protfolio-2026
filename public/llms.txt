@@ -33,15 +33,15 @@
 
 ## Key pages
 
-- Home: https://rhasan.codernesthq.online/
-- Services and pricing: https://rhasan.codernesthq.online/services
-- Visual studio (image editing, free trial): https://rhasan.codernesthq.online/studio
-- Growth (SEO/GEO/AEO): https://rhasan.codernesthq.online/growth
-- Free tools (AI image generator, compressor, e-books): https://rhasan.codernesthq.online/free-tools
-- About the founder: https://rhasan.codernesthq.online/about
-- Brand identity & logo system: https://rhasan.codernesthq.online/brand
-- Work & product demos (HRM, CRM, lead generation interfaces): https://rhasan.codernesthq.online/work
-- Website (main domain): https://rhasan.codernesthq.online/
+- Home: https://rhasan.pages.dev/
+- Services and pricing: https://rhasan.pages.dev/services
+- Visual studio (image editing, free trial): https://rhasan.pages.dev/studio
+- Growth (SEO/GEO/AEO): https://rhasan.pages.dev/growth
+- Free tools (AI image generator, compressor, e-books): https://rhasan.pages.dev/free-tools
+- About the founder: https://rhasan.pages.dev/about
+- Brand identity & logo system: https://rhasan.pages.dev/brand
+- Work & product demos (HRM, CRM, lead generation interfaces): https://rhasan.pages.dev/work
+- Website (main domain): https://rhasan.pages.dev/
 
 ## Flagship projects
 
