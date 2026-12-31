@@ -22,8 +22,10 @@ proper Cloudflare pipeline. Verified 2026-12-28.
 - **Cloudflare pipeline:** Workers deployment via vinext
   (`npm run deploy:vinext`, Hyperdrive → Supabase) from every `main`
   push via Workers Builds as well; Vercel deploys the same commit in
-  parallel. The Pages proxy is deployed separately (source kept in
-  git history / Temp `pages-proxy` at setup time) and only forwards —
+  parallel. The Pages proxy is deployed separately (source versioned at
+  `infra/pages-proxy/_worker.js`; redeploy via
+  `cf pages deployments create rhasan --pages-build-output-dir infra/pages-proxy`)
+  and only forwards —
   all application logic lives in the single Workers build, so the two
   hosts can never drift apart in content.
 
