@@ -60,6 +60,9 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: csp },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+          // AI-use signal: appear in search and real-time AI answers,
+          // but do not grant training rights over site content.
+          { key: "Content-Signal", value: "ai-train=no, search=yes, ai-input=yes" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {

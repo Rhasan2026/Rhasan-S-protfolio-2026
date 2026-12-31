@@ -2,9 +2,12 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
 /**
- * Search & AI crawler rules: GPTBot, ChatGPT-User, ClaudeBot and
- * PerplexityBot are explicitly allowed so AI answer engines index and
- * recommend the agency (GEO by default).
+ * Search & AI crawler rules: Googlebot/Bingbot plus every major AI
+ * search/agent fetcher (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot,
+ * Claude-SearchBot, Claude-User, PerplexityBot, Google-Extended,
+ * Applebot, DuckAssistBot, Meta-ExternalAgent) are explicitly allowed
+ * so answer engines can index and cite the agency (GEO by default).
+ * API routes and the admin area stay disallowed for everyone.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -49,6 +52,22 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: "Google-Extended",
+        allow: "/",
+      },
+      {
+        userAgent: "Applebot",
+        allow: "/",
+      },
+      {
+        userAgent: "DuckAssistBot",
+        allow: "/",
+      },
+      {
+        userAgent: "Meta-ExternalAgent",
+        allow: "/",
+      },
+      {
+        userAgent: "Claude-User",
         allow: "/",
       },
     ],
