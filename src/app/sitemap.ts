@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.7, changeFrequency: "monthly", lastModified: UPDATED_ROUND },
     { path: "/brand", priority: 0.5, changeFrequency: "monthly", lastModified: UPDATED_ROUND },
     { path: "/work", priority: 0.8, changeFrequency: "monthly", lastModified: UPDATED_ROUND },
+    { path: "/guides/saas-pricing-guide", priority: 0.7, changeFrequency: "monthly", lastModified: UPDATED_RECENT },
   ];
 
   return [

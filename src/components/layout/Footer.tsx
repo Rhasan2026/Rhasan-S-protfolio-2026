@@ -25,6 +25,7 @@ const COMPANY_LINKS = [
   { href: "/#case-studies", label: "Case Studies" },
   { href: "/#architecture", label: "System Architecture" },
   { href: "/services#quote", label: "Quote Calculator" },
+  { href: "/guides/saas-pricing-guide", label: "SaaS Pricing Guide" },
 ];
 
 export default function Footer() {
