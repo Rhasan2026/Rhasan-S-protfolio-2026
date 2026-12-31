@@ -6,7 +6,7 @@
 const ORIGIN = "https://rhasanstudio.rakibul-kimi-batch.workers.dev";
 const PUBLIC_HOST = "rhasan.pages.dev";
 
-export default {
+const worker = {
   async fetch(request) {
     const url = new URL(request.url);
     const target = new URL(url.pathname + url.search, ORIGIN);
@@ -52,3 +52,5 @@ export default {
     });
   },
 };
+
+export default worker;
