@@ -392,6 +392,8 @@ Pages render statically from code catalogs. To change content:
 
 `.github/workflows/ci.yml` runs on every push and pull request (Node 22): `npm ci` → lint → `tsc --noEmit` → Vitest → production build. The build needs no secrets, since it never connects to the database at build time. Cloudflare Workers Builds deploys `main` pushes independently.
 
+**Security workflow** (`.github/workflows/security.yml`, verified green on first run): gitleaks secret scanning (full history on push + weekly schedule, diff-scoped on PRs), CodeQL `javascript-typescript` analysis with security-and-quality queries, and a dependency-review gate that fails PRs introducing **high**-severity dependency vulnerabilities. Least-privilege permissions throughout.
+
 **Dependabot** (`.github/dependabot.yml`): weekly grouped minor/patch updates for npm (next-react, prisma-database, testing, build-tooling, runtime-libs groups), GitHub Actions, and pip (`scripts/requirements.txt` — Pillow/numpy/reportlab for the asset scripts); major bumps arrive as individual PRs. Branch-tested 2027-01-02: Tailwind 4.3.5 + three 0.188 landed green; Prisma 7.10.1/8.0.1 and TypeScript 7.1.2 majors are pinned-ignore in the config (install/generate/eslint failures) until their core migrations land. Vulnerability alerts and automated security fixes are enabled on the repository.
 
 ## Flagship Projects
