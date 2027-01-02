@@ -1,3 +1,8 @@
+# NOTE (2027-01-02 branch tests): Prisma 7.10.1 (#11), Prisma CLI 8.0.1 (#9)
+# and TypeScript 7.1.2 (#10) majors FAIL this repo's gate (Prisma 7 client
+# needs its matching CLI; Prisma 8 removed `generate`; TS7 breaks
+# eslint-config-next loading). They are intentionally ignored here until
+# core migrations land; remove these ignores to re-test.
 # Dependabot — keeps npm, GitHub Actions, and Python (scripts/) dependencies
 # current with grouped, low-noise weekly PRs. Major updates arrive as
 # individual PRs for review; minor/patch updates are grouped by area.
@@ -12,6 +17,13 @@ updates:
       time: "09:00"
       timezone: "Asia/Dhaka"
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "@prisma/client"
+        versions: ["7.10.1"]
+      - dependency-name: "prisma"
+        versions: ["8.0.1"]
+      - dependency-name: "typescript"
+        versions: ["7.1.2"]
     labels:
       - "dependencies"
     commit-message:
