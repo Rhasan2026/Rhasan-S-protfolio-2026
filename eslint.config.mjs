@@ -17,6 +17,7 @@ const eslintConfig = defineConfig([
     ".claude/**",
     ".cloudflare/**",
     "dist/**",
+    "pages-dist/**",
     ".vinext/**",
     "upload/**",
     "download/**",
