@@ -41,6 +41,15 @@ export default function TrustStrip() {
           </div>
         ))}
       </dl>
+      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border-subtle pt-4">
+        <p className="text-[11px] font-bold uppercase tracking-widest text-accent">Watch &amp; learn</p>
+        <a href="https://www.youtube.com/@RhasanCD" target="_blank" rel="noopener noreferrer" aria-label="RhasanCD office and product tours on YouTube" className="text-sm text-secondary transition-colors hover:text-accent">
+          Office &amp; product tours — @RhasanCD
+        </a>
+        <a href="https://www.youtube.com/@RhasanStudio" target="_blank" rel="noopener noreferrer" aria-label="RhasanStudio software courses on YouTube" className="text-sm text-secondary transition-colors hover:text-accent">
+          Software courses — @RhasanStudio
+        </a>
+      </div>
     </section>
   );
 }

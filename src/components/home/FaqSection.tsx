@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronDown, MessageCircle } from "lucide-react";
+import { ChevronDown, MessageCircle, PlayCircle } from "lucide-react";
 import { FAQ_ITEMS } from "@/components/seo/JsonLdSchema";
 import { WHATSAPP_URL } from "@/lib/site";
 
@@ -63,6 +63,15 @@ export default function FaqSection() {
             className="inline-flex items-center gap-2 rounded-xl border border-border-subtle px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:border-accent hover:text-accent"
           >
             <MessageCircle size={16} strokeWidth={2} /> Chat on WhatsApp
+          </a>
+          <a
+            href="https://www.youtube.com/@RhasanStudio"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="RhasanStudio courses on YouTube"
+            className="inline-flex items-center gap-2 rounded-xl border border-border-subtle px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:border-accent hover:text-accent"
+          >
+            <PlayCircle size={16} strokeWidth={2} aria-hidden /> Courses on YouTube
           </a>
           <Link
             href="/studio"
