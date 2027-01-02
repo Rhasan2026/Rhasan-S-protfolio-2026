@@ -101,7 +101,7 @@ Body: Weekly metrics (inquiries, prototypes shipped, MRR goal), one lesson learn
 
 ### Cold email 1 — SaaS founder (MVP)
 Subject: Fixed-price MVP quote (60 seconds, no hourly meter)
-Hi [Name] — I build fixed-price Next.js + AI SaaS MVPs as a solo lead architect (no agency handoffs): auth, billing, admin and a pgvector RAG layer from $2,490, 14–21 days, code fully yours, 60-day warranty. If you're scoping a launch this quarter, my 60-second calculator gives a real estimate: rhasan.codernesthq.online/services#quote — happy to review your spec free. — Rakibul Hasan, Rhasan@dev
+Hi [Name] — I build fixed-price Next.js + AI SaaS MVPs as a solo lead architect (no agency handoffs): auth, billing, admin and a pgvector RAG layer from $2,490, 14–21 days, code fully yours, 60-day warranty. If you're scoping a launch this quarter, my 60-second calculator gives a real estimate: rhasan.pages.dev/services#quote — happy to review your spec free. — Rakibul Hasan, Rhasan@dev
 
 ### Cold email 2 — e-commerce seller (retouching)
 Subject: Free 3-image clipping trial for [Store Name]
@@ -109,7 +109,7 @@ Hi [Name] — noticed your catalog at [Store]: the product cutouts look auto-gen
 
 ### Cold email 3 — agency overflow (white-label)
 Subject: White-label overflow capacity — Next.js builds + bulk retouching
-Hi [Name] — RhasanStudio (Bangladesh) takes white-label overflow for agencies: fixed-price Next.js/Rust builds and bulk clipping-path retouching under your brand, architect-direct, NDA-friendly. Current capacity: 2 build slots this month. Sample work + tiers: rhasan.codernesthq.online/work — Rakibul Hasan
+Hi [Name] — RhasanStudio (Bangladesh) takes white-label overflow for agencies: fixed-price Next.js/Rust builds and bulk clipping-path retouching under your brand, architect-direct, NDA-friendly. Current capacity: 2 build slots this month. Sample work + tiers: rhasan.pages.dev/work — Rakibul Hasan
 
 ## Measurement loop (unchanged)
 - GSC → Performance → Countries + Queries: track US/GB/AU/AE/SA impressions for the mapped BOFU phrases; one primary intent per page, watch cannibalization pairs quarterly.

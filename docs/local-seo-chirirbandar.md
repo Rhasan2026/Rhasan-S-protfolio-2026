@@ -46,7 +46,7 @@ remote service for the rest of Bangladesh and worldwide.
 A: Yes — RhasanStudio is based in Chirirbandar, Dinajpur 5240, and provides direct in-person consultations across Chirirbandar, Ranirbandar, Parbatipur, and Dinajpur Sadar, as well as remote service worldwide.
 
 **Q: How much does a website cost in Chirirbandar?**
-A: Fixed-price starter websites start at $490 (3–5 days) including domain, SSL, hosting setup and full SEO. Use the free quote calculator on rhasan.codernesthq.online/services for an instant estimate — no obligation.
+A: Fixed-price starter websites start at $490 (3–5 days) including domain, SSL, hosting setup and full SEO. Use the free quote calculator on rhasan.pages.dev/services for an instant estimate — no obligation.
 
 **Q: Do you build software for local schools, rice mills and pharmacies?**
 A: Yes. We build school/madrasah management and result systems, rice mill accounting and inventory software, dealer management, pharmacy POS and diagnostic center software for businesses in Chirirbandar and Ranirbandar.
@@ -72,10 +72,10 @@ Bangla:
 
 ## 7. Local post drafts (Google Posts, weekly)
 
-**Post 1 — Starter offer:** "New website for your Chirirbandar/Ranirbandar business from $490 — domain, hosting, SEO and 2 months free maintenance included. Free quote in 60 seconds: rhasan.codernesthq.online/services"
+**Post 1 — Starter offer:** "New website for your Chirirbandar/Ranirbandar business from $490 — domain, hosting, SEO and 2 months free maintenance included. Free quote in 60 seconds: rhasan.pages.dev/services"
 
 **Post 2 — Education:** "School, college or madrasah in Dinajpur? We build admission, fee, result and notice systems that run on one dashboard. Message us for a free scope call in Chirirbandar."
 
-**Post 3 — Photo editing:** "Online seller in Dinajpur? Get 3 product photos edited free (clipping path + background removal) — then $0.25/image at bulk. Upload at rhasan.codernesthq.online/studio"
+**Post 3 — Photo editing:** "Online seller in Dinajpur? Get 3 product photos edited free (clipping path + background removal) — then $0.25/image at bulk. Upload at rhasan.pages.dev/studio"
 
 Bangla post line (append to any post): "চিরিরবন্দর ও রাণীরবন্দরে সরাসরি সাক্ষাৎ ও পরামর্শের সুবিধা রয়েছে।"

@@ -1,11 +1,11 @@
 {
-  "host": "rhasan.codernesthq.online",
+  "host": "rhasan.pages.dev",
   "entries": [
     {
-      "identifier": "urn:air:rhasan.codernesthq.online:tool/ai-image-generator",
+      "identifier": "urn:air:rhasan.pages.dev:tool/ai-image-generator",
       "displayName": "AI Image Generator",
       "type": "application/vnd.rhasanstudio.tool+json",
-      "url": "https://rhasan.codernesthq.online/free-tools#ai-image-generator",
+      "url": "https://rhasan.pages.dev/free-tools#ai-image-generator",
       "description": "Generate a styled 1024px product image from a text prompt with style presets and instant PNG download. Free, no sign-up.",
       "representativeQueries": [
         "generate a product photo background with AI",
@@ -13,10 +13,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rhasan.codernesthq.online:tool/webp-optimizer",
+      "identifier": "urn:air:rhasan.pages.dev:tool/webp-optimizer",
       "displayName": "WebP Image Optimizer",
       "type": "application/vnd.rhasanstudio.tool+json",
-      "url": "https://rhasan.codernesthq.online/free-tools#image-optimizer",
+      "url": "https://rhasan.pages.dev/free-tools#image-optimizer",
       "description": "Batch-compress PNG and JPG images to WebP entirely in the browser. Files never leave the device; no uploads.",
       "representativeQueries": [
         "compress images to webp in the browser",
@@ -24,10 +24,10 @@
       ]
     },
     {
-      "identifier": "urn:air:rhasan.codernesthq.online:service/quote-calculator",
+      "identifier": "urn:air:rhasan.pages.dev:service/quote-calculator",
       "displayName": "Project Quote Calculator",
       "type": "application/vnd.rhasanstudio.service+json",
-      "url": "https://rhasan.codernesthq.online/services#quote",
+      "url": "https://rhasan.pages.dev/services#quote",
       "description": "Interactive fixed-price estimator for full-stack, AI SaaS, Rust and 3D web builds from $650 with a 60-day warranty. Proposal within 24 hours.",
       "representativeQueries": [
         "get a fixed price quote for a SaaS build",

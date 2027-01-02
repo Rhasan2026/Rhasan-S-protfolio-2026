@@ -10,7 +10,7 @@ const CREDENTIALS = [
   "20+ production apps delivered",
   "26+ AI models integrated (OpenAI, DeepSeek, Gemini, Groq, Anthropic)",
   "BSc CSE @ United International University (UIU), Class of 2027",
-  "Ex-Developer @ ClippingBD · Full-Stack @ CODERSOFT / CoderNestHQ · DevOps",
+  "Ex-Developer @ ClippingBD · Full-Stack @ CODERSOFT · DevOps",
 ];
 
 export default function FounderSpotlight() {
