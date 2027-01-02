@@ -181,7 +181,7 @@ Full audit 2026-12-27 (see git history) — highlights:
 - **Input & data:** Zod validation on every server action and API route; Prisma parameterized queries only (zero raw SQL); `https://`-only sample links; JSON-LD script-breakout escaping.
 - **Headers** (`next.config.ts`, verified live): CSP (`default-src 'self'`, `frame-src` limited to Google Maps, `object-src 'none'`, `frame-ancestors 'none'`, `upgrade-insecure-requests`; `unsafe-inline` documented as framework-required, `unsafe-eval` dev-only), HSTS 1 year + subdomains, `X-Frame-Options: DENY`, `nosniff`, strict Referrer-Policy, Permissions-Policy, COOP `same-origin`, and `Cache-Control: no-store` on `/admin/*`.
 - **Secrets hygiene:** environment-only values (`.env` gitignored, placeholders in `.env.example`), credential-file patterns blocked in `.gitignore`, Worker secrets declared via `bindings.secret()`. A `DATABASE_URL` committed in the initial commit was purged from git history on 2026-12-27 and the session secret rotated; the DB password rotation itself is an owner dashboard step (see Pending Owner Tasks).
-- **Dependencies:** `npm audit` — 0 critical / 0 high (5 moderates in the vinext build chain whose only audit “fix” is a major downgrade; left as-is and monitored).
+- **Dependencies:** Dependabot security updates enabled; gitleaks + CodeQL + dependency-review workflow gates PRs (fail on high). `npm audit`: 0 critical / 5 high confined to the dev-only miniflare `ws` chain — latest versions already installed, the only audit “fix” is a downgrade, and no upstream fix exists yet (Dependabot will PR it when one ships). Production runtime deps: 0 critical / 0 high.
 
 ## Tech Stack
 
