@@ -308,6 +308,32 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="delivery-heading">
+        <Reveal>
+          <div className="bento-card rounded-2xl p-6">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+              / How Delivery Works
+            </p>
+            <h2 id="delivery-heading" className="mt-3 font-display text-2xl font-extrabold tracking-[-0.03em] text-primary">
+              North Bengal in person, worldwide by delivery pipeline.
+            </h2>
+            <div className="mt-4 grid gap-6 md:grid-cols-2">
+              <p className="text-sm leading-relaxed text-secondary">
+                <span className="font-semibold text-primary">In-person (North Bengal):</span> on-site
+                consultations in Chirirbandar, Ranirbandar, Parbatipur, Dinajpur Sadar, Fulbari,
+                Birampur, Saidpur and Rangpur — BDT invoicing via bKash or bank for local schools,
+                clinics and businesses.
+              </p>
+              <p className="text-sm leading-relaxed text-secondary">
+                <span className="font-semibold text-primary">Remote (global):</span> async daily updates,
+                calls overlapping US / UK / EU / UAE hours, Stripe USD invoicing, and 100% Git
+                repository handover — the direct-architect model, wherever you are.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
       <section id="quote" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-12 sm:px-6">
         <Reveal>
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">

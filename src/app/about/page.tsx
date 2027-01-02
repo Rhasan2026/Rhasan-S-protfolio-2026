@@ -485,6 +485,52 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Local + global delivery desks */}
+      <section className="mx-auto max-w-6xl scroll-mt-28 px-4 py-16 sm:px-6" aria-labelledby="delivery-desks-heading">
+        <Reveal>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-accent">
+            / Two Desks, One Architect
+          </p>
+          <h2 id="delivery-desks-heading" className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">
+            In-person in North Bengal. Remote everywhere else.
+          </h2>
+        </Reveal>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          <Reveal>
+            <div className="bento-card h-full rounded-2xl p-6">
+              <p className="font-mono text-[11px] font-bold tracking-widest text-accent">01 // North Bengal Desk</p>
+              <h3 className="mt-2 font-display text-lg font-bold text-primary">In-person consultations, local invoicing</h3>
+              <p className="mt-3 text-sm leading-relaxed text-secondary">
+                Direct on-site consultations across Chirirbandar, Ranirbandar, Parbatipur,
+                Dinajpur Sadar, Fulbari, Birampur, Saidpur and Rangpur — for schools, clinics,
+                mills, showrooms and local businesses that want a face-to-face review before
+                committing. Bangladeshi clients are invoiced in BDT via bKash or bank transfer,
+                with the same fixed-price certainty as every other engagement.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="bento-card h-full rounded-2xl p-6">
+              <p className="font-mono text-[11px] font-bold tracking-widest text-accent">02 // Global Remote Desk</p>
+              <h3 className="mt-2 font-display text-lg font-bold text-primary">Async delivery for US, UK, EU &amp; GCC teams</h3>
+              <p className="mt-3 text-sm leading-relaxed text-secondary">
+                Founders and CTOs abroad get async daily updates, scheduled calls overlapping
+                US / UK / EU / UAE time zones, Stripe USD invoicing, and 100% Git repository
+                handover — you work directly with the lead architect, never a handoff chain.
+                Bangla and English support for Bangladeshi clients; English-first for global ones.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal delay={0.12}>
+          <p lang="bn" className="mt-6 max-w-3xl text-sm leading-relaxed text-muted">
+            উত্তরবঙ্গে সরাসরি এসে সাক্ষাৎ ও পরামর্শ নিতে পারেন — চিরিরবন্দর, রাণীরবন্দর, পার্বতীপুর,
+            দিনাজপুর সদর, সৈয়দপুর ও রংপুর এলাকায়। দেশের অন্যান্য অঞ্চল ও বিদেশি ক্লায়েন্টদের জন্য
+            অনলাইন ডেলিভারি (বিকাশ/ব্যাংক/স্ট্রাইপ পেমেন্ট)।
+          </p>
+        </Reveal>
+      </section>
+
       {/* Skills matrix */}
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
         <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-primary">

@@ -47,10 +47,25 @@ export const organization = {
     { "@type": "Place", name: "Ranirbandar, Chirirbandar" },
     { "@type": "City", name: "Parbatipur" },
     { "@type": "City", name: "Dinajpur Sadar" },
+    { "@type": "City", name: "Fulbari" },
+    { "@type": "City", name: "Birampur" },
     { "@type": "City", name: "Khansama" },
     { "@type": "City", name: "Saidpur" },
+    { "@type": "AdministrativeArea", name: "Dinajpur District" },
+    { "@type": "City", name: "Rangpur Sadar" },
+    { "@type": "AdministrativeArea", name: "Rangpur Division" },
     { "@type": "Country", name: "Bangladesh" },
     "Worldwide",
+  ],
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: CONTACT_PHONE,
+      email: CONTACT_EMAIL,
+      contactType: "sales",
+      areaServed: ["BD", "US", "GB", "CA", "AU", "AE", "SA"],
+      availableLanguage: ["en", "bn"],
+    },
   ],
   sameAs: [
     "https://github.com/rbkhan007",
@@ -143,6 +158,11 @@ export const person = {
     "HRM Systems",
     "CRM Development",
     "B2B Lead Generation",
+    "Next.js 16 Development",
+    "Rust Axum API Development",
+    "Fixed-Price SaaS MVP Development",
+    "School Management Software",
+    "Clipping Path Services",
   ],
 };
 

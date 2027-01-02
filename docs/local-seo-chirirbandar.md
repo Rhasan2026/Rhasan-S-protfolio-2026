@@ -37,7 +37,7 @@ Q&A seeding → geo-tagged photos → review asks → local posts.
 
 Chirirbandar, Ranirbandar, Chirirbandar Bazar, Ghughuratali, Ambaria,
 Punotti, Fatejangpur, Isabpur, Nasratpur, Saitara, Abdulpur, Alokdihi,
-Tentulia, Bhiail, Parbatipur, Dinajpur Sadar, Khansama, Saidpur — plus
+Tentulia, Bhiail, Parbatipur, Dinajpur Sadar, Khansama, Saidpur, Fulbari, Birampur, Rangpur Sadar — plus
 remote service for the rest of Bangladesh and worldwide.
 
 ## 4. Q&A seeds (post with your owner account, then answer your own questions)
