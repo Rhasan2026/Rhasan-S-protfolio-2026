@@ -77,3 +77,6 @@ Thumbs.db
 .dev.vars
 .dev.vars.*
 !.dev.vars.example
+
+# Cloudflare Pages build output (scripts/build-pages.mjs)
+/pages-dist/
