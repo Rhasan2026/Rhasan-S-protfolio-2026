@@ -371,7 +371,7 @@ Production runs on **Cloudflare Workers** via [vinext](https://github.com/cloudf
 
 ### Domain status
 
-- **Main (canonical) domain:** `https://rhasan.pages.dev` — free Cloudflare Pages subdomain serving the Workers deployment via edge proxy (see [`docs/free-lifetime-domain.md`](docs/free-lifetime-domain.md)); same build also served at codernesthq.online via Vercel and the workers.dev mirror, with canonicals/sitemap/robots/schema all pointing at rhasan.pages.dev. The Vercel deployment is configured with the same env vars as `.env.example` (verified: `/api/health` returns DB-ok on both hosts). Free-domain pursuit for is-a.dev closed 2026-12-29 after both registration paths were denied (closure record in [`docs/free-domain/`](docs/free-domain/README.md)).
+- **Main (canonical) domain:** `https://rhasan.pages.dev` — free Cloudflare Pages subdomain serving the Workers deployment via edge proxy (see [`docs/free-lifetime-domain.md`](docs/free-lifetime-domain.md)); same build also served at the workers.dev mirror, with canonicals/sitemap/robots/schema all pointing at rhasan.pages.dev. The codernesthq.online Vercel mirror is currently returning 402 DEPLOYMENT_DISABLED (dashboard redeploy pending; env vars are configured there and health was DB-ok when it last served). Free-domain pursuit for is-a.dev closed 2026-12-29 after both registration paths were denied (closure record in [`docs/free-domain/`](docs/free-domain/README.md)).
 
 ### Node.js (alternative)
 
