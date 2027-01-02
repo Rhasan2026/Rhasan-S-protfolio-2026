@@ -99,6 +99,11 @@ describe("Person JSON-LD Schema", () => {
       "HRM Systems",
       "CRM Development",
       "B2B Lead Generation",
+      "Next.js 16 Development",
+      "Rust Axum API Development",
+      "Fixed-Price SaaS MVP Development",
+      "School Management Software",
+      "Clipping Path Services",
     ]);
   });
 });
